@@ -53,8 +53,8 @@ PROXIMOS = [
 # Coberturas Usina: dict(slug, data, titulo, resumo, capa='img/x.jpg', fotos=[...], yt='ID', ig='URL', story='/web-stories/x/')
 COBERTURAS = [
     dict(slug='taca-naval-2026', data='Domingo, 29 de novembro de 2026', titulo='CD José Régio × Naval · Taça',
-         resumo='Jogo da Taça no Pavilhão de Desportos de Vila do Conde, às 14:45. Para já, as fotos do aquecimento; o resultado, os lances e o vídeo chegam no fim do jogo.',
-         capa='img/taca-naval-1.jpg', fotos=['img/taca-naval-1.jpg', 'img/taca-naval-2.jpg', 'img/taca-naval-3.jpg', 'img/taca-naval-4.jpg'],
+         resumo='Jogo da Taça no Pavilhão de Desportos de Vila do Conde, às 14:45. Fotos do aquecimento e do 1.º período; o resultado, os lances e o vídeo chegam no fim do jogo.',
+         capa='img/taca-naval-5.jpg', fotos=['img/taca-naval-5.jpg', 'img/taca-naval-6.jpg', 'img/taca-naval-7.jpg', 'img/taca-naval-1.jpg', 'img/taca-naval-2.jpg', 'img/taca-naval-3.jpg'],
          ig='https://www.instagram.com/nortebasket/'),
     dict(slug='apresentacao-2026', data='Sábado, 17 de outubro de 2026', titulo='Apresentação das equipas e Sénior × NCR Valongo',
          resumo='Noite de apresentação das equipas da época 2026/2027 no Pavilhão de Desportos, seguida do jogo da equipa sénior com o NCR Valongo (71–89), no Nacional da 2.ª Divisão. O pavilhão veio abaixo com um triplo mesmo em cima do apito do primeiro tempo.',

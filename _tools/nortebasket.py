@@ -97,8 +97,11 @@ DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líde
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
 COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
-             texto='Estamos no pavilhão. Para já, o aquecimento das duas equipas; o resultado, os lances e o vídeo chegam no fim do jogo.',
-             fotos=[('/cdjregio/img/taca-naval-1', 'Aquecimento do CD José Régio no Pavilhão de Desportos de Vila do Conde'),
+             texto='Estamos no pavilhão. Fotos do aquecimento e do 1.º período; o resultado, os lances e o vídeo chegam no fim do jogo.',
+             fotos=[('/cdjregio/img/taca-naval-5', 'Desconto de tempo do CD José Régio no 1.º período'),
+                    ('/cdjregio/img/taca-naval-6', 'Ataque do CD José Régio, com o n.º 21 com a bola, frente à defesa do Naval'),
+                    ('/cdjregio/img/taca-naval-7', 'Transição no jogo CD José Régio × Naval'),
+                    ('/cdjregio/img/taca-naval-1', 'Aquecimento do CD José Régio no Pavilhão de Desportos de Vila do Conde'),
                     ('/cdjregio/img/taca-naval-2', 'Lançamento no aquecimento do CD José Régio'),
                     ('/cdjregio/img/taca-naval-3', 'Aquecimento do Naval, de branco e azul'),
                     ('/cdjregio/img/taca-naval-4', 'Jogadores do Naval no aquecimento')],
@@ -305,6 +308,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
 .cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gal a:nth-child(n+5){display:none}
 .gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
 .gal a:hover img{transform:scale(1.03)}
@@ -523,7 +527,7 @@ def home():
     cobs = ''.join(
         f'<article class="cob"><div><span class="live">Hoje</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
         f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a></p></div>'
-        '<div class="gal">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" loading="lazy" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
+        '<div class="gal">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
         for c in COBS)
     dests = ''.join(f'<div class="dn"><b>{e(n)}</b><h3>{e(t)}</h3><p>{e(x)}</p></div>' for n, t, x in DEST)
     clubes = sorted({t for _, eq in CLASS for t, *_ in eq if t not in ('AJCOD', 'Olivais FC')} | {'CD José Régio', 'GDB Leça'})
