@@ -28,7 +28,7 @@ STORIES = [
              ('/cdjregio/img/taca-naval-5.jpg', 'MARCADORES AO INTERVALO', 'Barbosa lidera com <span class="ac">16</span>',
               'Naval: Barbosa 16, Oriakhi 14, Montoya 6. Régio: Sousa 12, Lessa 9, Mendes 5. Números do placar do pavilhão.'),
              ('/cdjregio/img/taca-naval-20.jpg', '3.º PERÍODO', 'O Régio <span class="ac">aproxima-se</span>',
-              'A 1:48 do fim do 3.º período, 51-53. Barbosa 22 e Oriakhi 18 no Naval; Sousa 14 e Lessa 13 no Régio, segundo o placar.'),
+              'O 3.º período acaba 51-53, com o Régio a 2 pontos. Barbosa 22 e Oriakhi 18 no Naval; Sousa 14 e Lessa 13 no Régio, segundo o placar.'),
          ],
          cta=('Cobertura completa no <span class="ac">Norte Basket</span>', 'Fotos, resultados e vídeos do basquetebol do Norte.',
               BASE + '/nortebasket/#coberturas', 'Ver a cobertura')),
