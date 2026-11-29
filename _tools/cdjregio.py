@@ -57,7 +57,7 @@ COBERTURAS = [
     dict(slug='taca-naval-2026', data='Domingo, 29 de novembro de 2026', titulo='CD José Régio 64–69 Naval · Taça de Portugal',
          resumo='O Naval venceu por 69-64, na 3.ª eliminatória da Taça de Portugal. O Régio ainda passou para a frente no último período, mas o Naval ganhou nas tabelas (43-18 ressaltos) e no garrafão (40-20). Gonçalo Barbosa fez 32 pontos e Harrison Oriakhi 21; no Régio, Afonso Gonçalves marcou 16, Diego Sousa 14 e Miguel Lessa 13. Fonte: ficha de jogo da FPB.',
          capa='img/taca-naval-24.jpg', fotos=['img/taca-naval-24.jpg', 'img/taca-naval-25.jpg', 'img/taca-naval-20.jpg', 'img/taca-naval-21.jpg', 'img/taca-naval-19.jpg', 'img/taca-naval-16.jpg', 'img/taca-naval-17.jpg', 'img/taca-naval-14.jpg', 'img/taca-naval-11.jpg', 'img/taca-naval-12.jpg', 'img/taca-naval-15.jpg', 'img/taca-naval-8.jpg', 'img/taca-naval-9.jpg', 'img/taca-naval-13.jpg', 'img/taca-naval-5.jpg'],
-         ig='https://www.instagram.com/nortebasket/', story='/web-stories/nb-cdjr-naval-2026-11-29/'),
+         ig='https://www.instagram.com/nortebasket/', galeria='/nortebasket/galerias/cdjregio-naval-taca-2026/', story='/web-stories/nb-cdjr-naval-2026-11-29/'),
     dict(slug='apresentacao-2026', data='Sábado, 17 de outubro de 2026', titulo='Apresentação das equipas e Sénior × NCR Valongo',
          resumo='Noite de apresentação das equipas da época 2026/2027 no Pavilhão de Desportos, seguida do jogo da equipa sénior com o NCR Valongo (71–89), no Nacional da 2.ª Divisão. O pavilhão veio abaixo com um triplo mesmo em cima do apito do primeiro tempo.',
          ig_code='Deri9uUiObc'),
@@ -120,6 +120,8 @@ def cobertura(c):
         media += f'<a class="cv" href="{c["ig"]}" target="_blank" rel="noopener">Ver no Instagram ↗</a>'
     if c.get('story'):
         media += f'<a class="cv" href="{c["story"]}">Web Story ↗</a>'
+    if c.get('galeria'):
+        media += f'<a class="cv" href="{c["galeria"]}">Galeria completa ↗</a>'
     fotos = ''.join(f'<img src="{f.replace(".jpg", "-t.jpg")}" alt="{e(c["titulo"])}" loading="lazy">' for f in c.get('fotos', [])[:6])
     return (f'<article class="cob"><img class="cap" src="{c["capa"].replace(".jpg", "-t.jpg")}" alt="{e(c["titulo"])}" loading="lazy">'
             f'<div class="cb"><small>{e(c["data"])}</small><h3>{e(c["titulo"])}</h3><p>{e(c["resumo"])}</p>'
