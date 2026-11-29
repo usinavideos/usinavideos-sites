@@ -230,7 +230,7 @@ NOTICIAS = [dict(
     titulo='Taça: Naval vence a batalha de Vila do Conde, 69-64, com 32 pontos de Barbosa',
     resumo='O Naval ganhou ao CD José Régio por 69-64 na 3.ª eliminatória da Taça de Portugal, num jogo decidido nos detalhes e dentro do garrafão.',
     lead=('O Naval venceu o CD José Régio por 69-64, este domingo, no Pavilhão de Desportos de Vila do Conde, na 3.ª eliminatória da Taça de Portugal (Zona Norte 1). '
-          'Foi um jogo disputado e decidido nos detalhes: o Naval ganhou as tabelas por 43-18 e fez 40 pontos dentro do garrafão, o dobro do Régio.'),
+          'Foi um jogo disputado e decidido nos detalhes: o Naval dominou os ressaltos por 43-18 e fez 40 pontos dentro do garrafão, o dobro do Régio.'),
     corpo=[
         ('Como foi o jogo', [
             'O Régio ganhou o 1.º período por 18-16. No 2.º, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-32.',

@@ -24,6 +24,23 @@ CATS = {'bastidores': 'Bastidores e making of', 'comunicacao': 'Comunicação e 
         'mercados': 'Mercados', 'cases': 'Cases'}
 
 POSTS = [
+    dict(slug='cd-jose-regio-naval-taca-de-portugal', cat='cases', date='2026-11-29',
+         title='CD José Régio 64–69 Naval: a Taça decidiu-se nos detalhes em Vila do Conde',
+         desc='O Naval venceu o CD José Régio por 69–64 na 3.ª eliminatória da Taça de Portugal. A Usina Vídeos fez a cobertura: fotos, reel, stories ao vivo e a crónica com as estatísticas da FPB.',
+         img='/img/blog/regio-naval-taca-2026-11-29.jpg', img_cap='Jogadores do Naval celebram a vitória junto ao banco, no Pavilhão de Desportos de Vila do Conde · foto Usina Vídeos',
+         lead='Seis empates, dez mudanças de liderança e um final apertado. O Naval ganhou por 69–64 no Pavilhão de Desportos de Vila do Conde e seguiu em frente na Taça de Portugal.',
+         body='''<p>A equipa sénior do CD José Régio recebeu o Naval no domingo, 29 de novembro, na 3.ª eliminatória da Taça de Portugal (Zona Norte 1). O Régio ganhou o 1.º período por 18–16, o Naval foi para o intervalo a vencer por 41–32 e a equipa da casa reagiu no 3.º período, com um parcial de 19–12. No último, o Régio ainda esteve na frente, mas o Naval fechou o jogo com um parcial de 7–4.</p>
+<h2>O jogo em vídeo</h2>
+<figure class="bf" style="max-width:420px;margin-left:auto;margin-right:auto"><video controls playsinline preload="none" poster="/nortebasket/video/taca-cdjr-naval.jpg" style="width:100%;border-radius:16px;background:#000" width="720" height="1280"><source src="/nortebasket/video/taca-cdjr-naval.mp4" type="video/mp4"></video><figcaption>Reel do jogo · Usina Vídeos para o Norte Basket</figcaption></figure>
+<h2>Os destaques</h2>
+<p>Gonçalo Barbosa, do Naval, foi o melhor em campo, com 32 pontos e 12 ressaltos. Harrison Oriakhi juntou 21 pontos e 10 ressaltos. No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos; Diego Sousa fez 14 e Miguel Lessa 13. O Naval dominou o garrafão: 40 pontos contra 20 (ficha oficial do jogo, FPB).</p>
+<figure class="bf"><img src="/cdjregio/img/taca-naval-20.jpg" alt="Diogo Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval" width="1800" height="1013" loading="lazy"><figcaption>O CD José Régio ataca o cesto no 3.º período · foto Usina Vídeos</figcaption></figure>
+<h2>Como fizemos a cobertura</h2>
+<p>Estivemos no pavilhão do aquecimento ao apito final: fotografia tratada no próprio dia, stories ao intervalo e no fim do jogo, uma web story, o reel e a crónica completa, com galeria e estatísticas, no <a href="/nortebasket/noticias/taca-cdjregio-naval/">Norte Basket</a>.</p>
+<p><a href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20vi%20a%20cobertura%20do%20CD%20Jos%C3%A9%20R%C3%A9gio%20%C3%97%20Naval%20e%20quero%20uma%20assim%20para%20o%20meu%20clube." target="_blank" rel="noopener" style="display:inline-block;background:#E5AE29;color:#211E1F;font-weight:700;padding:14px 24px;border-radius:4px;text-decoration:none">Pedir uma cobertura para o meu clube</a><br><small>Resposta no próprio dia · sem compromisso</small></p>''',
+         dica='Num jogo de Taça, a ficha oficial da FPB sai pouco depois do apito final: é ela que dá os números certos para a crónica e para os posts do clube.',
+         veredito='Derrota por cinco pontos num jogo equilibrado. A cobertura completa está no Norte Basket.',
+         links=[('Crónica, galeria e estatísticas no Norte Basket', '/nortebasket/noticias/taca-cdjregio-naval/'), ('Cobertura do CD José Régio', '/cdjregio/'), ('Pedir orçamento', '/#contacto')]),
     dict(slug='certificado-energetico-valor-casa-vale-eficiencia', cat='mercados', date='2026-11-24',
          title='Certificado energético: quanto pesa no valor da casa quando vende ou arrenda',
          desc='O certificado energético é obrigatório para vender ou arrendar e tem de constar no anúncio. O que diz a lei, o que mostram os preços anunciados e o que muda com o Vale Eficiência II, reaberto a 23 de novembro.',
