@@ -266,7 +266,7 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
     ('/cdjregio/img/taca-naval-73', 'Harrison Oriakhi (13) afunda por cima de Miguel Lessa (44); Barbosa (14), Diego Sousa (11) e Diogo Mendes (21) no garrafão'),
     ('/cdjregio/img/taca-naval-74', 'Harrison Oriakhi (13) afunda por cima de Aristides Paris (15); Diego Sousa (11), Pikachu (6) e Francisco Pinto (9) acompanham'),
     ('/cdjregio/img/taca-naval-75', 'Interceção de Ryan Montoya (11): o base do Naval estica-se e rouba a bola; Oriakhi (13), Barbosa (14), Diogo Mendes (21) e Vasco Azevedo (2) acompanham'),
-    ('/cdjregio/img/taca-naval-76', 'Harrison Oriakhi (13) finaliza em bandeja depois da interceção de Montoya, entre Diego Sousa (11), Miguel Lessa (44) e Diogo Mendes (21); José Carvalhal (44) e Ryan Montoya (11) acompanham')]
+    ('/cdjregio/img/taca-naval-76', 'Harrison Oriakhi (13) finaliza em bandeja entre Diego Sousa (11), Miguel Lessa (44) e Diogo Mendes (21); José Carvalhal (44) e Ryan Montoya (11) acompanham')]
 
 
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
