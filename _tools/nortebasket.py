@@ -247,20 +247,21 @@ NOTICIAS = [dict(
           'Foi um jogo disputado e decidido nos detalhes: o Naval dominou os ressaltos por 43-18 e fez 40 pontos dentro do garrafão, o dobro do Régio.'),
     corpo=[
         ('Como foi o jogo', [
-            'O Régio ganhou o 1.º período por 18-16. No 2.º, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-32.',
-            'A equipa da casa respondeu com um 3.º período de 19-12, reduziu para 51-53 e, no arranque do último, um triplo de Vasco Azevedo pô-la na frente. '
-            'A 6:02 do fim, o Régio vencia por 58-56. O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. '
-            'O marcador teve 6 empates e 10 mudanças de liderança.']),
+            ('O Régio entrou melhor e ganhou o 1.º período por 18-16, mas Harrison Oriakhi começou cedo a impor-se perto do cesto.', 34),
+            ('No 2.º período, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-32. Miguel Lessa ainda foi das referências do Régio no ataque.', 41),
+            ('A equipa da casa respondeu com um 3.º período de 19-12 e reduziu para 51-53, a atacar o cesto com mais decisão.', 21),
+            ('No arranque do último período, um triplo de Vasco Azevedo pôs o Régio na frente. A 6:02 do fim, a equipa da casa vencia por 58-56.', 23),
+            ('O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. O marcador teve 6 empates e 10 mudanças de liderança.', 27)]),
         ('A análise de Freire Neto', [
-            'Quando o capitão do CD José Régio, Miguel Lessa, se ressentiu de uma lesão muscular, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
-            'Melhor para o Naval, que, com a imposição física de Harrison Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.',
-            'Os números confirmam-no: 40-20 em pontos no garrafão, 16-6 em ressaltos ofensivos e 16-5 em pontos de segunda oportunidade. '
-            'O Régio só não perdeu por mais porque obrigou o Naval a 25 perdas de bola e fez 20 pontos a partir delas.']),
+            ('Quando o capitão do CD José Régio, Miguel Lessa, se ressentiu de uma lesão muscular, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
+             'Melhor para o Naval, que, com a imposição física de Harrison Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.', 32),
+            ('Os números confirmam-no: 40-20 em pontos no garrafão, 16-6 em ressaltos ofensivos e 16-5 em pontos de segunda oportunidade. '
+             'O Régio só não perdeu por mais porque obrigou o Naval a 25 perdas de bola e fez 20 pontos a partir delas.', 29)]),
         ('Os destaques', [
-            'Gonçalo Barbosa (n.º 14) foi o melhor em campo: 32 pontos, 12 ressaltos, 10 em 13 lançamentos de dois e 6 em 8 lances livres, com 40,5 de valorização. '
-            'Harrison Oriakhi (n.º 13) juntou 21 pontos e 10 ressaltos, com 10 em 13 de dois. Ryan Montoya fez 6 assistências.',
-            'No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos e 2 triplos. '
-            'Diego Sousa marcou 14, com 4 triplos em 7 tentativas e 5 assistências, e Miguel Lessa fez 13, com 5 em 6 de dois.']),
+            ('Gonçalo Barbosa (n.º 14) foi o melhor em campo: 32 pontos, 12 ressaltos, 10 em 13 lançamentos de dois e 6 em 8 lances livres, com 40,5 de valorização. '
+             'Harrison Oriakhi (n.º 13) juntou 21 pontos e 10 ressaltos, com 10 em 13 de dois. Ryan Montoya fez 6 assistências.', 28),
+            ('No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos e 2 triplos. '
+             'Diego Sousa marcou 14, com 4 triplos em 7 tentativas e 5 assistências, e Miguel Lessa fez 13, com 5 em 6 de dois.', 35)]),
     ],
     proximo=('As duas equipas voltam à 2.ª Divisão Masculina. O CD José Régio recebe o SC Muya na terça-feira, 1 de dezembro, às 15:00, '
              'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
@@ -437,7 +438,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .rd:hover b{color:var(--o)}
 .cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
 .cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
-.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.inl{margin:20px 0 28px}.inl a{display:block;cursor:zoom-in}.inl img{width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:6px;background:var(--a2)}.inl figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .gal a:nth-child(n+5){display:none}
 .gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
@@ -770,7 +771,17 @@ def noticia(n):
     extra = (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
              f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>\n'
              f'<meta property="article:published_time" content="{n["data"]}">\n')
-    corpo = ''.join(f'<h2>{e(t)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) for t, ps in n['corpo'])
+    caps = dict(galeria_completa())
+
+    def par(p):
+        if isinstance(p, str):
+            return f'<p>{e(p)}</p>'
+        txt, k = p
+        u = f'/cdjregio/img/taca-naval-{k}'; a = caps.get(u, '')
+        return (f'<p>{e(txt)}</p><figure class="inl" data-lb-group><a href="{u}.jpg" data-lb data-cap="{e(a)}">'
+                f'<img src="{u}.jpg" alt="{e(a)}" loading="lazy" width="1800" height="1200"></a>'
+                f'<figcaption>{e(a)} · Foto: Freire Neto / Usina Vídeos</figcaption></figure>')
+    corpo = ''.join(f'<h2>{e(t)}</h2>' + ''.join(par(p) for p in ps) for t, ps in n['corpo'])
     body = f"""{nav('../../', 'Notícias')}
 <main>
 <article class="art"><div class="wrap">
