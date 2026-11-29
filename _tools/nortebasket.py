@@ -276,6 +276,12 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
                jogos=[('CD José Régio', 64, 'Naval', 69)])
 
+LB_J8 = dict(titulo='Liga Betclic Masculina · 8.ª jornada', quando='28 e 29 nov. 2026 · equipas da casa à esquerda',
+             fonte=('notícias FPB', 'https://www.fpb.pt/noticia/sl-benfica-e-fc-porto-triunfam-em-casa-no-fecho-da-8-a-jornada-da-liga-betclic-masculina/'),
+             jogos=[('FC Porto', 83, 'CD Póvoa / ESC Online', 74), ('UD Oliveirense', 84, 'Vitória SC', 85),
+                    ('Queluz O Nosso Prego', 82, 'SC Braga', 76), ('Esgueira Aveiro OLI', 82, 'CAB Madeira', 86),
+                    ('SL Benfica', 88, 'Ovarense GAVEX', 85)])
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -309,6 +315,32 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval',
+), dict(
+    slug='liga-betclic-8-jornada-norte',
+    data='2026-11-29', data_txt='29 nov. 2026',
+    etiqueta='Liga Betclic Masculina · 8.ª jornada',
+    titulo='Liga Betclic: FC Porto ganha o dérbi ao CD Póvoa e Vitória SC vence no último segundo',
+    resumo='O FC Porto venceu o CD Póvoa por 83-74, o Vitória SC ganhou em Oliveira de Azeméis por 85-84 e Gonçalo Delgado entrou no Cinco Ideal da jornada.',
+    lead=('O FC Porto ganhou o dérbi do Norte ao CD Póvoa / ESC Online por 83-74, este domingo, na Dragão Arena, e fechou a 8.ª jornada da Liga Betclic Masculina. '
+          'No sábado, o Vitória SC venceu a UD Oliveirense por 85-84, com um lançamento nos últimos segundos.'),
+    corpo=[
+        ('FC Porto controla o dérbi', [
+            'Os dragões entraram melhor, com um parcial de 23-14 no 1.º período, e foram para o intervalo a vencer por 45-31. '
+            'O CD Póvoa reagiu no 3.º período (16-23) e reduziu para 61-54, mas o FC Porto ganhou o último por 22-20.',
+            'A equipa da Póvoa de Varzim ganhou a luta das tabelas por 48-36, mas os portistas foram mais eficazes no lançamento e fizeram 11 roubos de bola. '
+            'Gonçalo Delgado foi o MVP do jogo, com 14 pontos, 9 ressaltos e 24 de valorização. No CD Póvoa, Brody Whitaker e Abdulrahman Bah marcaram 15 pontos cada.']),
+        ('Finais apertados no sábado', [
+            'Em Oliveira de Azeméis, Prentiss Nixon pôs a UD Oliveirense na frente a 20 segundos do fim, mas Malcom Drumwright (18 pontos, 11 assistências) deu a vitória ao Vitória SC por 85-84.',
+            'O SC Braga esteve na frente durante grande parte do jogo em Carcavelos, mas perdeu com o Queluz por 82-76 depois de um último período de 25-14. '
+            'Jordan Sibert (19 pontos) e Abou Gakou (18 pontos, 9 ressaltos) foram os melhores dos bracarenses.',
+            'Em Aveiro, o Esgueira perdeu com o CAB Madeira por 82-86, apesar dos 21 pontos de Prince Onyeka Jr. '
+            'No domingo, a Ovarense GAVEX quase recuperou de 12 pontos de desvantagem na Luz e perdeu por 88-85 com o SL Benfica.']),
+        ('Três do Norte no Cinco Ideal', [
+            'Justice Shoats, do Queluz, foi o MVP da jornada. O Cinco Ideal tem três jogadores de equipas do Norte e de Aveiro: '
+            'Gonçalo Delgado (FC Porto), Abou Gakou (SC Braga) e Prince Onyeka Jr. (Esgueira Aveiro OLI), com Miguel Tomley (CAB Madeira).']),
+    ],
+    proximo='A agenda dos jogos em casa das equipas do Norte na Liga Betclic está na página inicial do Norte Basket. Fonte: notícias e estatísticas da FPB.',
+    resultados=LB_J8,
 ), dict(
     slug='cn1-7-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
