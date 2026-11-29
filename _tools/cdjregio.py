@@ -19,6 +19,7 @@ CASA = 'Pavilhão de Desportos de Vila do Conde'
 
 # (data, escalão, casa, pts_casa, fora, pts_fora, competição)
 RESULTADOS = [
+    ('28 nov.', 'Sénior Masculino', 'Mirandela BC / O Cerdoura', 55, 'CD José Régio', 66, 'Nacional 2.ª Divisão'),
     ('21 nov.', 'Sénior Masculino', 'CD José Régio', 70, 'GDB Leça', 76, 'Nacional 2.ª Divisão'),
     ('18 out.', 'Sub-14 Masculino A', 'CD José Régio', 86, 'CAA Salesianos', 34, 'Distrital 1.ª Divisão'),
     ('17 out.', 'Sénior Masculino', 'CD José Régio', 71, 'NCR Valongo', 89, 'Nacional 2.ª Divisão'),
@@ -53,8 +54,8 @@ PROXIMOS = [
 # Coberturas Usina: dict(slug, data, titulo, resumo, capa='img/x.jpg', fotos=[...], yt='ID', ig='URL', story='/web-stories/x/')
 COBERTURAS = [
     dict(slug='taca-naval-2026', data='Domingo, 29 de novembro de 2026', titulo='CD José Régio × Naval · Taça',
-         resumo='Jogo da Taça no Pavilhão de Desportos de Vila do Conde, às 14:45. Fotos do aquecimento e do 1.º período; o resultado, os lances e o vídeo chegam no fim do jogo.',
-         capa='img/taca-naval-5.jpg', fotos=['img/taca-naval-5.jpg', 'img/taca-naval-6.jpg', 'img/taca-naval-7.jpg', 'img/taca-naval-1.jpg', 'img/taca-naval-2.jpg', 'img/taca-naval-3.jpg'],
+         resumo='Jogo da Taça no Pavilhão de Desportos de Vila do Conde, às 14:45. No fim do 1.º período, o CD José Régio ganhava por 19-16. O resultado final, os lances e o vídeo chegam no fim do jogo.',
+         capa='img/taca-naval-8.jpg', fotos=['img/taca-naval-8.jpg', 'img/taca-naval-9.jpg', 'img/taca-naval-5.jpg', 'img/taca-naval-6.jpg', 'img/taca-naval-10.jpg', 'img/taca-naval-7.jpg'],
          ig='https://www.instagram.com/nortebasket/'),
     dict(slug='apresentacao-2026', data='Sábado, 17 de outubro de 2026', titulo='Apresentação das equipas e Sénior × NCR Valongo',
          resumo='Noite de apresentação das equipas da época 2026/2027 no Pavilhão de Desportos, seguida do jogo da equipa sénior com o NCR Valongo (71–89), no Nacional da 2.ª Divisão. O pavilhão veio abaixo com um triplo mesmo em cima do apito do primeiro tempo.',

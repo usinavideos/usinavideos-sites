@@ -58,6 +58,29 @@ N2 = dict(titulo='Nacional 2.ª Divisão Masculina', quando='21 nov. 2026',
           fonte=('CD José Régio', 'https://usinavideos.pt/cdjregio/'),
           jogos=[('CD José Régio', 70, 'GDB Leça', 76)])
 
+FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 28 e 29 nov. (resultados FPB)
+    dict(titulo='Proliga', quando='28 nov. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11441/'),
+         jogos=[('ILLIABUM CLUBE/MARGRES', 78, 'Maia Basket', 89), ('BSA-GALP', 77, 'SC Vasco da Gama', 50),
+                ('Galitos Barreiro ACEDE', 78, 'Basquete Barcelos SANCAR', 61), ('Sangalhos DC / CRB', 85, 'FC Barreirense', 61),
+                ('Sampaense INSPECENTRO', 66, 'Galitos HELIFLEX', 88)]),
+    dict(titulo='2.ª Divisão Masculina', quando='28 nov. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11443/'),
+         jogos=[('Mirandela BC / O CERDOURA', 55, 'CDJ Régio', 66), ('GDB Leça', 62, 'BC Valença', 88),
+                ('SC Muya', 77, 'CAAS Padaria Ribeiro', 84), ('BC Limiense', 58, 'NCR Valongo', 84),
+                ('CD Aves', 64, 'Maia Basket B', 66), ('Atómicos Farmácia Sanal', 40, 'FC Porto B', 92),
+                ('Bolacesto / Fullscreen', 62, 'ACR Vigorosa', 53), ('GRIB', 74, 'NDA Pombal', 62),
+                ('ACR Vale Cambra', 42, 'SC Conimbricense', 63)]),
+    dict(titulo='Liga Betclic Feminina', quando='28 nov. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11445/'),
+         jogos=[('GDRAR', 82, 'Esgueira Aveiro ECOVALOR', 78), ('Clube União Sportiva', 72, 'SC Coimbrões', 62)]),
+    dict(titulo='1.ª Divisão Feminina', quando='28 nov. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11446/'),
+         jogos=[('SC Coimbrões B', 41, 'CD Póvoa', 76), ('CLIP Teams', 90, 'Académico FC', 36),
+                ('CPN ANTARTE', 51, 'Maia Basket', 41), ('SC Braga', 80, 'Galitos FFONSECA', 73)]),
+    dict(titulo='2.ª Divisão Feminina', quando='28 e 29 nov. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11447/'),
+         jogos=[('AC Astromil', 48, 'Guifões SC', 80), ('ATC', 27, 'Club 5Basket JBL M&PUB', 103),
+                ('GDBL/Pousadinha Paradela', 59, 'UAA Aroso / Sporvap Audi', 65), ('SC Vasco da Gama', 58, 'GiCA', 51),
+                ('UD Oliveirense', 56, 'Beira-Mar / Trevo Imobili', 50), ('CDE Francisco Franco B', 54, 'BC Limiense', 66),
+                ('Club Sport Marítimo/CAB', 102, 'BC Limiense', 74)]),
+]
+
 FPB_CN1 = 'https://www.fpb.pt/competicao/11442'
 ATUALIZADO = '29 nov. 2026'
 # Classificação CN1 Masculina 1.ª fase (FPB, após 6 jornadas): (equipa, J, V, D, PM, PS, PTS)
@@ -97,8 +120,10 @@ DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líde
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
 COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
-             texto='Estamos no pavilhão. Fotos do aquecimento e do 1.º período; o resultado, os lances e o vídeo chegam no fim do jogo.',
-             fotos=[('/cdjregio/img/taca-naval-5', 'Desconto de tempo do CD José Régio no 1.º período'),
+             texto='Estamos no pavilhão. No fim do 1.º período, o CD José Régio ganhava por 19-16. O resultado final, os lances e o vídeo chegam no fim do jogo.',
+             fotos=[('/cdjregio/img/taca-naval-8', 'Cesto no jogo CD José Régio × Naval'),
+                    ('/cdjregio/img/taca-naval-9', 'Lance livre do CD José Régio'),
+                    ('/cdjregio/img/taca-naval-5', 'Desconto de tempo do CD José Régio no 1.º período'),
                     ('/cdjregio/img/taca-naval-6', 'Ataque do CD José Régio, com o n.º 21 com a bola, frente à defesa do Naval'),
                     ('/cdjregio/img/taca-naval-7', 'Transição no jogo CD José Régio × Naval'),
                     ('/cdjregio/img/taca-naval-1', 'Aquecimento do CD José Régio no Pavilhão de Desportos de Vila do Conde'),
@@ -522,6 +547,7 @@ def home():
     prox = ''.join(
         f'<li><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
         f'<span class="meta" style="display:block">{e(sr)} · {e(pv)}, {e(lc)}</span></span></li>' for d, h, a, b, sr, pv, lc in PROX_CN1)
+    fimsemana = ''.join(board(r) for r in FIMSEMANA)
     mais = ''.join(f'<li><a class="lk" href="noticias/{m["slug"]}/">{e(m["titulo"])}</a> <span class="meta">· {e(m["data_txt"])}</span></li>' for m in NOTICIAS[1:])
     mais = f'<ul style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">{mais}</ul>' if mais else ''
     cobs = ''.join(
@@ -583,6 +609,9 @@ def home():
 <p class="src">Fonte: <a href="https://www.fpb.pt/competicoes/">calendários da FPB</a>, jogos em casa no Grande Porto, Póvoa e Vila do Conde</p></div>
 </div>
 <div class="grid2" style="margin-top:56px">{classif(*CLASS[0])}{classif(*CLASS[1])}</div>
+<h3 style="text-transform:uppercase;margin:56px 0 4px">Outros resultados do fim de semana</h3>
+<p class="mut" style="margin-bottom:24px">Equipas do Norte e de Aveiro nas outras competições nacionais. Os jogos de domingo que ainda decorrem entram quando a FPB fechar a ficha.</p>
+<div class="grid2">{fimsemana}</div>
 <p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 7 jornadas</p>
 </div></section>
 
