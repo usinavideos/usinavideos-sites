@@ -42,47 +42,58 @@ CN1_J6 = dict(
            ('SC Beira-Mar', 102, 'Gafanha Rascunhos Urbano', 67),
            ('FC Gaia', 78, 'Académico FC', 65)])
 
+CN1_J7 = dict(
+    titulo='CN1 Masculina · 7.ª jornada', quando='28 e 29 nov. 2026',
+    fonte=('FPB', 'https://www.fpb.pt/resultados/11442/'),
+    jogos=[('Club 5Basket Gondomar', 88, 'CBP–TEB', 98),
+           ('GDAS Basket / Forte Store', 78, 'Guifões SC', 81),
+           ('CB Viana NORTALUGA', 53, 'FAC – Crédito Agrícola', 44),
+           ('SC Vasco da Gama B', 88, 'AJCOD', 71),
+           ('AD Sanjoanense', 83, 'Juvemaia Mecprec', 88),
+           ('FIDES', 74, 'SC Beira-Mar', 91),
+           ('Gafanha Rascunhos Urbano', 58, 'FC Gaia', 92),
+           ('Académico FC', 90, 'Olivais FC', 92)])
+
 N2 = dict(titulo='Nacional 2.ª Divisão Masculina', quando='21 nov. 2026',
           fonte=('CD José Régio', 'https://usinavideos.pt/cdjregio/'),
           jogos=[('CD José Régio', 70, 'GDB Leça', 76)])
 
 FPB_CN1 = 'https://www.fpb.pt/competicao/11442'
-ATUALIZADO = '24 nov. 2026'
+ATUALIZADO = '29 nov. 2026'
 # Classificação CN1 Masculina 1.ª fase (FPB, após 6 jornadas): (equipa, J, V, D, PM, PS, PTS)
 CLASS = [
-    ('Série A', [('CBP–TEB', 6, 5, 1, 514, 387, 11), ('Club 5Basket Gondomar', 6, 5, 1, 482, 405, 11),
-                 ('GDAS Basket / Forte Store', 6, 4, 2, 468, 383, 10), ('FAC – Crédito Agrícola', 6, 3, 3, 420, 426, 9),
-                 ('Guifões SC', 6, 3, 3, 510, 455, 9), ('SC Vasco da Gama B', 6, 3, 3, 445, 479, 9),
-                 ('CB Viana NORTALUGA', 6, 1, 5, 415, 411, 7), ('AJCOD', 6, 0, 6, 264, 572, 6)]),
-    ('Série B', [('Juvemaia Mecprec', 6, 5, 1, 437, 432, 11), ('SC Beira-Mar', 6, 4, 2, 473, 414, 10),
-                 ('FC Gaia', 6, 4, 2, 465, 402, 10), ('Académico FC', 6, 3, 3, 490, 463, 9),
-                 ('Olivais FC', 5, 3, 2, 421, 379, 8), ('AD Sanjoanense', 5, 3, 2, 368, 384, 8),
-                 ('FIDES', 6, 1, 5, 452, 531, 7), ('Gafanha Rascunhos Urbano', 6, 0, 6, 422, 523, 6)]),
+    ('Série A', [('CBP–TEB', 7, 6, 1, 612, 475, 13), ('Club 5Basket Gondomar', 7, 5, 2, 570, 503, 12),
+                 ('Guifões SC', 7, 4, 3, 591, 533, 11), ('SC Vasco da Gama B', 7, 4, 3, 533, 550, 11),
+                 ('GDAS Basket / Forte Store', 7, 4, 3, 546, 464, 11), ('FAC – Crédito Agrícola', 7, 3, 4, 464, 479, 10),
+                 ('CB Viana NORTALUGA', 7, 2, 5, 468, 455, 9), ('AJCOD', 7, 0, 7, 335, 660, 7)]),
+    ('Série B', [('Juvemaia Mecprec', 7, 6, 1, 525, 515, 13), ('SC Beira-Mar', 7, 5, 2, 564, 488, 12),
+                 ('FC Gaia', 7, 5, 2, 557, 460, 12), ('Olivais FC', 6, 4, 2, 513, 469, 10),
+                 ('Académico FC', 7, 3, 4, 580, 555, 10), ('AD Sanjoanense', 6, 3, 3, 451, 472, 9),
+                 ('FIDES', 7, 1, 6, 526, 622, 8), ('Gafanha Rascunhos Urbano', 7, 0, 7, 480, 615, 7)]),
 ]
 # Próxima ronda (calendário FPB): (dia, hora, casa, fora, série, pavilhão, localidade)
 PROX_CN1 = [
-    ('Sáb. 28 nov.', '15:30', 'AD Sanjoanense', 'Juvemaia Mecprec', 'Série B', 'Pav. Municipal Paulo Pinto', 'São João da Madeira'),
-    ('Sáb. 28 nov.', '16:30', 'Club 5Basket Gondomar', 'CBP–TEB', 'Série A', 'Pav. Municipal São Pedro da Cova', 'São Pedro da Cova'),
-    ('Sáb. 28 nov.', '18:30', 'Gafanha Rascunhos Urbano', 'FC Gaia', 'Série B', 'Pav. Desportivo da Gafanha Nazaré', 'Gafanha da Nazaré'),
-    ('Sáb. 28 nov.', '18:30', 'Académico FC', 'Olivais FC', 'Série B', 'Pavilhão Mário Navega', 'Porto'),
-    ('Sáb. 28 nov.', '20:45', 'FIDES', 'SC Beira-Mar', 'Série B', 'Escola Secundária de Valbom', 'Valbom'),
-    ('Sáb. 28 nov.', '21:00', 'GDAS Basket / Forte Store', 'Guifões SC', 'Série A', 'Pav. Esc. André Soares', 'Braga'),
-    ('Sáb. 28 nov.', '21:30', 'CB Viana NORTALUGA', 'FAC – Crédito Agrícola', 'Série A', 'Pav. Municipal Stª Maria Maior', 'Stª Maria Maior'),
-    ('Dom. 29 nov.', '11:45', 'SC Vasco da Gama B', 'AJCOD', 'Série A', 'Parque das Camélias', 'Porto'),
+    ('Sáb. 5 dez.', '15:00', 'AD Sanjoanense', 'Académico FC', 'Série B', 'Pav. Municipal Paulo Pinto', 'São João da Madeira'),
+    ('Sáb. 5 dez.', '16:30', 'Club 5Basket Gondomar', 'FAC – Crédito Agrícola', 'Série A', 'Pav. Municipal São Pedro da Cova', 'São Pedro da Cova'),
+    ('Sáb. 5 dez.', '18:30', 'Juvemaia Mecprec', 'SC Beira-Mar', 'Série B', 'Pav. Municipal Nogueira da Maia', 'Nogueira da Maia'),
+    ('Sáb. 5 dez.', '18:30', 'Gafanha Rascunhos Urbano', 'Olivais FC', 'Série B', 'Pav. Desportivo da Gafanha Nazaré', 'Gafanha da Nazaré'),
+    ('Sáb. 5 dez.', '20:45', 'FIDES', 'FC Gaia', 'Série B', 'Escola Secundária de Valbom', 'Valbom'),
+    ('Sáb. 5 dez.', '21:00', 'GDAS Basket / Forte Store', 'CBP–TEB', 'Série A', 'Pav. Esc. André Soares', 'Braga'),
+    ('Sáb. 5 dez.', '21:30', 'AJCOD', 'Guifões SC', 'Série A', 'Escola Secundária da Lagoa', 'Lagoa'),
+    ('Dom. 6 dez.', '11:45', 'SC Vasco da Gama B', 'CB Viana NORTALUGA', 'Série A', 'Parque das Camélias', 'Porto'),
 ]
 # Melhores marcadores das equipas do Norte e de Aveiro (FPB, estatística de atletas, totais após 6 jogos):
 # (atleta, equipa, J, PTS, RT, AS)
-MARC = [('Paul Johnson', 'Gafanha Rascunhos Urbano', 6, 156, 26, 17),
-        ('Jacquelino Mendonça', 'SC Beira-Mar', 6, 148, 81, 2),
-        ('Zach Smith', 'Juvemaia Mecprec', 6, 135, 27, 19),
-        ('Carlos Mota', 'FAC – Crédito Agrícola', 6, 107, 50, 22),
-        ('Pedro Oliveira', 'Guifões SC', 6, 107, 22, 21),
-        ('Gustavo Nunes', 'Guifões SC', 6, 105, 74, 9)]
+MARC = [('Paul Johnson', 'Gafanha Rascunhos Urbano', 7, 175, 34, 19),
+        ('Jacquelino Mendonça', 'SC Beira-Mar', 7, 153, 86, 3),
+        ('Zach Smith', 'Juvemaia Mecprec', 7, 153, 33, 24),
+        ('Gustavo Nunes', 'Guifões SC', 7, 123, 88, 10),
+        ('Pedro Oliveira', 'Guifões SC', 7, 123, 23, 22)]
 # Destaques: (número, título, texto)
-DEST = [('11', 'Duelo de líderes em São Pedro da Cova', 'Gondomar e CBP–TEB recebem-se no sábado, às 16:30, ambos com 11 pontos no topo da Série A.'),
-        ('26,0', 'Paul Johnson é o melhor marcador da CN1', 'O atleta do Gafanha Rascunhos Urbano soma 156 pontos em 6 jogos, a melhor média de toda a competição.'),
-        ('29,7', 'Mendonça é o 2.º em valorização', 'Jacquelino Mendonça (SC Beira-Mar) tem 29,7 de valorização média e 81 ressaltos em 6 jogos.'),
-        ('5–1', 'Juvemaia lidera a Série B', 'O Juvemaia Mecprec tem 5 vitórias em 6 jogos e joga sábado em São João da Madeira.')]
+DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líderes em São Pedro da Cova, 98-88 ao Gondomar, e soma 6 vitórias em 7 jogos.'),
+        ('25,0', 'Paul Johnson é o melhor marcador da CN1', 'O atleta do Gafanha Rascunhos Urbano soma 175 pontos em 7 jogos.'),
+        ('88', 'Os ressaltos de Gustavo Nunes', 'O atleta do Guifões SC leva 88 ressaltos em 7 jogos. Sábado, a equipa ganhou em Braga, 81-78.'),
+        ('6–1', 'Juvemaia continua a liderar a Série B', 'Venceu em São João da Madeira, 88-83, e recebe o 2.º, o SC Beira-Mar, no sábado.')]
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
 COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
@@ -125,6 +136,30 @@ SERVICOS = [
 ]
 
 NOTICIAS = [dict(
+    slug='cn1-7-jornada-norte',
+    data='2026-11-29', data_txt='29 nov. 2026',
+    etiqueta='CN1 Masculina · 7.ª jornada',
+    titulo='CN1: CBP–TEB ganha o duelo de líderes e fica sozinho no topo da Série A',
+    resumo='O CBP–TEB venceu em São Pedro da Cova, o Guifões ganhou em Braga e o Juvemaia continua a liderar a Série B.',
+    lead=('O CBP–TEB foi a São Pedro da Cova vencer o Club 5Basket Gondomar por 98-88 e ficou sozinho no 1.º lugar da Série A '
+          'da CN1 Masculina, com 6 vitórias em 7 jogos. A 7.ª jornada jogou-se a 28 e 29 de novembro.'),
+    corpo=[
+        ('Série A: Guifões ganha em Braga', [
+            'O duelo entre os dois líderes da Série A acabou com 10 pontos de diferença para o CBP–TEB, que soma agora 13 pontos, mais um do que o Gondomar.',
+            'O Guifões SC ganhou ao GDAS Basket / Forte Store em Braga, por 81-78, e subiu ao 3.º lugar, com 11 pontos, empatado com o SC Vasco da Gama B e o GDAS.',
+            'O CB Viana NORTALUGA venceu o FAC – Crédito Agrícola por 53-44, o resultado mais baixo da jornada, e o SC Vasco da Gama B ganhou ao AJCOD por 88-71, no Porto.']),
+        ('Série B: Juvemaia segura a liderança', [
+            'O Juvemaia Mecprec ganhou em São João da Madeira à AD Sanjoanense por 88-83 e continua no 1.º lugar, com 6 vitórias em 7 jogos.',
+            'Atrás, o SC Beira-Mar venceu em Valbom o FIDES por 91-74, e o FC Gaia fez a maior diferença da jornada, 92-58 ao Gafanha Rascunhos Urbano. Os dois têm 12 pontos.',
+            'O Académico FC perdeu em casa com o Olivais FC por 90-92.']),
+        ('Os números da época', [
+            'Paul Johnson, do Gafanha Rascunhos Urbano, continua a ser o melhor marcador da CN1, com 175 pontos em 7 jogos (25,0 por jogo). '
+            'Gustavo Nunes, do Guifões SC, leva 88 ressaltos, 12,6 por jogo.']),
+    ],
+    proximo=('No sábado, 5 de dezembro, o líder CBP–TEB joga em Braga com o GDAS Basket / Forte Store (21:00). '
+             'Na Série B, o Juvemaia Mecprec recebe o 2.º classificado, o SC Beira-Mar, às 18:30, no Pavilhão Municipal de Nogueira da Maia.'),
+    resultados=CN1_J7,
+), dict(
     slug='cn1-6-jornada-norte',
     data='2026-11-24', data_txt='24 nov. 2026',
     etiqueta='CN1 Masculina · 6.ª jornada',
@@ -483,6 +518,8 @@ def home():
     prox = ''.join(
         f'<li><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
         f'<span class="meta" style="display:block">{e(sr)} · {e(pv)}, {e(lc)}</span></span></li>' for d, h, a, b, sr, pv, lc in PROX_CN1)
+    mais = ''.join(f'<li><a class="lk" href="noticias/{m["slug"]}/">{e(m["titulo"])}</a> <span class="meta">· {e(m["data_txt"])}</span></li>' for m in NOTICIAS[1:])
+    mais = f'<ul style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">{mais}</ul>' if mais else ''
     cobs = ''.join(
         f'<article class="cob"><div><span class="live">Hoje</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
         f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a></p></div>'
@@ -512,6 +549,7 @@ def home():
 <span class="meta">Freire Neto · {e(n['data_txt'])}</span><a class="lk" href="noticias/{n['slug']}/">Ler a notícia completa</a></div>
 <div class="side">{board(n['resultados'])}</div>
 </article>
+{mais}
 </div></section>
 
 <section id="videos"><div class="wrap">
@@ -535,17 +573,17 @@ def home():
 <section id="agenda"><div class="wrap">
 <div class="head"><h2>Agenda e resultados</h2><p class="mut">Liga Betclic, Proliga, CN1, 2.ª Divisão e 1.ª Divisão Feminina. Dados da FPB, atualizados a {ATUALIZADO}.</p></div>
 <div class="grid2">
-<div style="display:flex;flex-direction:column;gap:40px">{board(CN1_J6)}{board(N2)}</div>
+<div style="display:flex;flex-direction:column;gap:40px">{board(CN1_J7)}{board(N2)}</div>
 <div><h3 style="text-transform:uppercase;margin-bottom:12px">Próximos jogos · CN1</h3><ul class="agenda">{prox}</ul>
 <h3 style="text-transform:uppercase;margin:32px 0 12px">Próximos jogos · Liga Betclic, Proliga e outras</h3><ul class="agenda">{agenda}</ul>
 <p class="src">Fonte: <a href="https://www.fpb.pt/competicoes/">calendários da FPB</a>, jogos em casa no Grande Porto, Póvoa e Vila do Conde</p></div>
 </div>
 <div class="grid2" style="margin-top:56px">{classif(*CLASS[0])}{classif(*CLASS[1])}</div>
-<p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 6 jornadas</p>
+<p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 7 jornadas</p>
 </div></section>
 
 <section id="numeros"><div class="wrap">
-<div class="head"><h2>Destaques e números</h2><p class="mut">Estatísticas oficiais da FPB após 6 jornadas da CN1 Masculina.</p></div>
+<div class="head"><h2>Destaques e números</h2><p class="mut">Estatísticas oficiais da FPB após 7 jornadas da CN1 Masculina.</p></div>
 <div class="dests">{dests}</div>
 <div class="grid2" style="margin-top:48px">{marcadores()}
 <div><h3 style="text-transform:uppercase;margin-bottom:12px">Como ler</h3>
