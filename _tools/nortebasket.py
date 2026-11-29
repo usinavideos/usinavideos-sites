@@ -173,6 +173,39 @@ SERVICOS = [
     ('Vídeo para patrocinadores', 'Peças institucionais que mostram a marca do patrocinador em campo.'),
 ]
 
+BOX_TACA = dict(
+    fonte='https://www.fpb.pt/ficha-de-jogo/?internalID=422687',
+    equipas=[
+        ('CD José Régio · treinador Hélder Evangelista', [
+            ('6', 'Afonso Gonçalves', '33:12', 16, 3, 2, 18), ('11', 'Diego Sousa', '36:55', 14, 4, 5, 18),
+            ('44', 'Miguel Lessa', '28:48', 13, 4, 3, 17.5), ('21', 'Diogo Mendes', '40:00', 10, 2, 5, 6),
+            ('2', 'Vasco Azevedo', '29:53', 8, 2, 2, 5.5), ('16', 'Pedro Lima', '24:17', 3, 0, 0, -3),
+            ('15', 'Aristides Paris', '06:55', 0, 2, 1, 1.5)]),
+        ('Naval · treinador Jorge Dias', [
+            ('14', 'Gonçalo Barbosa', '33:16', 32, 12, 1, 40.5), ('13', 'Harrison Oriakhi', '29:24', 21, 10, 3, 28),
+            ('44', 'José Carvalhal', '32:08', 8, 8, 3, 15.5), ('11', 'Ryan Montoya', '34:48', 6, 3, 6, 9.5),
+            ('27', 'Guilherme Aroso', '12:58', 2, 1, 0, -1), ('9', 'Francisco Pinto', '23:43', 0, 2, 3, -1.5),
+            ('6', 'Rui Craveiro', '12:10', 0, 2, 0, -3), ('22', 'Martim Carvalhal', '11:04', 0, 1, 0, -3),
+            ('7', 'Duarte Gomes', '05:19', 0, 1, 1, 2.5), ('24', 'Rodrigo Pereira', '05:10', 0, 0, 0, -1)]),
+    ],
+    equipa=[('Ressaltos', 18, 43), ('Ressaltos ofensivos', 6, 16), ('Pontos no garrafão', 20, 40), ('Pontos de 2.ª oportunidade', 5, 16),
+            ('Perdas de bola', 13, 25), ('Pontos após perdas de bola', 20, 8), ('Pontos do banco', 16, 2), ('Triplos', '10/28', '5/17')])
+
+
+def boxscore(bx):
+    out = ''
+    for nome, js in bx['equipas']:
+        rows = ''.join(f'<tr><td class="p">{n}</td><td class="e">{e(j)}</td><td class="hide">{m}</td><td class="pts">{pt}</td><td>{tr}</td><td>{a}</td>'
+                       f'<td class="hide">{str(v).replace(".", ",")}</td></tr>' for n, j, m, pt, tr, a, v in js)
+        out += (f'<div class="scroll" style="margin-top:24px"><table class="cls"><caption>{e(nome)}</caption><thead><tr><th>#</th><th>Atleta</th>'
+                f'<th class="hide">Min</th><th>Pts</th><th>Ress</th><th>Ast</th><th class="hide">Val</th></tr></thead><tbody>{rows}</tbody></table></div>')
+    rows = ''.join(f'<tr><td class="e">{e(k)}</td><td class="pts">{a}</td><td>{b}</td></tr>' for k, a, b in bx['equipa'])
+    out += (f'<div class="scroll" style="margin-top:24px"><table class="cls"><caption>Números das equipas</caption><thead><tr><th>Estatística</th>'
+            f'<th>Régio</th><th>Naval</th></tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="src">Fonte: <a href="{bx["fonte"]}">ficha oficial do jogo, FPB</a></p>')
+    return out
+
+
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
                jogos=[('CD José Régio', 64, 'Naval', 69)])
 
@@ -205,7 +238,7 @@ NOTICIAS = [dict(
              'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
-    resultados=TACA_29,
+    resultados=TACA_29, box=BOX_TACA,
 ), dict(
     slug='cn1-7-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -718,6 +751,7 @@ def noticia(n):
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 <div class="res">{board(n['resultados'])}</div>
+{('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
 <div class="share"><a class="btn s" href="{partilha}">{WA_SVG}Partilhar no WhatsApp</a></div>
 <div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
