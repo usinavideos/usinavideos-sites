@@ -120,7 +120,7 @@ DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líde
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
 COBS = [dict(titulo='CD José Régio 64–69 Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
-             texto='O Naval venceu o CD José Régio por 69-64. O Régio ganhou o 1.º período (19-16) e o Naval chegou ao intervalo na frente (41-33). No último período o Régio ainda passou para a frente, mas o Naval fechou o jogo. Barbosa (32) e Oriakhi (21) foram os melhores marcadores do Naval; no Régio, Gonçalves fez 16, Sousa 14 e Lessa 13.',
+             texto='O Naval venceu por 69-64, na 3.ª eliminatória da Taça de Portugal. O Régio ainda passou para a frente no último período, mas o Naval ganhou nas tabelas (43-18 ressaltos) e no garrafão (40-20). Gonçalo Barbosa fez 32 pontos e Harrison Oriakhi 21; no Régio, Afonso Gonçalves marcou 16, Diego Sousa 14 e Miguel Lessa 13. Fonte: ficha de jogo da FPB.',
              fotos=[('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitória junto ao banco'),
                     ('/cdjregio/img/taca-naval-25', 'Lance livre no último período do CD José Régio × Naval'),
                     ('/cdjregio/img/taca-naval-20', 'Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval'),
@@ -173,30 +173,38 @@ SERVICOS = [
     ('Vídeo para patrocinadores', 'Peças institucionais que mostram a marca do patrocinador em campo.'),
 ]
 
-TACA_29 = dict(titulo='Taça · Sénior Masculino', quando='29 nov. 2026 · Vila do Conde', fonte=('placar do pavilhão', 'https://usinavideos.pt/cdjregio/'),
+TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
                jogos=[('CD José Régio', 64, 'Naval', 69)])
 
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
-    etiqueta='Taça · Sénior Masculino',
-    titulo='Taça: Naval vence em Vila do Conde, 69-64, com 32 pontos de Barbosa',
-    resumo='O Naval ganhou ao CD José Régio por 69-64, no Pavilhão de Desportos de Vila do Conde, depois de o Régio ter estado na frente no último período.',
-    lead=('O Naval venceu o CD José Régio por 69-64, este domingo, no Pavilhão de Desportos de Vila do Conde, em jogo da Taça. '
-          'Barbosa foi o melhor marcador, com 32 pontos.'),
+    etiqueta='Taça de Portugal · 3.ª eliminatória',
+    titulo='Taça: Naval vence a batalha de Vila do Conde, 69-64, com 32 pontos de Barbosa',
+    resumo='O Naval ganhou ao CD José Régio por 69-64 na 3.ª eliminatória da Taça de Portugal, num jogo decidido nos detalhes e dentro do garrafão.',
+    lead=('O Naval venceu o CD José Régio por 69-64, este domingo, no Pavilhão de Desportos de Vila do Conde, na 3.ª eliminatória da Taça de Portugal (Zona Norte 1). '
+          'Foi um jogo disputado e decidido nos detalhes: o Naval ganhou as tabelas por 43-18 e fez 40 pontos dentro do garrafão, o dobro do Régio.'),
     corpo=[
-        ('Régio entra melhor, Naval responde', [
-            'O CD José Régio ganhou o 1.º período por 19-16. No 2.º, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-33.']),
-        ('Reviravolta no último período', [
-            'No 3.º período a equipa da casa reduziu para 51-53 e, no arranque do último, um triplo de Azevedo pôs o Régio na frente. '
-            'A 6:02 do fim, o Régio vencia por 58-56.',
-            'O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4 nos últimos três minutos.']),
-        ('Os números', [
-            'No Naval, Barbosa marcou 32 pontos e Oriakhi 21, seguidos de Ramos (n.º 44), com 8, e Montoya, com 6. '
-            'No CD José Régio, Gonçalves fez 16, Sousa 14, Lessa 13, Mendes 10 e Azevedo 8.',
-            'Números do placar do pavilhão. Os números oficiais chegam com a ficha do jogo.']),
+        ('Como foi o jogo', [
+            'O Régio ganhou o 1.º período por 18-16. No 2.º, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-32.',
+            'A equipa da casa respondeu com um 3.º período de 19-12, reduziu para 51-53 e, no arranque do último, um triplo de Vasco Azevedo pô-la na frente. '
+            'A 6:02 do fim, o Régio vencia por 58-56. O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. '
+            'O marcador teve 6 empates e 10 mudanças de liderança.']),
+        ('A análise de Freire Neto', [
+            'Depois da confusão que envolveu o capitão do CD José Régio, Miguel Lessa, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
+            'Melhor para o Naval, que, com a imposição física de Harrison Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.',
+            'Os números confirmam-no: 40-20 em pontos no garrafão, 16-6 em ressaltos ofensivos e 16-5 em pontos de segunda oportunidade. '
+            'O Régio só não perdeu por mais porque obrigou o Naval a 25 perdas de bola e fez 20 pontos a partir delas.']),
+        ('Os destaques', [
+            'Gonçalo Barbosa (n.º 14) foi o melhor em campo: 32 pontos, 12 ressaltos, 10 em 13 lançamentos de dois e 6 em 8 lances livres, com 40,5 de valorização. '
+            'Harrison Oriakhi (n.º 13) juntou 21 pontos e 10 ressaltos, com 10 em 13 de dois. Ryan Montoya fez 6 assistências.',
+            'No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos e 2 triplos. '
+            'Diego Sousa marcou 14, com 4 triplos em 7 tentativas e 5 assistências, e Miguel Lessa fez 13, com 5 em 6 de dois.']),
     ],
-    proximo='O CD José Régio volta a jogar em casa na terça-feira, 1 de dezembro, às 15:00, com o SC Muya, no Nacional da 2.ª Divisão.',
+    proximo=('As duas equipas voltam à 2.ª Divisão Masculina. O CD José Régio recebe o SC Muya na terça-feira, 1 de dezembro, às 15:00, '
+             'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
+             'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
+             'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29,
 ), dict(
     slug='cn1-7-jornada-norte',
