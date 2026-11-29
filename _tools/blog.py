@@ -27,14 +27,14 @@ POSTS = [
     dict(slug='cd-jose-regio-naval-taca-de-portugal', cat='cases', date='2026-11-29',
          title='CD José Régio 64–69 Naval: a Taça decidiu-se nos detalhes em Vila do Conde',
          desc='O Naval venceu o CD José Régio por 69–64 na 3.ª eliminatória da Taça de Portugal. A Usina Vídeos fez a cobertura: fotos, reel, stories ao vivo e a crónica com as estatísticas da FPB.',
-         img='/img/blog/regio-naval-taca-2026-11-29.jpg', img_cap='Jogadores do Naval celebram a vitória junto ao banco, no Pavilhão de Desportos de Vila do Conde · foto Usina Vídeos',
+         img='/img/blog/regio-naval-taca-2026-11-29.jpg', img_cap='Jogadores do Naval celebram a vitória junto ao banco, no Pavilhão de Desportos de Vila do Conde · foto Freire Neto / Usina Vídeos',
          lead='Seis empates, dez mudanças de liderança e um final apertado. O Naval ganhou por 69–64 no Pavilhão de Desportos de Vila do Conde e seguiu em frente na Taça de Portugal.',
          body='''<p>A equipa sénior do CD José Régio recebeu o Naval no domingo, 29 de novembro, na 3.ª eliminatória da Taça de Portugal (Zona Norte 1). O Régio ganhou o 1.º período por 18–16, o Naval foi para o intervalo a vencer por 41–32 e a equipa da casa reagiu no 3.º período, com um parcial de 19–12. No último, o Régio ainda esteve na frente, mas o Naval fechou o jogo com um parcial de 7–4.</p>
 <h2>O jogo em vídeo</h2>
 <figure class="bf" style="max-width:420px;margin-left:auto;margin-right:auto"><video controls playsinline preload="none" poster="/nortebasket/video/taca-cdjr-naval.jpg" style="width:100%;border-radius:16px;background:#000" width="720" height="1280"><source src="/nortebasket/video/taca-cdjr-naval.mp4" type="video/mp4"></video><figcaption>Reel do jogo · Usina Vídeos para o Norte Basket</figcaption></figure>
 <h2>Os destaques</h2>
 <p>Gonçalo Barbosa, do Naval, foi o melhor em campo, com 32 pontos e 12 ressaltos. Harrison Oriakhi juntou 21 pontos e 10 ressaltos. No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos; Diego Sousa fez 14 e Miguel Lessa 13. O Naval dominou o garrafão: 40 pontos contra 20 (ficha oficial do jogo, FPB).</p>
-<figure class="bf"><img src="/cdjregio/img/taca-naval-20.jpg" alt="Diogo Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval" width="1800" height="1013" loading="lazy"><figcaption>O CD José Régio ataca o cesto no 3.º período · foto Usina Vídeos</figcaption></figure>
+<figure class="bf"><img src="/cdjregio/img/taca-naval-20.jpg" alt="Diogo Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval" width="1800" height="1013" loading="lazy"><figcaption>O CD José Régio ataca o cesto no 3.º período · foto Freire Neto / Usina Vídeos</figcaption></figure>
 <h2>Como fizemos a cobertura</h2>
 <p>Estivemos no pavilhão do aquecimento ao apito final: fotografia tratada no próprio dia, stories ao intervalo e no fim do jogo, uma web story, o reel e a crónica completa, com galeria e estatísticas, no <a href="/nortebasket/noticias/taca-cdjregio-naval/">Norte Basket</a>.</p>
 <p><a href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20vi%20a%20cobertura%20do%20CD%20Jos%C3%A9%20R%C3%A9gio%20%C3%97%20Naval%20e%20quero%20uma%20assim%20para%20o%20meu%20clube." target="_blank" rel="noopener" style="display:inline-block;background:#E5AE29;color:#211E1F;font-weight:700;padding:14px 24px;border-radius:4px;text-decoration:none">Pedir uma cobertura para o meu clube</a><br><small>Resposta no próprio dia · sem compromisso</small></p>''',
@@ -81,7 +81,7 @@ POSTS = [
     dict(slug='cd-jose-regio-gdb-leca-nacional-2-divisao', cat='cases', date='2026-11-23',
          title='CD José Régio 70–76 GDB Leça: derrota por seis pontos em Vila do Conde',
          desc='A equipa sénior do CD José Régio perdeu em casa com o GDB Leça por 70–76, no Nacional da 2.ª Divisão, no Pavilhão de Desportos de Vila do Conde.',
-         img='/img/blog/regio-leca-placard-2026-11-21.jpg', img_cap='O placard no fim do jogo, no Pavilhão de Desportos de Vila do Conde · foto Usina Vídeos',
+         img='/img/blog/regio-leca-placard-2026-11-21.jpg', img_cap='O placard no fim do jogo, no Pavilhão de Desportos de Vila do Conde · foto Freire Neto / Usina Vídeos',
          lead='Seis pontos separaram as duas equipas no fim. O GDB Leça venceu por 70–76 no Pavilhão de Desportos de Vila do Conde, no sábado à noite.',
          body='''<p>A equipa sénior masculina do CD José Régio recebeu o GDB Leça no sábado, 21 de novembro, às 21h00, para o Campeonato Nacional da 2.ª Divisão. O jogo acabou 70–76 para a equipa de Leça da Palmeira.</p>
 <h2>Os números do placard</h2>
@@ -97,7 +97,7 @@ POSTS = [
     dict(slug='jornalismo-desportivo-basquetebol-portugal', cat='cases', date='2026-11-22',
          title='Do rádio ao pavilhão: 30 anos de jornalismo desportivo, agora no basquetebol em Portugal',
          desc='Desde 1997 que Freire Neto faz jornalismo desportivo. Desde 2025, a Usina Vídeos produz highlights, entrevistas e coberturas de jogos e atletas de basquetebol em Portugal.',
-         img='/img/blog/basket-regio-matchball.jpg', img_cap='Atletas do CD José Régio e do MatchBall Showcase, em Vila do Conde · foto Usina Vídeos',
+         img='/img/blog/basket-regio-matchball.jpg', img_cap='Atletas do CD José Régio e do MatchBall Showcase, em Vila do Conde · foto Freire Neto / Usina Vídeos',
          lead='Quase 30 anos depois do primeiro microfone, a paixão é a mesma: contar o desporto de perto. Agora, nos pavilhões de Portugal.',
          body='''<p>Freire Neto começou no jornalismo desportivo em 1997. Desde então, fez vídeos e programas de rádio e televisão desportivos em todo o Nordeste e em vários estados do Brasil, sempre com o mesmo método: estar no local, conhecer as pessoas e contar a história completa, não só o resultado.</p>
 <h2>Do Brasil aos pavilhões de Portugal</h2>

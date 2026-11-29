@@ -235,7 +235,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <button class="lb-n" type="button" aria-label="Foto seguinte">›</button><span class="lb-c"></span></div>
 <div class="prog" aria-hidden="true"></div>
 <script>(function(){var lb=document.getElementById('lb');if(!lb)return;var im=lb.querySelector('img'),fc=lb.querySelector('figcaption'),ct=lb.querySelector('.lb-c'),items=[],i=0,last;
-function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: Usina Vídeos';ct.textContent=(i+1)+' / '+items.length;
+function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: Freire Neto / Usina Vídeos';ct.textContent=(i+1)+' / '+items.length;
 var n=items[(i+1)%items.length];if(n){var p=new Image();p.src=n.getAttribute('href');}if(window.gtag)gtag('event','galeria_foto',{foto:a.getAttribute('href')});}
 function open(g,k){items=[].slice.call(g.querySelectorAll('a[data-lb]'));last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(k);lb.querySelector('.lb-x').focus();}
 function close(){lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus();}

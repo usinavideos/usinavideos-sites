@@ -669,7 +669,7 @@ def home():
 <p class="prova"><span><b>Freire Neto</b> · jornalismo desportivo desde 1997</span><span><b>Usina Vídeos</b> · highlights de basquetebol desde 2025</span></p>
 </div>
 <figure class="foto"><img src="img/fotos/regio-ncr-1000.jpg" srcset="img/fotos/regio-ncr-640.jpg 640w, img/fotos/regio-ncr-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 480px" width="1000" height="1250" alt="Lançamento em suspensão de um atleta do CD José Régio, de preto, contra o NCR Valongo, de vermelho, no Pavilhão de Desportos de Vila do Conde" fetchpriority="high">
-<figcaption>CD José Régio × NCR Valongo · Nacional 2.ª Divisão · Foto: Usina Vídeos</figcaption></figure>
+<figcaption>CD José Régio × NCR Valongo · Nacional 2.ª Divisão · Foto: Freire Neto / Usina Vídeos</figcaption></figure>
 </div></section>
 
 <section id="noticias"><div class="wrap">
@@ -771,13 +771,13 @@ def noticia(n):
 <span class="tag">{e(n['etiqueta'])}</span>
 <h1>{e(n['titulo'])}</h1>
 <p class="by"><span>Por <b>Freire Neto</b></span><time datetime="{n['data']}">{e(n['data_txt'])}</time></p>
-{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: Usina Vídeos</figcaption></figure>') if n.get('fotos') else ''}
+{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: Freire Neto / Usina Vídeos</figcaption></figure>') if n.get('fotos') else ''}
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 <div class="res">{board(n['resultados'])}</div>
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
-{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + f'<p class="src">Fotos: Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>') if n.get('fotos') else ''}
+{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>') if n.get('fotos') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
 {partilha(n['titulo'], url)}
 <div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
@@ -859,14 +859,14 @@ def galeria_pag(g):
     ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": g['titulo'], "url": url, "datePublished": g['data'],
           "inLanguage": "pt-PT", "author": {"@type": "Person", "name": "Freire Neto"}, "publisher": ORG,
           "image": [{"@type": "ImageObject", "contentUrl": "https://usinavideos.pt" + u + ".jpg", "caption": a,
-                     "creditText": "Usina Vídeos", "creator": {"@type": "Organization", "name": "Usina Vídeos"}} for u, a in fotos]}
+                     "creditText": "Freire Neto / Usina Vídeos", "creator": {"@type": "Person", "name": "Freire Neto"}, "copyrightHolder": {"@type": "Organization", "name": "Usina Vídeos"}} for u, a in fotos]}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     body = f"""{nav('../../', 'Coberturas')}
 <main><article class="art"><div class="wrap">
 <a class="back" href="../../noticias/{g['noticia']}/">Ler a crónica do jogo</a><br>
 <span class="tag">Galeria · {len(fotos)} fotos</span>
 <h1>{e(g['titulo'])}</h1>
-<p class="by"><span>Fotos: <b>Usina Vídeos</b></span><time datetime="{g['data']}">{e(g['data_txt'])} · {e(g['local'])}</time></p>
+<p class="by"><span>Fotos: <b>Freire Neto / Usina Vídeos</b></span><time datetime="{g['data']}">{e(g['data_txt'])} · {e(g['local'])}</time></p>
 <p class="lead">Toque numa foto para a ver em grande e passe para a seguinte com as setas ou com o dedo.</p>
 {galeria_html(fotos, 'galx all')}
 {partilha(g['titulo'], url)}
@@ -875,7 +875,7 @@ def galeria_pag(g):
 <div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
 </div></article></main>
 {rede()}"""
-    return head(g['titulo'] + ' · Galeria · Norte Basket', f'{len(fotos)} fotos de {g["titulo"]}, no {g["local"]}. Fotos: Usina Vídeos.', url, extra,
+    return head(g['titulo'] + ' · Galeria · Norte Basket', f'{len(fotos)} fotos de {g["titulo"]}, no {g["local"]}. Fotos: Freire Neto / Usina Vídeos.', url, extra,
                 img="https://usinavideos.pt" + fotos[0][0] + ".jpg") + body + footer()
 
 
@@ -884,7 +884,7 @@ LBJS = """<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-la
 <button class="lb-n" type="button" aria-label="Foto seguinte">›</button><span class="lb-c"></span></div>
 <div class="prog" aria-hidden="true"></div>
 <script>(function(){var lb=document.getElementById('lb');if(!lb)return;var im=lb.querySelector('img'),fc=lb.querySelector('figcaption'),ct=lb.querySelector('.lb-c'),items=[],i=0,last;
-function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: Usina Vídeos';ct.textContent=(i+1)+' / '+items.length;
+function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: Freire Neto / Usina Vídeos';ct.textContent=(i+1)+' / '+items.length;
 var n=items[(i+1)%items.length];if(n){var p=new Image();p.src=n.getAttribute('href');}if(window.gtag)gtag('event','galeria_foto',{foto:a.getAttribute('href')});}
 function open(g,k){items=[].slice.call(g.querySelectorAll('a[data-lb]'));last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(k);lb.querySelector('.lb-x').focus();}
 function close(){lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus();}
