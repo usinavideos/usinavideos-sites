@@ -252,7 +252,7 @@ NOTICIAS = [dict(
              'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
-    resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA,
+    resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, reel='/nortebasket/video/taca-cdjr-naval',
 ), dict(
     slug='cn1-7-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -422,7 +422,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .rd:hover b{color:var(--o)}
 .cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
 .cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
-.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .gal a:nth-child(n+5){display:none}
 .gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
@@ -766,6 +766,7 @@ def noticia(n):
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 <div class="res">{board(n['resultados'])}</div>
+{(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
 {('<h2>Galeria do jogo</h2><div class="galx">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="800" height="450"></a>' for u, a in n['fotos']) + '</div><p class="src">Fotos: Usina Vídeos</p>') if n.get('fotos') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
