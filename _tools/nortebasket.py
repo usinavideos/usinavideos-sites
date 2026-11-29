@@ -136,7 +136,7 @@ COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov
                     ('/cdjregio/img/taca-naval-2', 'Lançamento no aquecimento do CD José Régio'),
                     ('/cdjregio/img/taca-naval-3', 'Aquecimento do Naval, de branco e azul'),
                     ('/cdjregio/img/taca-naval-4', 'Jogadores do Naval no aquecimento')],
-             link='https://usinavideos.pt/cdjregio/')]
+             link='https://usinavideos.pt/cdjregio/', story='/web-stories/nb-cdjr-naval-2026-11-29/')]
 
 # Agenda: (dia, hora, casa, fora, competição, local)
 AGENDA = [  # outras competições, jogos em casa no Norte (calendário FPB)
@@ -558,7 +558,7 @@ def home():
     mais = f'<ul style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">{mais}</ul>' if mais else ''
     cobs = ''.join(
         f'<article class="cob"><div><span class="live">Hoje</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
-        f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a></p></div>'
+        f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a> · <a class="lk" href="{c["story"]}">Web Story do jogo</a></p></div>'
         '<div class="gal">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
         for c in COBS)
     dests = ''.join(f'<div class="dn"><b>{e(n)}</b><h3>{e(t)}</h3><p>{e(x)}</p></div>' for n, t, x in DEST)
