@@ -257,7 +257,7 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
     ('/cdjregio/img/taca-naval-63', 'A bola a caminho do cesto no último lance livre do Naval; Diego Sousa (11), Diogo Mendes (21), Aristides Paris (15) e Pikachu (6) acompanham'),
     ('/cdjregio/img/taca-naval-64', 'O marcador eletrónico no fim: CD José Régio 64, Naval 69, com os pontos de cada atleta'),
     ('/cdjregio/img/taca-naval-65', 'Ryan Montoya (11) e Harrison Oriakhi (13), do Naval, no fim do jogo, com o 64-69 no marcador'),
-    ('/cdjregio/img/taca-naval-67', 'Luta pela bola no ar entre Harrison Oriakhi (13), do Naval, e um atleta do CD José Régio, com Pedro Lima (16) e Diego Sousa (11) a acompanhar')]
+    ('/cdjregio/img/taca-naval-67', 'Harrison Oriakhi (13) e Miguel Lessa (44) disputam a bola no ar, o duelo mais forte do jogo; Pedro Lima (16) e Diego Sousa (11) acompanham')]
 
 
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
@@ -279,8 +279,10 @@ NOTICIAS = [dict(
             ('No arranque do último período, um triplo de Vasco Azevedo pôs o Régio na frente. A 6:02 do fim, a equipa da casa vencia por 58-56.', 23),
             ('O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. O marcador teve 6 empates e 10 mudanças de liderança.', 62)]),
         ('A análise de Freire Neto', [
-            ('Quando o capitão do CD José Régio, Miguel Lessa, se ressentiu de uma lesão muscular, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
-             'Melhor para o Naval, que, com a imposição física de Harrison Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.', 32),
+            ('Enquanto estiveram os dois em campo, o duelo entre Harrison Oriakhi e Miguel Lessa foi o mais forte e equilibrado da partida, '
+             'com o capitão do CD José Régio a segurar o poste do Naval dentro do garrafão.', 67),
+            ('Quando Lessa se ressentiu de uma lesão muscular, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
+             'Melhor para o Naval, que, com a imposição física de Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.', 66),
             ('Os números confirmam-no: 40-20 em pontos no garrafão, 16-6 em ressaltos ofensivos e 16-5 em pontos de segunda oportunidade. '
              'O Régio só não perdeu por mais porque obrigou o Naval a 25 perdas de bola e fez 20 pontos a partir delas.', 29)]),
         ('Os destaques', [
