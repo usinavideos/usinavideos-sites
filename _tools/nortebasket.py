@@ -274,7 +274,7 @@ NOTICIAS = [dict(
             ('Gonçalo Barbosa (n.º 14) foi o melhor em campo: 32 pontos, 12 ressaltos, 10 em 13 lançamentos de dois e 6 em 8 lances livres, com 40,5 de valorização. '
              'Harrison Oriakhi (n.º 13) juntou 21 pontos e 10 ressaltos, com 10 em 13 de dois. Ryan Montoya fez 6 assistências.', 49),
             ('No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos e 2 triplos. '
-             'Diego Sousa marcou 14, com 4 triplos em 7 tentativas e 5 assistências, e Miguel Lessa fez 13, com 5 em 6 de dois.', 35)]),
+             'Diego Sousa marcou 14, com 4 triplos em 7 tentativas e 5 assistências, e Miguel Lessa fez 13, com 5 em 6 de dois.', 54)]),
     ],
     proximo=('As duas equipas voltam à 2.ª Divisão Masculina. O CD José Régio recebe o SC Muya na terça-feira, 1 de dezembro, às 15:00, '
              'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
