@@ -206,6 +206,20 @@ def boxscore(bx):
     return out
 
 
+GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitória junto ao banco'),
+    ('/cdjregio/img/taca-naval-27', 'Placar final no Pavilhão de Desportos de Vila do Conde: CD José Régio 64, Naval 69'),
+    ('/cdjregio/img/taca-naval-20', 'Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval'),
+    ('/cdjregio/img/taca-naval-12', 'Penetração do CD José Régio entre a defesa do Naval'),
+    ('/cdjregio/img/taca-naval-21', 'Penetração do CD José Régio no 3.º período'),
+    ('/cdjregio/img/taca-naval-13', 'Transição do Naval no 2.º período'),
+    ('/cdjregio/img/taca-naval-23', 'Lançamento do Naval no último período'),
+    ('/cdjregio/img/taca-naval-17', 'Base do CD José Régio a organizar o ataque'),
+    ('/cdjregio/img/taca-naval-14', 'O n.º 21 do CD José Régio ataca a defesa do Naval'),
+    ('/cdjregio/img/taca-naval-6', 'Ataque do CD José Régio frente à defesa do Naval'),
+    ('/cdjregio/img/taca-naval-26', 'Desconto de tempo do CD José Régio no último período'),
+    ('/cdjregio/img/taca-naval-19', 'Lançamento do Naval junto ao cesto no 2.º período')]
+
+
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
                jogos=[('CD José Régio', 64, 'Naval', 69)])
 
@@ -238,7 +252,7 @@ NOTICIAS = [dict(
              'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
-    resultados=TACA_29, box=BOX_TACA,
+    resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA,
 ), dict(
     slug='cn1-7-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -408,7 +422,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .rd:hover b{color:var(--o)}
 .cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
 .cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .gal a:nth-child(n+5){display:none}
 .gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
@@ -729,7 +743,7 @@ def noticia(n):
     url = f'{BASE}noticias/{n["slug"]}/'
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n['titulo'],
           "datePublished": n['data'], "dateModified": n['data'], "inLanguage": "pt-PT",
-          "author": {"@type": "Person", "name": "Freire Neto"}, "image": BASE + "img/og.png",
+          "author": {"@type": "Person", "name": "Freire Neto"}, "image": ([("https://usinavideos.pt" + u + ".jpg") for u, _ in n['fotos'][:3]] if n.get('fotos') else BASE + "img/og.png"),
           "publisher": {"@type": "NewsMediaOrganization", "name": "Norte Basket", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "img/og.png"}}, "mainEntityOfPage": url,
           "description": n['resumo']}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -748,10 +762,12 @@ def noticia(n):
 <span class="tag">{e(n['etiqueta'])}</span>
 <h1>{e(n['titulo'])}</h1>
 <p class="by"><span>Por <b>Freire Neto</b></span><time datetime="{n['data']}">{e(n['data_txt'])}</time></p>
+{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: Usina Vídeos</figcaption></figure>') if n.get('fotos') else ''}
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 <div class="res">{board(n['resultados'])}</div>
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
+{('<h2>Galeria do jogo</h2><div class="galx">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="800" height="450"></a>' for u, a in n['fotos']) + '</div><p class="src">Fotos: Usina Vídeos</p>') if n.get('fotos') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
 <div class="share"><a class="btn s" href="{partilha}">{WA_SVG}Partilhar no WhatsApp</a></div>
 <div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
