@@ -262,7 +262,8 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
     ('/cdjregio/img/taca-naval-69', 'Lançamento em flutuação do CD José Régio por cima de Rui Craveiro (6), com Aristides Paris (15), Barbosa (14) e Martim Carvalhal (22) a acompanhar'),
     ('/cdjregio/img/taca-naval-70', 'Harrison Oriakhi (13) lança de meia distância por cima de Miguel Lessa (44); Martim Carvalhal (22) acompanha'),
     ('/cdjregio/img/taca-naval-71', 'Miguel Lessa, n.º 44 do CD José Régio, lança em suspensão por cima de Francisco Pinto (9), do Naval; Barbosa (14), Oriakhi e José Carvalhal (44) acompanham'),
-    ('/cdjregio/img/taca-naval-72', 'Afonso Gonçalves, o «Pikachu», ataca em velocidade perseguido por Ryan Montoya (11); Miguel Lessa (44) acompanha')]
+    ('/cdjregio/img/taca-naval-72', 'Afonso Gonçalves, o «Pikachu», ataca em velocidade perseguido por Ryan Montoya (11); Miguel Lessa (44) acompanha'),
+    ('/cdjregio/img/taca-naval-73', 'Harrison Oriakhi (13) afunda por cima de Miguel Lessa (44); Barbosa (14), Diego Sousa (11) e Diogo Mendes (21) no garrafão')]
 
 
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
@@ -846,7 +847,7 @@ def galeria_completa():
     alts.update({u: a for u, a in GAL_TACA})
     extra = {10: 'Banco do Naval durante o jogo', 13: 'Transição do Naval no 2.º período', 15: 'Desconto de tempo do CD José Régio', 18: 'Equipa do CD José Régio junto ao banco', 22: 'Lance livre no 3.º período', 23: 'Lançamento do Naval no último período', 26: 'Desconto de tempo do CD José Régio no último período', 27: 'Placar final: CD José Régio 64, Naval 69', 28: 'Harrison Oriakhi, n.º 13 do Naval, lança sobre a defesa do CD José Régio na 1.ª parte'}
     out = []
-    for i in range(1, 73):
+    for i in range(1, 74):
         u = f'/cdjregio/img/taca-naval-{i}'
         out.append((u, alts.get(u) or extra.get(i, 'CD José Régio × Naval, Taça de Portugal')))
     return out
