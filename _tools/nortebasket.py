@@ -282,6 +282,34 @@ LB_J8 = dict(titulo='Liga Betclic Masculina · 8.ª jornada', quando='28 e 29 no
                     ('Queluz O Nosso Prego', 82, 'SC Braga', 76), ('Esgueira Aveiro OLI', 82, 'CAB Madeira', 86),
                     ('SL Benfica', 88, 'Ovarense GAVEX', 85)])
 
+LB_CLASS = [('FC Porto', 8, 7, 1, 724, 645, 15), ('SL Benfica', 8, 7, 1, 706, 600, 15), ('Ovarense GAVEX', 8, 6, 2, 676, 626, 14),
+            ('Sporting CP', 8, 5, 3, 659, 587, 13), ('SC Braga', 8, 4, 4, 693, 650, 12), ('CD Póvoa ESC Online', 8, 4, 4, 599, 610, 12),
+            ('UD Oliveirense', 7, 4, 3, 637, 625, 11), ('Queluz | O Nosso Prego', 7, 4, 3, 609, 626, 11), ('Vitória SC', 8, 3, 5, 566, 671, 11),
+            ('CAB Madeira', 8, 2, 6, 665, 687, 10), ('Portimonense SC', 8, 1, 7, 616, 697, 9), ('Esgueira Aveiro OLI', 8, 0, 8, 644, 770, 8)]
+LB_PROX = [('Sáb. 5 dez.', '15:00', 'Sporting CP', 'FC Porto', 'fora'), ('Sáb. 5 dez.', '21:00', 'CD Póvoa ESC Online', 'UD Oliveirense', 'casa'),
+           ('Sáb. 12 dez.', '16:00', 'Portimonense SC', 'FC Porto', 'fora'), ('Sáb. 12 dez.', '18:15', 'Queluz | O Nosso Prego', 'CD Póvoa ESC Online', 'fora'),
+           ('Sáb. 19 dez.', '15:00', 'SL Benfica', 'CD Póvoa ESC Online', 'fora'), ('Sáb. 19 dez.', '18:00', 'FC Porto', 'UD Oliveirense', 'casa'),
+           ('Ter. 29 dez.', '20:00', 'FC Porto', 'Queluz | O Nosso Prego', 'casa'), ('Ter. 29 dez.', '21:00', 'CD Póvoa ESC Online', 'Esgueira Aveiro OLI', 'casa')]
+
+
+def liga_betclic():
+    dest = ('FC Porto', 'CD Póvoa ESC Online')
+    rows = ''.join(f'<tr{" class=\"hl\"" if t in dest else ""}><td class="p">{i}</td><td class="e">{e(t)}</td><td>{j}</td><td>{v}</td><td>{d}</td>'
+                   f'<td class="hide">{pm - ps:+d}</td><td class="pts">{pt}</td></tr>' for i, (t, j, v, d, pm, ps, pt) in enumerate(LB_CLASS, 1))
+    tab = ('<div class="scroll"><table class="cls"><caption>Liga Betclic Masculina · após 8 jornadas</caption>'
+           '<thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th class="hide">Dif.</th><th>Pts</th></tr></thead>'
+           f'<tbody>{rows}</tbody></table></div>')
+    prox = ''.join(f'<li{" class=\"casa\"" if c == "casa" else ""}><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
+                   f'<span class="meta" style="display:block">{"Jogo em casa no Norte" if c == "casa" else "Fora"}</span></span></li>' for d, h, a, b, c in LB_PROX)
+    return f"""<section id="liga-betclic"><div class="wrap">
+<div class="head"><h2>FC Porto e CD Póvoa na Liga Betclic</h2></div>
+<p class="mut" style="margin-top:8px">O FC Porto lidera a Liga Betclic Masculina, com 7 vitórias em 8 jogos. O CD Póvoa ESC Online é 6.º, com 4 vitórias. Classificação e calendário da FPB, atualizados a {ATUALIZADO}.</p>
+<div class="duo" style="margin-top:24px"><div>{tab}</div>
+<div><h3 style="margin-bottom:12px">Próximos jogos</h3><ul class="agenda prox">{prox}</ul>
+<p class="src">Fonte: <a href="https://www.fpb.pt/calendario/11440/">calendário FPB</a> · <a href="https://www.fpb.pt/classificacao/11440/">classificação FPB</a></p></div></div>
+</div></section>
+"""
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -511,7 +539,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .rd:hover b{color:var(--o)}
 .cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
 .cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
-.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.inl{margin:20px 0 28px}.inl a{display:block;cursor:zoom-in}.inl img{width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:6px;background:var(--a2)}.inl figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.inl{margin:20px 0 28px}.inl a{display:block;cursor:zoom-in}.inl img{width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:6px;background:var(--a2)}.inl figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}.cls tr.hl td{background:rgba(232,119,46,.16);font-weight:700}.cls tr.hl td.e{color:#fff}.prox li.casa .j{color:var(--o)}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .gal a:nth-child(n+5){display:none}
 .gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
@@ -589,7 +617,7 @@ WA_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#0E0E0E"/></svg>'
 
 NAV = [('', 'Início'), ('#noticias', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),
-       ('#direto', 'Em direto'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('#atletas', 'Atletas'),
+       ('#direto', 'Em direto'), ('#liga-betclic', 'Porto e Póvoa'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('#atletas', 'Atletas'),
        ('#clubes', 'Clubes'), ('#servicos', 'Serviços'), ('#contacto', 'Contacto')]
 
 
@@ -781,6 +809,7 @@ def home():
 </div>
 </div></section>
 
+{liga_betclic()}
 <section id="agenda"><div class="wrap">
 <div class="head"><h2>Agenda e resultados</h2><p class="mut">Liga Betclic, Proliga, CN1, 2.ª Divisão e 1.ª Divisão Feminina. Dados da FPB, atualizados a {ATUALIZADO}.</p></div>
 <div class="grid2">
