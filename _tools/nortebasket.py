@@ -140,7 +140,7 @@ COBS = [dict(titulo='CD José Régio 64–69 Naval · Taça', quando='Domingo, 2
                     ('/cdjregio/img/taca-naval-2', 'Lançamento no aquecimento do CD José Régio'),
                     ('/cdjregio/img/taca-naval-3', 'Aquecimento do Naval, de branco e azul'),
                     ('/cdjregio/img/taca-naval-4', 'Jogadores do Naval no aquecimento')],
-             link='https://usinavideos.pt/cdjregio/', story='/web-stories/nb-cdjr-naval-2026-11-29/')]
+             link='https://usinavideos.pt/cdjregio/', story='/web-stories/nb-cdjr-naval-2026-11-29/', galeria='galerias/cdjregio-naval-taca-2026/')]
 
 # Agenda: (dia, hora, casa, fora, competição, local)
 AGENDA = [  # outras competições, jogos em casa no Norte (calendário FPB)
@@ -252,7 +252,7 @@ NOTICIAS = [dict(
              'joga no domingo, 6, com a UAA Aroso / Empizinhos, no Porto (20:30), e recebe o CD Aves no sábado, 12 (15:00). '
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
-    resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, reel='/nortebasket/video/taca-cdjr-naval',
+    resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval',
 ), dict(
     slug='cn1-7-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -316,6 +316,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
          '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">')
 
 CSS = """
+.prog{position:fixed;top:0;left:0;right:0;height:3px;background:var(--bola);transform:scaleX(0);transform-origin:0 0;z-index:60}.lb{position:fixed;inset:0;z-index:100;background:rgba(4,10,20,.96);display:flex;align-items:center;justify-content:center}.lb[hidden]{display:none}.lb figure{margin:0;max-width:94vw;max-height:88vh;display:flex;flex-direction:column;align-items:center}.lb img{max-width:94vw;max-height:80vh;object-fit:contain}.lb figcaption{margin-top:10px;font-size:15px;color:var(--mut);text-align:center;padding:0 16px}.lb button{position:absolute;background:rgba(255,255,255,.08);color:#fff;border:0;width:52px;height:52px;border-radius:50%;font-size:34px;line-height:1;cursor:pointer}.lb button:hover{background:rgba(255,255,255,.18)}.lb-x{top:14px;right:14px}.lb-p{left:12px;top:50%;margin-top:-26px}.lb-n{right:12px;top:50%;margin-top:-26px}.lb-c{position:absolute;top:26px;left:20px;font-family:var(--bc);font-weight:700;font-size:18px;color:var(--mut)}.galx a{cursor:zoom-in}.galx.all{grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:900px){.galx.all{grid-template-columns:repeat(2,minmax(0,1fr))}}.share{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.share .btn{font:inherit;cursor:pointer}.lt{margin-top:48px}.rels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}@media(max-width:760px){.rels{grid-template-columns:1fr}}.rel{display:flex;flex-direction:column;gap:6px;padding:18px;background:var(--a2);border:1px solid var(--line);border-radius:6px;text-decoration:none}.rel b{font-family:var(--bc);font-size:22px;line-height:1.1}.rel:hover{border-color:var(--o)}.rede{padding:56px 0;border-top:1px solid var(--line)}.sites{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}@media(max-width:900px){.sites{grid-template-columns:1fr}}.site{display:flex;gap:14px;align-items:flex-start;padding:16px;background:var(--a2);border:1px solid var(--line);border-radius:6px;text-decoration:none}.site:hover{border-color:var(--o)}.site .sl{flex:0 0 64px;height:64px;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}.site .sl.dk{background:#1B3A6B;padding:6px}.site .sl img{width:100%;height:100%;object-fit:contain}.site b{display:block;font-family:var(--bc);font-size:22px}.site .mut{display:block;font-size:15px;line-height:1.45}.site em{display:block;font-style:normal;color:var(--o);font-weight:600;font-size:15px;margin-top:6px}.fnet{margin-top:14px;font-size:14px}.fnet a{color:var(--mut)}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 :root{--o:#A9D6F5;--bola:#E8772E;--k:#081629;--a:#16325A;--a2:#0D2140;--w:#FFFFFF;--mut:#AFC0D6;--line:#23406B;--bc:'Barlow Condensed',system-ui,sans-serif;--bt:Barlow,system-ui,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--k);color:var(--w);font-family:var(--bt);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -511,7 +512,7 @@ def nav(home, atual='Início'):
             f'<nav class="links" aria-label="Secções">{links}</nav></div></header>')
 
 
-def head(titulo, desc, url, extra=''):
+def head(titulo, desc, url, extra='', img=None):
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -520,7 +521,7 @@ def head(titulo, desc, url, extra=''):
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 <meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">
-<meta property="og:image" content="{BASE}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="{img or BASE + 'img/og.png'}">
 <meta property="og:locale" content="pt_PT"><meta property="og:site_name" content="Norte Basket"><meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="{url}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
 <meta name="theme-color" content="#081629">
@@ -533,8 +534,10 @@ def head(titulo, desc, url, extra=''):
 
 
 def footer():
+    links = ' · '.join(f'<a href="{e(u)}">{e(n)}</a>' for u, _, n, _, _ in SITES)
     return ('<footer><div class="wrap"><span>© 2026 Norte Basket · Cobertura completa do basquetebol do Norte</span>'
-            '<span>Produção: <a href="https://usinavideos.pt/">Usina Vídeos</a></span></div></footer>\n</body>\n</html>\n')
+            '<span>Produção: <a href="https://usinavideos.pt/">Usina Vídeos</a></span></div>'
+            f'<div class="wrap fnet"><span>Da mesma casa: {links}</span></div></footer>\n' + LBJS + '\n</body>\n</html>\n')
 
 
 def board(r):
@@ -642,8 +645,8 @@ def home():
     mais = f'<ul style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">{mais}</ul>' if mais else ''
     cobs = ''.join(
         f'<article class="cob"><div><span class="live">Final</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
-        f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a> · <a class="lk" href="{c["story"]}">Web Story do jogo</a></p></div>'
-        '<div class="gal">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
+        f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a> · <a class="lk" href="{c["story"]}">Web Story do jogo</a>{(' · <a class="lk" href="' + c['galeria'] + '">Galeria completa</a>') if c.get('galeria') else ''}</p></div>'
+        '<div class="gal" data-lb-group>' + ''.join(f'<a href="{u}.jpg" data-lb data-cap="{e(a)}"><img src="{u}-t.jpg" alt="{e(a)}" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
         for c in COBS)
     dests = ''.join(f'<div class="dn"><b>{e(n)}</b><h3>{e(t)}</h3><p>{e(x)}</p></div>' for n, t, x in DEST)
     clubes = sorted({t for _, eq in CLASS for t, *_ in eq if t not in ('AJCOD', 'Olivais FC')} | {'CD José Régio', 'GDB Leça'})
@@ -736,7 +739,7 @@ def home():
 </main>
 """ + YTJS
     desc = 'Notícias, resultados, highlights e jogos em direto do basquetebol do Norte de Portugal, do Minho a Aveiro.'
-    return head('Norte Basket · Cobertura completa do basquetebol do Norte', desc, BASE, ld_home()) + body + footer()
+    return head('Norte Basket · Cobertura completa do basquetebol do Norte', desc, BASE, ld_home()) + body + rede() + footer()
 
 
 def noticia(n):
@@ -754,7 +757,6 @@ def noticia(n):
              f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>\n'
              f'<meta property="article:published_time" content="{n["data"]}">\n')
     corpo = ''.join(f'<h2>{e(t)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) for t, ps in n['corpo'])
-    partilha = 'https://wa.me/?text=' + up.quote(f'{n["titulo"]} {url}')
     body = f"""{nav('../../', 'Notícias')}
 <main>
 <article class="art"><div class="wrap">
@@ -768,16 +770,125 @@ def noticia(n):
 <div class="res">{board(n['resultados'])}</div>
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
-{('<h2>Galeria do jogo</h2><div class="galx">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="800" height="450"></a>' for u, a in n['fotos']) + '</div><p class="src">Fotos: Usina Vídeos</p>') if n.get('fotos') else ''}
+{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + f'<p class="src">Fotos: Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>') if n.get('fotos') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
-<div class="share"><a class="btn s" href="{partilha}">{WA_SVG}Partilhar no WhatsApp</a></div>
+{partilha(n['titulo'], url)}
 <div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
 <p class="mut">Resultados, fotografias, lances em vídeo e diretos, feitos pela Usina Vídeos.</p>
 <div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+{leia_tambem(n['slug'])}
 </div></article>
 </main>
 """
-    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra) + body + footer()
+    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra, img=(('https://usinavideos.pt' + n['fotos'][0][0] + '.jpg') if n.get('fotos') else None)) + body + rede() + footer()
+
+
+def galeria_completa():
+    alts = {u: a for u, a in COBS[0]['fotos']}
+    alts.update({u: a for u, a in GAL_TACA})
+    extra = {10: 'Banco do Naval durante o jogo', 13: 'Transição do Naval no 2.º período', 15: 'Desconto de tempo do CD José Régio', 18: 'Equipa do CD José Régio junto ao banco', 22: 'Lance livre no 3.º período', 23: 'Lançamento do Naval no último período', 26: 'Desconto de tempo do CD José Régio no último período', 27: 'Placar final: CD José Régio 64, Naval 69'}
+    out = []
+    for i in range(1, 28):
+        u = f'/cdjregio/img/taca-naval-{i}'
+        out.append((u, alts.get(u) or extra.get(i, 'CD José Régio × Naval, Taça de Portugal')))
+    return out
+
+
+GALERIAS = [dict(slug='cdjregio-naval-taca-2026', titulo='CD José Régio 64–69 Naval · Taça de Portugal',
+                 data='2026-11-29', data_txt='29 nov. 2026', local='Pavilhão de Desportos de Vila do Conde',
+                 noticia='taca-cdjregio-naval', fotos=None)]
+
+SITES = [('https://usinavideos.pt/?utm_source=nortebasket&utm_medium=sites&utm_campaign=rede', '/img/logo/usina-simbolo-512.png', 'Usina Vídeos',
+          'A produtora por trás do Norte Basket: vídeo, fotografia, drone, diretos e redes sociais.', 'Ver usinavideos.pt'),
+         ('https://www.motoreseacao.com/?utm_source=nortebasket&utm_medium=sites&utm_campaign=rede', '/img/logo/motores-e-acao-quadrado.jpg', 'Motores e Ação',
+          'Jornalismo automóvel desde 2002: lançamentos, testes e ofertas em Portugal e no Brasil.', 'Ler o Motores e Ação'),
+         ('https://usinavideos.pt/cordiallevel/?utm_source=nortebasket&utm_medium=sites&utm_campaign=rede', '/cordiallevel/img/logo-cordial-level-claro.png', 'Cordial Level',
+          'Imóveis premium no Grande Porto, com vídeo-reportagem e apresentação completa.', 'Ver os imóveis'),
+         ('https://usinavideos.pt/cdjregio/?utm_source=nortebasket&utm_medium=sites&utm_campaign=rede', '/img/logo/cdjregio.png', 'CD José Régio',
+          'A cobertura do basquetebol do José Régio, em Vila do Conde, jogo a jogo.', 'Ver a cobertura'),
+         ('https://www.youtube.com/@DicasdoFreire?sub_confirmation=1', '/img/logo/usina-simbolo-512.png', 'Dicas do Freire',
+          'O canal do Freire Neto no YouTube: bastidores, entrevistas e dicas de vídeo.', 'Subscrever no YouTube'),
+         ('https://usinavideos.pt/blog/?utm_source=nortebasket&utm_medium=sites&utm_campaign=rede', '/img/logo/usina-simbolo-512.png', 'Blog da Usina',
+          'Casos, bastidores e mercado: o que aprendemos a filmar para clientes.', 'Ler o blog')]
+
+
+def rede():
+    def tgt(u):
+        return ' target="_blank" rel="noopener"' if u.startswith('https://www.') else ''
+    cards = ''.join(f'<a class="site" href="{e(u)}"{tgt(u)}>'
+                    f'<span class="sl{" dk" if "claro" in lg else ""}"><img src="{lg}" alt="" width="64" height="64" loading="lazy"></span>'
+                    f'<span><b>{e(n)}</b><span class="mut">{e(d)}</span><em>{e(c)}</em></span></a>' for u, lg, n, d, c in SITES)
+    return (f'<section class="rede" aria-labelledby="rede-t"><div class="wrap"><h2 id="rede-t">Da mesma casa</h2>'
+            f'<p class="mut" style="margin-top:8px">O Norte Basket é feito pela Usina Vídeos. Conheça os outros projetos.</p>'
+            f'<div class="sites">{cards}</div></div></section>')
+
+
+def partilha(titulo, url):
+    t = up.quote(f'{titulo} {url}'); u = up.quote(url)
+    return (f'<div class="share" aria-label="Partilhar"><a class="btn s" href="https://wa.me/?text={t}">{WA_SVG}WhatsApp</a>'
+            f'<a class="btn s" href="https://www.facebook.com/sharer/sharer.php?u={u}" target="_blank" rel="noopener">Facebook</a>'
+            f'<a class="btn s" href="https://x.com/intent/post?text={t}" target="_blank" rel="noopener">X</a>'
+            f'<button class="btn s cp" type="button" data-url="{url}">Copiar link</button></div>')
+
+
+def galeria_html(fotos, cls='galx'):
+    return (f'<div class="{cls}" data-lb-group>' + ''.join(
+        f'<a href="{u}.jpg" data-lb data-cap="{e(a)}"><img src="{u}-t.jpg" alt="{e(a)}" width="800" height="450" loading="lazy"></a>'
+        for u, a in fotos) + '</div>')
+
+
+def leia_tambem(atual):
+    outras = [n for n in NOTICIAS if n['slug'] != atual][:3]
+    if not outras:
+        return ''
+    cards = ''.join(f'<a class="rel" href="../{n["slug"]}/"><span class="tag">{e(n["etiqueta"])}</span><b>{e(n["titulo"])}</b>'
+                    f'<span class="mut">{e(n["data_txt"])}</span></a>' for n in outras)
+    return f'<section class="lt"><h2>Leia também</h2><div class="rels">{cards}</div></section>'
+
+
+def galeria_pag(g):
+    fotos = g['fotos']
+    url = f'{BASE}galerias/{g["slug"]}/'
+    ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": g['titulo'], "url": url, "datePublished": g['data'],
+          "inLanguage": "pt-PT", "author": {"@type": "Person", "name": "Freire Neto"}, "publisher": ORG,
+          "image": [{"@type": "ImageObject", "contentUrl": "https://usinavideos.pt" + u + ".jpg", "caption": a,
+                     "creditText": "Usina Vídeos", "creator": {"@type": "Organization", "name": "Usina Vídeos"}} for u, a in fotos]}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    body = f"""{nav('../../', 'Coberturas')}
+<main><article class="art"><div class="wrap">
+<a class="back" href="../../noticias/{g['noticia']}/">Ler a crónica do jogo</a><br>
+<span class="tag">Galeria · {len(fotos)} fotos</span>
+<h1>{e(g['titulo'])}</h1>
+<p class="by"><span>Fotos: <b>Usina Vídeos</b></span><time datetime="{g['data']}">{e(g['data_txt'])} · {e(g['local'])}</time></p>
+<p class="lead">Toque numa foto para a ver em grande e passe para a seguinte com as setas ou com o dedo.</p>
+{galeria_html(fotos, 'galx all')}
+{partilha(g['titulo'], url)}
+<div class="cta"><h2>Quer fotos assim do seu jogo?</h2>
+<p class="mut">A Usina Vídeos faz a cobertura completa: fotografia, reel, stories e crónica.</p>
+<div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+</div></article></main>
+{rede()}"""
+    return head(g['titulo'] + ' · Galeria · Norte Basket', f'{len(fotos)} fotos de {g["titulo"]}, no {g["local"]}. Fotos: Usina Vídeos.', url, extra,
+                img="https://usinavideos.pt" + fotos[0][0] + ".jpg") + body + footer()
+
+
+LBJS = """<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Galeria"><button class="lb-x" type="button" aria-label="Fechar">×</button>
+<button class="lb-p" type="button" aria-label="Foto anterior">‹</button><figure><img alt=""><figcaption></figcaption></figure>
+<button class="lb-n" type="button" aria-label="Foto seguinte">›</button><span class="lb-c"></span></div>
+<div class="prog" aria-hidden="true"></div>
+<script>(function(){var lb=document.getElementById('lb');if(!lb)return;var im=lb.querySelector('img'),fc=lb.querySelector('figcaption'),ct=lb.querySelector('.lb-c'),items=[],i=0,last;
+function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: Usina Vídeos';ct.textContent=(i+1)+' / '+items.length;
+var n=items[(i+1)%items.length];if(n){var p=new Image();p.src=n.getAttribute('href');}if(window.gtag)gtag('event','galeria_foto',{foto:a.getAttribute('href')});}
+function open(g,k){items=[].slice.call(g.querySelectorAll('a[data-lb]'));last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(k);lb.querySelector('.lb-x').focus();}
+function close(){lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus();}
+document.querySelectorAll('[data-lb-group]').forEach(function(g){g.querySelectorAll('a[data-lb]').forEach(function(a,k){a.addEventListener('click',function(ev){ev.preventDefault();open(g,k);});});});
+lb.querySelector('.lb-x').onclick=close;lb.querySelector('.lb-p').onclick=function(){show(i-1)};lb.querySelector('.lb-n').onclick=function(){show(i+1)};
+lb.addEventListener('click',function(ev){if(ev.target===lb)close();});
+document.addEventListener('keydown',function(ev){if(lb.hidden)return;if(ev.key==='Escape')close();if(ev.key==='ArrowRight')show(i+1);if(ev.key==='ArrowLeft')show(i-1);});
+var x0=null;lb.addEventListener('touchstart',function(ev){x0=ev.touches[0].clientX},{passive:true});lb.addEventListener('touchend',function(ev){if(x0===null)return;var dx=ev.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(dx<0?i+1:i-1);x0=null;});
+document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){try{navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copiado';}catch(e){}});});
+var pr=document.querySelector('.prog'),art=document.querySelector('.art');if(pr&&art){window.addEventListener('scroll',function(){var r=art.getBoundingClientRect(),h=r.height-innerHeight;pr.style.transform='scaleX('+Math.max(0,Math.min(1,-r.top/(h>0?h:1)))+')';},{passive:true});}
+})();</script>"""
 
 
 def main():
@@ -787,6 +898,10 @@ def main():
     for n in NOTICIAS:
         os.makedirs(os.path.join(OUT, 'noticias', n['slug']), exist_ok=True)
         w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n))
+    for g in GALERIAS:
+        g['fotos'] = g['fotos'] or galeria_completa()
+        os.makedirs(os.path.join(OUT, 'galerias', g['slug']), exist_ok=True)
+        w(os.path.join('galerias', g['slug'], 'index.html'), galeria_pag(g))
     og = svg('<rect width="1200" height="630" fill="#081629"></rect><g transform="translate(330,20) scale(0.92)">' + escudo('og') + '</g>', '0 0 1200 630', 1200, 630)
     w(os.path.join('img', 'og.svg'), og)
     os.system(f"rsvg-convert '{os.path.join(OUT, 'img', 'og.svg')}' -o '{os.path.join(OUT, 'img', 'og.png')}' && rm '{os.path.join(OUT, 'img', 'og.svg')}'")
