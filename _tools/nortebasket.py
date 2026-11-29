@@ -120,8 +120,9 @@ DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líde
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
 COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
-             texto='Estamos no pavilhão. O CD José Régio ganhou o 1.º período por 19-16 e, a meio do 2.º, vencia por 28-20. O resultado final, os lances e o vídeo chegam no fim do jogo.',
-             fotos=[('/cdjregio/img/taca-naval-11', 'Lançamento junto ao cesto do CD José Régio no 2.º período'),
+             texto='Estamos no pavilhão. O CD José Régio ganhou o 1.º período por 19-16 e, a 3 minutos e meio do intervalo vencia por 33-30. O resultado final, os lances e o vídeo chegam no fim do jogo.',
+             fotos=[('/cdjregio/img/taca-naval-14', 'O n.º 21 do CD José Régio ataca a defesa do Naval'),
+                    ('/cdjregio/img/taca-naval-11', 'Lançamento junto ao cesto do CD José Régio no 2.º período'),
                     ('/cdjregio/img/taca-naval-12', 'Penetração do CD José Régio entre a defesa do Naval'),
                     ('/cdjregio/img/taca-naval-8', 'Cesto no jogo CD José Régio × Naval'),
                     ('/cdjregio/img/taca-naval-9', 'Lance livre do CD José Régio'),
