@@ -224,7 +224,7 @@ NOTICIAS = [dict(
             'A 6:02 do fim, o Régio vencia por 58-56. O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. '
             'O marcador teve 6 empates e 10 mudanças de liderança.']),
         ('A análise de Freire Neto', [
-            'Depois da confusão que envolveu o capitão do CD José Régio, Miguel Lessa, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
+            'Quando o capitão do CD José Régio, Miguel Lessa, se ressentiu de uma lesão muscular, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
             'Melhor para o Naval, que, com a imposição física de Harrison Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.',
             'Os números confirmam-no: 40-20 em pontos no garrafão, 16-6 em ressaltos ofensivos e 16-5 em pontos de segunda oportunidade. '
             'O Régio só não perdeu por mais porque obrigou o Naval a 25 perdas de bola e fez 20 pontos a partir delas.']),
