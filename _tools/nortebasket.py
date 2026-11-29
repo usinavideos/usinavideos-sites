@@ -233,12 +233,12 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
     ('/cdjregio/img/taca-naval-40', 'Diego Sousa, n.º 11 do CD José Régio, lança no limite da posse, com 3,1 segundos no relógio'),
     ('/cdjregio/img/taca-naval-41', 'Miguel Lessa, n.º 44 do CD José Régio, finaliza junto ao cesto, com Aristides Paris (15) e Diego Sousa (11) a acompanhar'),
     ('/cdjregio/img/taca-naval-42', 'Ryan Montoya, n.º 11 do Naval, lança o contra-ataque; Afonso Gonçalves, o «Pikachu» (6), e Diogo Mendes (21) recuam na defesa do CD José Régio'),
-    ('/cdjregio/img/taca-naval-43', 'Ryan Montoya, n.º 11 do Naval, procura o passe sobre Afonso Gonçalves (6); Oriakhi (13) luta pela posição com o n.º 44 do CD José Régio'),
+    ('/cdjregio/img/taca-naval-43', 'Ryan Montoya, n.º 11 do Naval, procura o passe sobre Afonso Gonçalves (6); Oriakhi (13) luta pela posição com Miguel Lessa (44), do CD José Régio'),
     ('/cdjregio/img/taca-naval-44', 'Harrison Oriakhi, do Naval, lança por cima da defesa do CD José Régio, com Aristides Paris (15) e Diogo Mendes (21) a acompanhar'),
     ('/cdjregio/img/taca-naval-45', 'Ryan Montoya, n.º 11 do Naval, na defesa individual ao base do CD José Régio'),
     ('/cdjregio/img/taca-naval-46', 'Ryan Montoya (11) passa pelo Pikachu (6) em drible, com Harrison Oriakhi (13) a dar apoio no ataque do Naval'),
     ('/cdjregio/img/taca-naval-47', 'Vasco Azevedo, n.º 2 do CD José Régio, ataca o cesto entre Oriakhi (13), Francisco Pinto (9) e Barbosa (14)'),
-    ('/cdjregio/img/taca-naval-48', 'Gonçalo Barbosa, n.º 14 do Naval, sobe à bola entre os n.º 16 e 44 e o Pikachu (6), do CD José Régio'),
+    ('/cdjregio/img/taca-naval-48', 'Gonçalo Barbosa, n.º 14 do Naval, sobe à bola entre Pedro Lima (16), Miguel Lessa (44) e o Pikachu (6), do CD José Régio'),
     ('/cdjregio/img/taca-naval-49', 'Gonçalo Barbosa, n.º 14 do Naval, finaliza na passada perante Vasco Azevedo (2), Afonso Gonçalves (6) e a defesa do CD José Régio')]
 
 
