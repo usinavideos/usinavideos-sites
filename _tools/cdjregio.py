@@ -19,6 +19,7 @@ CASA = 'Pavilhão de Desportos de Vila do Conde'
 
 # (data, escalão, casa, pts_casa, fora, pts_fora, competição)
 RESULTADOS = [
+    ('29 nov.', 'Sénior Masculino', 'CD José Régio', 64, 'Naval', 69, 'Taça'),
     ('28 nov.', 'Sénior Masculino', 'Mirandela BC / O Cerdoura', 55, 'CD José Régio', 66, 'Nacional 2.ª Divisão'),
     ('21 nov.', 'Sénior Masculino', 'CD José Régio', 70, 'GDB Leça', 76, 'Nacional 2.ª Divisão'),
     ('18 out.', 'Sub-14 Masculino A', 'CD José Régio', 86, 'CAA Salesianos', 34, 'Distrital 1.ª Divisão'),
@@ -53,9 +54,9 @@ PROXIMOS = [
 
 # Coberturas Usina: dict(slug, data, titulo, resumo, capa='img/x.jpg', fotos=[...], yt='ID', ig='URL', story='/web-stories/x/')
 COBERTURAS = [
-    dict(slug='taca-naval-2026', data='Domingo, 29 de novembro de 2026', titulo='CD José Régio × Naval · Taça',
-         resumo='Jogo da Taça no Pavilhão de Desportos de Vila do Conde, às 14:45. O CD José Régio ganhou o 1.º período por 19-16, mas o Naval reagiu e chegou ao intervalo a vencer por 41-33. No 3.º período o Régio aproximou-se (51-53) e, logo a abrir o último período, um triplo de Azevedo pôs a equipa da casa na frente. A 6:02 do fim, o Régio vencia por 58-56, mas o Naval voltou à frente: 60-62 a 2:58 do fim, com 28 pontos de Barbosa. O resultado final, os lances e o vídeo chegam no fim do jogo.',
-         capa='img/taca-naval-20.jpg', fotos=['img/taca-naval-20.jpg', 'img/taca-naval-21.jpg', 'img/taca-naval-19.jpg', 'img/taca-naval-16.jpg', 'img/taca-naval-17.jpg', 'img/taca-naval-14.jpg', 'img/taca-naval-11.jpg', 'img/taca-naval-12.jpg', 'img/taca-naval-15.jpg', 'img/taca-naval-8.jpg', 'img/taca-naval-9.jpg', 'img/taca-naval-13.jpg', 'img/taca-naval-5.jpg'],
+    dict(slug='taca-naval-2026', data='Domingo, 29 de novembro de 2026', titulo='CD José Régio 64–69 Naval · Taça',
+         resumo='O Naval venceu o CD José Régio por 69-64. O Régio ganhou o 1.º período (19-16) e o Naval chegou ao intervalo na frente (41-33). No último período o Régio ainda passou para a frente, mas o Naval fechou o jogo. Barbosa (32) e Oriakhi (21) foram os melhores marcadores do Naval; no Régio, Gonçalves fez 16, Sousa 14 e Lessa 13. Números do placar do pavilhão.',
+         capa='img/taca-naval-24.jpg', fotos=['img/taca-naval-24.jpg', 'img/taca-naval-25.jpg', 'img/taca-naval-20.jpg', 'img/taca-naval-21.jpg', 'img/taca-naval-19.jpg', 'img/taca-naval-16.jpg', 'img/taca-naval-17.jpg', 'img/taca-naval-14.jpg', 'img/taca-naval-11.jpg', 'img/taca-naval-12.jpg', 'img/taca-naval-15.jpg', 'img/taca-naval-8.jpg', 'img/taca-naval-9.jpg', 'img/taca-naval-13.jpg', 'img/taca-naval-5.jpg'],
          ig='https://www.instagram.com/nortebasket/', story='/web-stories/nb-cdjr-naval-2026-11-29/'),
     dict(slug='apresentacao-2026', data='Sábado, 17 de outubro de 2026', titulo='Apresentação das equipas e Sénior × NCR Valongo',
          resumo='Noite de apresentação das equipas da época 2026/2027 no Pavilhão de Desportos, seguida do jogo da equipa sénior com o NCR Valongo (71–89), no Nacional da 2.ª Divisão. O pavilhão veio abaixo com um triplo mesmo em cima do apito do primeiro tempo.',

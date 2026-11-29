@@ -119,9 +119,11 @@ DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líde
         ('6–1', 'Juvemaia continua a liderar a Série B', 'Venceu em São João da Madeira, 88-83, e recebe o 2.º, o SC Beira-Mar, no sábado.')]
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
-COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
-             texto='Estamos no pavilhão. O CD José Régio ganhou o 1.º período por 19-16, mas o Naval reagiu e chegou ao intervalo a vencer por 41-33. No 3.º período o Régio aproximou-se (51-53) e, logo a abrir o último período, um triplo de Azevedo pôs a equipa da casa na frente. A 6:02 do fim, o Régio vencia por 58-56, mas o Naval voltou à frente: 60-62 a 2:58 do fim, com 28 pontos de Barbosa. O resultado final, os lances e o vídeo chegam no fim do jogo.',
-             fotos=[('/cdjregio/img/taca-naval-20', 'Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval'),
+COBS = [dict(titulo='CD José Régio 64–69 Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
+             texto='O Naval venceu o CD José Régio por 69-64. O Régio ganhou o 1.º período (19-16) e o Naval chegou ao intervalo na frente (41-33). No último período o Régio ainda passou para a frente, mas o Naval fechou o jogo. Barbosa (32) e Oriakhi (21) foram os melhores marcadores do Naval; no Régio, Gonçalves fez 16, Sousa 14 e Lessa 13.',
+             fotos=[('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitória junto ao banco'),
+                    ('/cdjregio/img/taca-naval-25', 'Lance livre no último período do CD José Régio × Naval'),
+                    ('/cdjregio/img/taca-naval-20', 'Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval'),
                     ('/cdjregio/img/taca-naval-21', 'Penetração do CD José Régio no 3.º período'),
                     ('/cdjregio/img/taca-naval-19', 'Lançamento do Naval junto ao cesto no 2.º período'),
                     ('/cdjregio/img/taca-naval-16', 'Ressalto disputado no 2.º período do CD José Régio × Naval'),
@@ -171,7 +173,32 @@ SERVICOS = [
     ('Vídeo para patrocinadores', 'Peças institucionais que mostram a marca do patrocinador em campo.'),
 ]
 
+TACA_29 = dict(titulo='Taça · Sénior Masculino', quando='29 nov. 2026 · Vila do Conde', fonte=('placar do pavilhão', 'https://usinavideos.pt/cdjregio/'),
+               jogos=[('CD José Régio', 64, 'Naval', 69)])
+
 NOTICIAS = [dict(
+    slug='taca-cdjregio-naval',
+    data='2026-11-29', data_txt='29 nov. 2026',
+    etiqueta='Taça · Sénior Masculino',
+    titulo='Taça: Naval vence em Vila do Conde, 69-64, com 32 pontos de Barbosa',
+    resumo='O Naval ganhou ao CD José Régio por 69-64, no Pavilhão de Desportos de Vila do Conde, depois de o Régio ter estado na frente no último período.',
+    lead=('O Naval venceu o CD José Régio por 69-64, este domingo, no Pavilhão de Desportos de Vila do Conde, em jogo da Taça. '
+          'Barbosa foi o melhor marcador, com 32 pontos.'),
+    corpo=[
+        ('Régio entra melhor, Naval responde', [
+            'O CD José Régio ganhou o 1.º período por 19-16. No 2.º, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-33.']),
+        ('Reviravolta no último período', [
+            'No 3.º período a equipa da casa reduziu para 51-53 e, no arranque do último, um triplo de Azevedo pôs o Régio na frente. '
+            'A 6:02 do fim, o Régio vencia por 58-56.',
+            'O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4 nos últimos três minutos.']),
+        ('Os números', [
+            'No Naval, Barbosa marcou 32 pontos e Oriakhi 21, seguidos de Ramos (n.º 44), com 8, e Montoya, com 6. '
+            'No CD José Régio, Gonçalves fez 16, Sousa 14, Lessa 13, Mendes 10 e Azevedo 8.',
+            'Números do placar do pavilhão. Os números oficiais chegam com a ficha do jogo.']),
+    ],
+    proximo='O CD José Régio volta a jogar em casa na terça-feira, 1 de dezembro, às 15:00, com o SC Muya, no Nacional da 2.ª Divisão.',
+    resultados=TACA_29,
+), dict(
     slug='cn1-7-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
     etiqueta='CN1 Masculina · 7.ª jornada',
@@ -559,7 +586,7 @@ def home():
     mais = ''.join(f'<li><a class="lk" href="noticias/{m["slug"]}/">{e(m["titulo"])}</a> <span class="meta">· {e(m["data_txt"])}</span></li>' for m in NOTICIAS[1:])
     mais = f'<ul style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">{mais}</ul>' if mais else ''
     cobs = ''.join(
-        f'<article class="cob"><div><span class="live">Hoje</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
+        f'<article class="cob"><div><span class="live">Final</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
         f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a> · <a class="lk" href="{c["story"]}">Web Story do jogo</a></p></div>'
         '<div class="gal">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
         for c in COBS)
@@ -603,7 +630,7 @@ def home():
 <p class="mut">Resultados, fotografias e lances em vídeo do basquetebol do José Régio, jogo a jogo.</p>
 <a class="lk" href="https://usinavideos.pt/cdjregio/">Ver a cobertura do CDJRegio</a></div>
 <div class="box" id="direto"><span class="tag">Em direto</span><h3>Próximo direto</h3>
-<p class="mut">Hoje, às 14:45: CD José Régio × Naval, na Taça, em Vila do Conde. Acompanhe nos stories do @nortebasket. Os diretos em vídeo ficam aqui e no YouTube.</p>
+<p class="mut">Sem jogo em direto marcado. Os diretos ficam aqui e no YouTube, com placar e grafismo do Norte Basket.</p>
 <a class="lk" href="{wa('transmitir em direto um jogo do meu clube')}">Transmitir um jogo do meu clube</a></div>
 </div>
 </div></section>
