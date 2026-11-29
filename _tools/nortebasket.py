@@ -208,6 +208,7 @@ def boxscore(bx):
 
 GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitória junto ao banco'),
     ('/cdjregio/img/taca-naval-28', 'Harrison Oriakhi, n.º 13 do Naval, lança sobre a defesa do CD José Régio na 1.ª parte'),
+    ('/cdjregio/img/taca-naval-29', 'A bola a caminho do cesto e a luta pelo ressalto entre Oriakhi e a defesa do CD José Régio'),
     ('/cdjregio/img/taca-naval-27', 'Placar final no Pavilhão de Desportos de Vila do Conde: CD José Régio 64, Naval 69'),
     ('/cdjregio/img/taca-naval-20', 'Mendes, do CD José Régio, ataca o cesto entre a defesa do Naval'),
     ('/cdjregio/img/taca-naval-12', 'Penetração do CD José Régio entre a defesa do Naval'),
@@ -789,7 +790,7 @@ def galeria_completa():
     alts.update({u: a for u, a in GAL_TACA})
     extra = {10: 'Banco do Naval durante o jogo', 13: 'Transição do Naval no 2.º período', 15: 'Desconto de tempo do CD José Régio', 18: 'Equipa do CD José Régio junto ao banco', 22: 'Lance livre no 3.º período', 23: 'Lançamento do Naval no último período', 26: 'Desconto de tempo do CD José Régio no último período', 27: 'Placar final: CD José Régio 64, Naval 69', 28: 'Harrison Oriakhi, n.º 13 do Naval, lança sobre a defesa do CD José Régio na 1.ª parte'}
     out = []
-    for i in range(1, 29):
+    for i in range(1, 30):
         u = f'/cdjregio/img/taca-naval-{i}'
         out.append((u, alts.get(u) or extra.get(i, 'CD José Régio × Naval, Taça de Portugal')))
     return out
