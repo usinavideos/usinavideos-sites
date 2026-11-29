@@ -246,7 +246,8 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
     ('/cdjregio/img/taca-naval-53', 'Lançamento de três do CD José Régio, contestado por Ryan Montoya (11); Barbosa (14), Oriakhi (13) e José Carvalhal (44) acompanham'),
     ('/cdjregio/img/taca-naval-54', 'Afonso Gonçalves, o «Pikachu» (6), passa a bola perante a defesa de Ryan Montoya (11)'),
     ('/cdjregio/img/taca-naval-55', 'Gonçalo Barbosa, n.º 14 do Naval, lança por cima da defesa do CD José Régio, com 4:22 no relógio'),
-    ('/cdjregio/img/taca-naval-56', 'Afonso Gonçalves, o «Pikachu» (6), passa por cima da defesa de Ryan Montoya (11)')]
+    ('/cdjregio/img/taca-naval-56', 'Afonso Gonçalves, o «Pikachu» (6), passa por cima da defesa de Ryan Montoya (11)'),
+    ('/cdjregio/img/taca-naval-57', 'Lançamento de três do CD José Régio por cima de Ryan Montoya (11), com Barbosa (14) e Vasco Azevedo (2) a acompanhar')]
 
 
 TACA_29 = dict(titulo='Taça de Portugal · 3.ª eliminatória', quando='29 nov. 2026 · Vila do Conde', fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=422687'),
@@ -828,7 +829,7 @@ def galeria_completa():
     alts.update({u: a for u, a in GAL_TACA})
     extra = {10: 'Banco do Naval durante o jogo', 13: 'Transição do Naval no 2.º período', 15: 'Desconto de tempo do CD José Régio', 18: 'Equipa do CD José Régio junto ao banco', 22: 'Lance livre no 3.º período', 23: 'Lançamento do Naval no último período', 26: 'Desconto de tempo do CD José Régio no último período', 27: 'Placar final: CD José Régio 64, Naval 69', 28: 'Harrison Oriakhi, n.º 13 do Naval, lança sobre a defesa do CD José Régio na 1.ª parte'}
     out = []
-    for i in range(1, 57):
+    for i in range(1, 58):
         u = f'/cdjregio/img/taca-naval-{i}'
         out.append((u, alts.get(u) or extra.get(i, 'CD José Régio × Naval, Taça de Portugal')))
     return out
