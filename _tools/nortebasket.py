@@ -1,0 +1,633 @@
+#!/usr/bin/env python3
+"""Norte Basket — media do basquetebol do Norte (produção Usina Vídeos) → nortebasket/
+
+Gera:
+  nortebasket/index.html                      (Início com todas as secções)
+  nortebasket/noticias/<slug>/index.html      (uma página por notícia)
+  nortebasket/img/nb-icone.svg                (favicon)
+
+Regras: factos só de fonte confirmada (FPB, associação, ficha do jogo, clube).
+Menores: nomes e imagens só com autorização do clube e dos encarregados de educação.
+Nada se publica sem o «sim» do Freire.
+Uso: python3 _tools/nortebasket.py && python3 _tools/tracking.py nortebasket/
+"""
+import html, json, os, sys, urllib.parse as up
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from nb_escudo import escudo, svg
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'nortebasket')
+BASE = 'https://usinavideos.pt/nortebasket/'
+e = html.escape
+
+WA_NUM = '351912988971'
+WA_TXT = 'Olá Freire, vi o Norte Basket e quero falar sobre {}.'
+EMAIL = 'freireneto@me.com'
+FPB = 'https://www.fpb.pt'
+
+
+def wa(assunto):
+    return f'https://wa.me/{WA_NUM}?text=' + up.quote(WA_TXT.format(assunto))
+
+
+# ---------------------------------------------------------------- conteúdo
+# Resultados: (casa, pts, fora, pts)
+CN1_J6 = dict(
+    titulo='CN1 Masculina · 6.ª jornada', quando='21 e 22 nov. 2026',
+    fonte=('FPB', 'https://www.fpb.pt/noticia/cn1-masculina-grandes-exibicoes-individuais-e-jogos-equilibrados-marcam-6-a-jornada/'),
+    jogos=[('Guifões SC', 85, 'Club 5Basket Gondomar', 90),
+           ('CBP–TEB', 78, 'CB Viana NORTALUGA', 59),
+           ('FAC – Crédito Agrícola', 71, 'SC Vasco da Gama B', 60),
+           ('Juvemaia Mecprec', 70, 'FIDES', 68),
+           ('SC Beira-Mar', 102, 'Gafanha Rascunhos Urbano', 67),
+           ('FC Gaia', 78, 'Académico FC', 65)])
+
+N2 = dict(titulo='Nacional 2.ª Divisão Masculina', quando='21 nov. 2026',
+          fonte=('CD José Régio', 'https://usinavideos.pt/cdjregio/'),
+          jogos=[('CD José Régio', 70, 'GDB Leça', 76)])
+
+FPB_CN1 = 'https://www.fpb.pt/competicao/11442'
+ATUALIZADO = '24 nov. 2026'
+# Classificação CN1 Masculina 1.ª fase (FPB, após 6 jornadas): (equipa, J, V, D, PM, PS, PTS)
+CLASS = [
+    ('Série A', [('CBP–TEB', 6, 5, 1, 514, 387, 11), ('Club 5Basket Gondomar', 6, 5, 1, 482, 405, 11),
+                 ('GDAS Basket / Forte Store', 6, 4, 2, 468, 383, 10), ('FAC – Crédito Agrícola', 6, 3, 3, 420, 426, 9),
+                 ('Guifões SC', 6, 3, 3, 510, 455, 9), ('SC Vasco da Gama B', 6, 3, 3, 445, 479, 9),
+                 ('CB Viana NORTALUGA', 6, 1, 5, 415, 411, 7), ('AJCOD', 6, 0, 6, 264, 572, 6)]),
+    ('Série B', [('Juvemaia Mecprec', 6, 5, 1, 437, 432, 11), ('SC Beira-Mar', 6, 4, 2, 473, 414, 10),
+                 ('FC Gaia', 6, 4, 2, 465, 402, 10), ('Académico FC', 6, 3, 3, 490, 463, 9),
+                 ('Olivais FC', 5, 3, 2, 421, 379, 8), ('AD Sanjoanense', 5, 3, 2, 368, 384, 8),
+                 ('FIDES', 6, 1, 5, 452, 531, 7), ('Gafanha Rascunhos Urbano', 6, 0, 6, 422, 523, 6)]),
+]
+# Próxima ronda (calendário FPB): (dia, hora, casa, fora, série, pavilhão, localidade)
+PROX_CN1 = [
+    ('Sáb. 28 nov.', '15:30', 'AD Sanjoanense', 'Juvemaia Mecprec', 'Série B', 'Pav. Municipal Paulo Pinto', 'São João da Madeira'),
+    ('Sáb. 28 nov.', '16:30', 'Club 5Basket Gondomar', 'CBP–TEB', 'Série A', 'Pav. Municipal São Pedro da Cova', 'São Pedro da Cova'),
+    ('Sáb. 28 nov.', '18:30', 'Gafanha Rascunhos Urbano', 'FC Gaia', 'Série B', 'Pav. Desportivo da Gafanha Nazaré', 'Gafanha da Nazaré'),
+    ('Sáb. 28 nov.', '18:30', 'Académico FC', 'Olivais FC', 'Série B', 'Pavilhão Mário Navega', 'Porto'),
+    ('Sáb. 28 nov.', '20:45', 'FIDES', 'SC Beira-Mar', 'Série B', 'Escola Secundária de Valbom', 'Valbom'),
+    ('Sáb. 28 nov.', '21:00', 'GDAS Basket / Forte Store', 'Guifões SC', 'Série A', 'Pav. Esc. André Soares', 'Braga'),
+    ('Sáb. 28 nov.', '21:30', 'CB Viana NORTALUGA', 'FAC – Crédito Agrícola', 'Série A', 'Pav. Municipal Stª Maria Maior', 'Stª Maria Maior'),
+    ('Dom. 29 nov.', '11:45', 'SC Vasco da Gama B', 'AJCOD', 'Série A', 'Parque das Camélias', 'Porto'),
+]
+# Melhores marcadores das equipas do Norte e de Aveiro (FPB, estatística de atletas, totais após 6 jogos):
+# (atleta, equipa, J, PTS, RT, AS)
+MARC = [('Paul Johnson', 'Gafanha Rascunhos Urbano', 6, 156, 26, 17),
+        ('Jacquelino Mendonça', 'SC Beira-Mar', 6, 148, 81, 2),
+        ('Zach Smith', 'Juvemaia Mecprec', 6, 135, 27, 19),
+        ('Carlos Mota', 'FAC – Crédito Agrícola', 6, 107, 50, 22),
+        ('Pedro Oliveira', 'Guifões SC', 6, 107, 22, 21),
+        ('Gustavo Nunes', 'Guifões SC', 6, 105, 74, 9)]
+# Destaques: (número, título, texto)
+DEST = [('11', 'Duelo de líderes em São Pedro da Cova', 'Gondomar e CBP–TEB recebem-se no sábado, às 16:30, ambos com 11 pontos no topo da Série A.'),
+        ('26,0', 'Paul Johnson é o melhor marcador da CN1', 'O atleta do Gafanha Rascunhos Urbano soma 156 pontos em 6 jogos, a melhor média de toda a competição.'),
+        ('29,7', 'Mendonça é o 2.º em valorização', 'Jacquelino Mendonça (SC Beira-Mar) tem 29,7 de valorização média e 81 ressaltos em 6 jogos.'),
+        ('5–1', 'Juvemaia lidera a Série B', 'O Juvemaia Mecprec tem 5 vitórias em 6 jogos e joga sábado em São João da Madeira.')]
+
+# Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
+COBS = [dict(titulo='CD José Régio × Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
+             texto='Estamos no pavilhão. Para já, o aquecimento das duas equipas; o resultado, os lances e o vídeo chegam no fim do jogo.',
+             fotos=[('/cdjregio/img/taca-naval-1', 'Aquecimento do CD José Régio no Pavilhão de Desportos de Vila do Conde'),
+                    ('/cdjregio/img/taca-naval-2', 'Lançamento no aquecimento do CD José Régio'),
+                    ('/cdjregio/img/taca-naval-3', 'Aquecimento do Naval, de branco e azul'),
+                    ('/cdjregio/img/taca-naval-4', 'Jogadores do Naval no aquecimento')],
+             link='https://usinavideos.pt/cdjregio/')]
+
+# Agenda: (dia, hora, casa, fora, competição, local)
+AGENDA = [  # outras competições, jogos em casa no Norte (calendário FPB)
+    ('Ter. 1 dez.', '15:00', 'CDJ Régio', 'SC Muya', '2.ª Divisão Masculina', 'Pav. de Desportos de Vila do Conde'),
+    ('Sáb. 5 dez.', '21:00', 'CD Póvoa ESC Online', 'UD Oliveirense', 'Liga Betclic Masculina', 'Pav. do CD Póvoa, Póvoa de Varzim'),
+    ('Sáb. 5 dez.', '21:30', 'Académico FC', 'SC Braga', '1.ª Divisão Feminina', 'Pav. Mário Navega, Porto'),
+    ('Dom. 6 dez.', '18:45', 'CD Póvoa', 'CPN ANTARTE', '1.ª Divisão Feminina', 'Pav. do CD Póvoa, Póvoa de Varzim'),
+    ('Dom. 6 dez.', '20:30', 'UAA Aroso', 'CDJ Régio', '2.ª Divisão Masculina', 'EB 2/3 Manoel de Oliveira, Porto'),
+    ('Sáb. 12 dez.', '15:00', 'CDJ Régio', 'CD Aves', '2.ª Divisão Masculina', 'Pav. de Desportos de Vila do Conde'),
+    ('Dom. 13 dez.', '16:00', 'SC Vasco da Gama', 'SL Benfica B', 'Proliga', 'Parque das Camélias, Porto'),
+    ('Sáb. 19 dez.', '18:00', 'FC Porto', 'UD Oliveirense', 'Liga Betclic Masculina', 'Dragão Arena, Porto'),
+    ('Dom. 20 dez.', '15:30', 'CD Póvoa', 'Galitos FFONSECA', '1.ª Divisão Feminina', 'Pav. do CD Póvoa, Póvoa de Varzim'),
+]
+
+# Vídeos já publicados pela Usina (canal Dicas do Freire): (id, título, legenda)
+VIDEOS = [
+    ('W928uxPDX6U', 'CDJ Régio 78–74 Beira-Mar', 'Afundanços e o 3.º lugar · fev. 2026'),
+    ('YHqB45YwLjc', 'CDJ Régio 75–73 Benfica OA', 'Apuramento para a 2.ª fase · jan. 2026'),
+    ('wd4Ms8ICggc', 'CDJ Régio × GDB Leça', 'Melhores momentos · nov. 2025'),
+    ('0zziUdQ3Mw0', 'CD José Régio 63–81 CPN', 'Nacional 1.ª Divisão Feminina · out. 2025'),
+]
+
+SERVICOS = [
+    ('Highlight reel de atleta', 'Os melhores lances de uma época num vídeo curto, pronto para enviar a treinadores e clubes.'),
+    ('Perfil de atleta', 'Página com vídeo, dados do jogador e contactos, para recrutamento.'),
+    ('Cobertura de jogo', 'Fotografia, lances em vídeo e resumo publicado no próprio fim de semana.'),
+    ('Transmissão em direto', 'Jogo em direto no YouTube, com placar e grafismo do clube.'),
+    ('Fotografia', 'Reportagem fotográfica de jogos, apresentações e eventos do clube.'),
+    ('Redes sociais do clube', 'Agenda, resultados e vídeos publicados todas as semanas.'),
+    ('Vídeo para patrocinadores', 'Peças institucionais que mostram a marca do patrocinador em campo.'),
+]
+
+NOTICIAS = [dict(
+    slug='cn1-6-jornada-norte',
+    data='2026-11-24', data_txt='24 nov. 2026',
+    etiqueta='CN1 Masculina · 6.ª jornada',
+    titulo='CN1: Gondomar vence em Guifões e o Juvemaia segura o FIDES por dois pontos',
+    resumo='Resultados e destaques das equipas do Norte e de Aveiro na 6.ª jornada da CN1 Masculina.',
+    lead=('O Club 5Basket Gondomar foi ganhar a Guifões por 90-85 e o Juvemaia Mecprec venceu o FIDES por 70-68, '
+          'o resultado mais curto entre as equipas da nossa zona na 6.ª jornada da CN1 Masculina, jogada a 21 e 22 de novembro.'),
+    corpo=[
+        ('Gondomar sempre na frente', [
+            'Em Guifões, o Gondomar esteve na frente desde o primeiro período e fechou o jogo com cinco pontos de vantagem. '
+            'Kenni Biongo liderou os visitantes com 22 pontos, nove ressaltos e 24 de valorização. '
+            'Do lado do Guifões SC, Gustavo Nunes fez um duplo-duplo de 18 pontos e 13 ressaltos, com 25 de valorização.']),
+        ('Juvemaia ganha por dois', [
+            'O Juvemaia Mecprec ganhou ao FIDES por 70-68. Zach Smith marcou 26 pontos, com 22 de valorização. '
+            'Pelo FIDES, Daniel Ramos teve a valorização mais alta do encontro, 23, com 12 pontos e 14 ressaltos.']),
+        ('Penafiel, Famalicão e Gaia', [
+            'Em Penafiel, o CBP–TEB venceu o CB Viana NORTALUGA por 78-59, depois de chegar ao intervalo a ganhar por 39-31. '
+            'A ficha oficial do jogo não tem estatísticas individuais.',
+            'O FAC – Crédito Agrícola, de Famalicão, bateu o SC Vasco da Gama B por 71-60, com a diferença feita sobretudo no terceiro período.',
+            'O FC Gaia venceu o Académico FC por 78-65 e esteve na frente durante quase todo o jogo. '
+            'Zekiah Owens somou 15 pontos, nove ressaltos e duas assistências, com 22 de valorização. '
+            'No Académico, Tiago Pires marcou 19 pontos e apanhou cinco ressaltos.']),
+        ('Beira-Mar com a maior diferença', [
+            'O SC Beira-Mar fez 102-67 ao Gafanha Rascunhos Urbano, a maior diferença da jornada entre as equipas da zona. '
+            'Somou 24 assistências, 46 ressaltos e 16 roubos de bola. Jacquelino Mendonça fez 20 pontos e 11 ressaltos, com 26 de valorização.']),
+        ('Os números da jornada', [
+            'Nos jogos com estatísticas na ficha oficial, Zach Smith (Juvemaia Mecprec) foi o melhor marcador das equipas da zona, com 26 pontos. '
+            'Jacquelino Mendonça (SC Beira-Mar) teve a valorização mais alta, 26.']),
+    ],
+    proximo='No sábado, 28 de novembro, há duelo de líderes na Série A: o Club 5Basket Gondomar recebe o CBP–TEB às 16:30, no Pavilhão Municipal de São Pedro da Cova. Na Série B, o líder Juvemaia Mecprec joga em São João da Madeira com a AD Sanjoanense, às 15:30.',
+    resultados=CN1_J6,
+)]
+
+# ---------------------------------------------------------------- estilo
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">')
+
+CSS = """
+:root{--o:#A9D6F5;--bola:#E8772E;--k:#081629;--a:#16325A;--a2:#0D2140;--w:#FFFFFF;--mut:#AFC0D6;--line:#23406B;--bc:'Barlow Condensed',system-ui,sans-serif;--bt:Barlow,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--k);color:var(--w);font-family:var(--bt);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{max-width:100%;display:block}
+:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--bc);font-weight:800;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px);text-transform:uppercase;letter-spacing:.01em}
+h3{font-size:24px;letter-spacing:.01em}
+p{margin:0;text-wrap:pretty}
+.lead{font-size:19px;color:#E4E5E7;max-width:62ch}
+.mut{color:var(--mut)}
+.tag{display:inline-block;font-family:var(--bc);font-weight:600;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--o)}
+.todo{display:block;padding:12px 16px;border:1px dashed var(--line);color:var(--mut);font-size:15px}
+section{padding:80px 0;border-top:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:32px}
+.head p{max-width:52ch}
+/* botões */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;font-family:var(--bc);font-weight:800;font-size:20px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;line-height:1;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.p{background:var(--o);color:var(--k)}.btn.p:hover{background:#C6E5FA}
+.btn.s{background:var(--a);color:var(--w)}.btn.s:hover{background:#1E5AA8}
+.btn svg{flex:none}
+.apoio{font-size:14px;color:var(--mut);margin-top:10px}
+.lk{color:var(--w);font-weight:600;text-decoration:underline;text-decoration-color:var(--o);text-underline-offset:4px}
+.lk:hover{color:var(--o)}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:var(--k);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
+.brand b{font-family:var(--bc);font-weight:800;font-size:24px;letter-spacing:.04em}
+.brand b span{color:var(--o)}
+.links{display:flex;gap:16px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-family:var(--bc);font-weight:600;font-size:16px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#D5D7DA;padding:8px 0}
+.links a:hover,.links a[aria-current]{color:var(--o)}
+/* topo */
+.hero{padding:72px 0 80px;border-top:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;align-items:center}
+.hero h1{font-size:clamp(48px,7vw,92px);text-transform:uppercase}
+.hero h1 span{color:var(--o)}
+.hero .lead{margin-top:20px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .prova{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px;color:var(--mut)}
+.hero .prova b{color:var(--w);font-weight:600}
+.foto{margin:0;justify-self:end;width:100%;max-width:480px}
+.foto img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--a)}
+.foto figcaption{font-size:13px;color:var(--mut);margin-top:8px}
+/* destaque */
+.dest{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);background:var(--a2);border:1px solid var(--line)}
+.dest:hover h3{color:var(--o)}
+.dest .txt{padding:32px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.dest h3{font-size:clamp(30px,3.4vw,44px);transition:color .2s}
+.dest .side{padding:24px 28px;background:var(--a)}
+.meta{font-size:14px;color:var(--mut)}
+/* placares */
+.board{width:100%;border-collapse:collapse;font-family:var(--bc);font-size:21px;font-variant-numeric:tabular-nums}
+.board caption{text-align:left;padding-bottom:12px}
+.board caption b{display:block;font-weight:800;font-size:22px;letter-spacing:.03em;text-transform:uppercase}
+.board caption span{font-family:var(--bt);font-size:14px;color:var(--mut)}
+.board td{padding:10px 0;border-top:1px solid var(--line);vertical-align:middle}
+.board td.t{font-weight:600;color:var(--mut);padding-right:12px}
+.board td.t.v{color:var(--w)}
+.board td.n{text-align:right;font-weight:800;width:3.2ch;color:var(--mut)}
+.board td.n.v{color:var(--bola)}
+.board td.x{width:20px;text-align:center;color:var(--line)}
+.board tr td:first-child{width:auto}
+.src{font-size:14px;color:var(--mut);margin-top:10px}
+.src a{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px}
+.agenda{list-style:none;margin:0;padding:0}
+.agenda li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.agenda .d{font-family:var(--bc);font-weight:800;font-size:22px;line-height:1.1}
+.agenda .d span{display:block;font-weight:600;font-size:18px;color:var(--o)}
+.agenda .j{font-family:var(--bc);font-weight:800;font-size:22px;line-height:1.15}
+/* classificações e números */
+.cls{width:100%;border-collapse:collapse;font-family:var(--bc);font-size:19px;font-variant-numeric:tabular-nums}
+.cls caption{text-align:left;padding-bottom:10px;font-weight:800;font-size:22px;letter-spacing:.03em;text-transform:uppercase}
+.cls th{font-weight:600;font-size:14px;letter-spacing:.06em;color:var(--mut);text-align:right;padding:6px 0 6px 10px;border-bottom:1px solid var(--line)}
+.cls th:first-child,.cls th:nth-child(2){text-align:left;padding-left:0}
+.cls td{padding:9px 0 9px 10px;border-bottom:1px solid var(--line);text-align:right}
+.cls td.p{color:var(--mut);width:28px;text-align:left;padding-left:0}
+.cls td.e{text-align:left;font-weight:600}
+.cls td.pts{font-weight:800;color:var(--o)}
+.cls .hide{display:table-cell}
+.dests{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.dn{background:var(--a2);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+.dn b{font-family:var(--bc);font-weight:800;font-size:56px;line-height:1;color:var(--bola);font-variant-numeric:tabular-nums}
+.dn h3{font-size:22px}
+.dn p{font-size:15px;color:#D5DEEA}
+.scroll{overflow-x:auto}
+/* vídeos */
+.vids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.vid{text-decoration:none;display:flex;flex-direction:column;gap:12px}
+.vid .th{position:relative;aspect-ratio:16/9;background:var(--a);overflow:hidden}
+.vid .th img{width:100%;height:100%;object-fit:cover}
+.vid .th iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .pl{position:absolute;left:12px;bottom:12px;width:44px;height:44px;background:var(--bola);display:grid;place-items:center;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.vid b{font-family:var(--bc);font-weight:800;font-size:21px;line-height:1.1;display:block}
+.vid:hover b{color:var(--o)}
+.vid span{font-size:14px;color:var(--mut)}
+.rds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.rd{display:flex;gap:16px;align-items:center;padding:24px;background:var(--a2);border:1px solid var(--line);text-decoration:none;color:var(--o)}
+.rd b{display:block;font-family:var(--bc);font-weight:800;font-size:26px;color:var(--w)}
+.rd:hover b{color:var(--o)}
+.cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
+.cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.gal a:hover img{transform:scale(1.03)}
+.live{display:inline-flex;align-items:center;gap:8px;font-family:var(--bc);font-weight:800;font-size:16px;letter-spacing:.08em;text-transform:uppercase;color:var(--k);background:var(--bola);padding:6px 12px}
+/* faixas */
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.box{background:var(--a2);border:1px solid var(--line);padding:32px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.box h3{font-size:30px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{font-family:var(--bc);font-weight:600;font-size:19px;padding:8px 14px;background:var(--a)}
+/* serviços */
+.serv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:56px;align-items:start}
+.serv dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.serv dt{font-family:var(--bc);font-weight:800;font-size:24px;text-transform:uppercase;letter-spacing:.02em;padding-top:18px;border-top:1px solid var(--line)}
+.serv dd{margin:4px 0 20px;color:#D5D7DA;font-size:16px}
+.serv .side{position:sticky;top:96px;display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+/* contacto e rodapé */
+.contacto{background:var(--o);color:var(--k);border-top:0}
+.contacto h2{color:var(--k)}
+.contacto .wrap{display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between;align-items:center}
+.contacto .btn.k{background:var(--k);color:var(--w)}
+.contacto .btn.k:hover{background:#16325A}
+.contacto p{max-width:46ch;margin-top:12px;font-size:18px}
+.contacto .apoio{color:#0B1F3A}
+.contacto a.mail{color:var(--k);font-weight:600}
+footer{padding:40px 0;font-size:14px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center}
+footer a{color:var(--w)}
+/* notícia */
+.art{padding:56px 0 80px;border-top:0}
+.art .wrap{max-width:780px}
+.art h1{font-size:clamp(38px,5.4vw,64px);margin:12px 0 16px}
+.art .by{font-size:15px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 16px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.art .by b{color:var(--w);font-weight:600}
+.art .lead{margin:28px 0 8px;font-size:21px;line-height:1.55;color:var(--w)}
+.art h2{font-size:30px;margin:40px 0 12px}
+.art p+p{margin-top:16px}
+.art .res{margin:40px 0;padding:28px;background:var(--a2);border:1px solid var(--line)}
+.art .cta{margin-top:48px;padding:32px;background:var(--a);display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.art .cta h2{margin:0}
+.share{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.back{display:inline-block;margin-bottom:8px;font-size:15px;color:var(--mut)}
+@media (max-width:900px){
+ .hero .wrap,.dest,.grid2,.serv,.duo{grid-template-columns:minmax(0,1fr)}
+ .foto{max-width:none;justify-self:stretch}
+ .foto img{aspect-ratio:1/1;object-position:50% 40%}
+ .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dests{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .serv .side{position:static}
+}
+@media (max-width:560px){
+ section{padding:56px 0}
+ .hero{padding:32px 0 56px}
+ .brand b{font-size:21px}
+ .nav .wrap{gap:16px}
+ .vids{grid-template-columns:minmax(0,1fr)}
+ .dests{grid-template-columns:minmax(0,1fr)}
+ .cls .hide{display:none}
+ .cls{font-size:17px}
+ .serv dl{grid-template-columns:minmax(0,1fr)}
+ .rds{grid-template-columns:minmax(0,1fr)}
+ .cob{grid-template-columns:minmax(0,1fr);padding:24px}
+ .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .box,.dest .txt,.art .cta,.art .res{padding:24px}
+ .agenda li{grid-template-columns:92px minmax(0,1fr)}
+ .board{font-size:17px}
+ .board td.t{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+"""
+
+WA_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'
+          '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>')
+PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#0E0E0E"/></svg>'
+
+NAV = [('', 'Início'), ('#noticias', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),
+       ('#direto', 'Em direto'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('#atletas', 'Atletas'),
+       ('#clubes', 'Clubes'), ('#servicos', 'Serviços'), ('#contacto', 'Contacto')]
+
+
+def nav(home, atual='Início'):
+    links = ''.join(f'<a href="{home}{h}"{" aria-current=\"page\"" if t == atual else ""}>{t}</a>' for h, t in NAV)
+    ic = svg(escudo('nav'), '60 50 480 570', 36, 43, 'Norte Basket')
+    return (f'<header class="nav"><div class="wrap"><a class="brand" href="{home}">{ic}<b>NORTE <span>BASKET</span></b></a>'
+            f'<nav class="links" aria-label="Secções">{links}</nav></div></header>')
+
+
+def head(titulo, desc, url, extra=''):
+    return f"""<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(titulo)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(desc)}">
+<meta property="og:image" content="{BASE}img/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="pt_PT"><meta property="og:site_name" content="Norte Basket"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"><meta property="og:type" content="website">
+<meta name="theme-color" content="#081629">
+<link rel="icon" href="/nortebasket/img/nb-icone.svg" type="image/svg+xml">
+{FONTS}
+<style>{CSS}</style>
+{extra}</head>
+<body>
+"""
+
+
+def footer():
+    return ('<footer><div class="wrap"><span>© 2026 Norte Basket · Cobertura completa do basquetebol do Norte</span>'
+            '<span>Produção: <a href="https://usinavideos.pt/">Usina Vídeos</a></span></div></footer>\n</body>\n</html>\n')
+
+
+def board(r):
+    linhas = []
+    for a, pa, b, pb in r['jogos']:
+        va, vb = pa > pb, pb > pa
+        linhas.append(f'<tr><td class="t{" v" if va else ""}">{e(a)}</td><td class="n{" v" if va else ""}">{pa}</td>'
+                      f'<td class="x" aria-hidden="true">–</td><td class="n{" v" if vb else ""}">{pb}</td>'
+                      f'<td class="t{" v" if vb else ""}" style="text-align:right;padding:10px 0 10px 12px">{e(b)}</td></tr>')
+    f, fu = r['fonte']
+    return (f'<div><table class="board"><caption><b>{e(r["titulo"])}</b><span>{e(r["quando"])} · equipas da casa à esquerda</span></caption>'
+            f'<tbody>{"".join(linhas)}</tbody></table><p class="src">Fonte: <a href="{fu}">{e(f)}</a></p></div>')
+
+
+def classif(serie, eq):
+    rows = ''.join(f'<tr><td class="p">{i}</td><td class="e">{e(t)}</td><td>{j}</td><td>{v}</td><td>{d}</td>'
+                   f'<td class="hide">{pm}</td><td class="hide">{ps}</td><td class="hide">{pm - ps:+d}</td><td class="pts">{pt}</td></tr>'
+                   for i, (t, j, v, d, pm, ps, pt) in enumerate(eq, 1))
+    return (f'<div class="scroll"><table class="cls"><caption>CN1 Masculina · {serie}</caption>'
+            '<thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th class="hide">PM</th><th class="hide">PS</th>'
+            f'<th class="hide">Dif.</th><th>Pts</th></tr></thead><tbody>{rows}</tbody></table></div>')
+
+
+def marcadores():
+    rows = ''.join(f'<tr><td class="p">{i}</td><td class="e">{e(n)}<span class="meta" style="display:block;font-family:var(--bt)">{e(t)}</span></td>'
+                   f'<td>{j}</td><td class="pts">{p}</td><td>{p / j:.1f}'.replace('.', ',') + f'</td><td class="hide">{rt}</td><td class="hide">{a}</td></tr>'
+                   for i, (n, t, j, p, rt, a) in enumerate(MARC, 1))
+    return ('<div class="scroll"><table class="cls"><caption>Melhores marcadores do Norte e Aveiro</caption>'
+            '<thead><tr><th>#</th><th>Atleta</th><th>J</th><th>Pts</th><th>Média</th><th class="hide">Ress.</th><th class="hide">Assist.</th></tr></thead>'
+            f'<tbody>{rows}</tbody></table></div>')
+
+
+IG_SVG = ('<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">'
+          '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>')
+YT_SVG = ('<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+          '<path d="M10 9v6l5-3z" fill="currentColor"/></svg>')
+REDES = [(IG_SVG, 'Instagram', '@nortebasket', 'Resultados, agenda e lances', 'https://www.instagram.com/nortebasket/'),
+         (YT_SVG, 'YouTube', 'Dicas do Freire', 'Jogos e highlights completos', 'https://www.youtube.com/@DicasdoFreire?sub_confirmation=1')]
+
+
+def redes():
+    it = ''.join(f'<a class="rd" href="{u}">{ic}<span><b>{n}</b><span class="meta">{h} · {d}</span></span></a>' for ic, n, h, d, u in REDES)
+    return (f'<section id="redes"><div class="wrap"><div class="head"><h2>Siga o Norte Basket</h2>'
+            f'<p class="mut">Resultados ao domingo à noite e a agenda do fim de semana à quinta-feira.</p></div><div class="rds">{it}</div></div></section>')
+
+
+def contacto_band():
+    return f"""<section class="contacto" id="contacto"><div class="wrap">
+<div><h2>O seu clube quer uma cobertura assim?</h2>
+<p>Jogos, atletas e diretos do Minho a Aveiro. Fala diretamente com o Freire Neto.</p></div>
+<div><a class="btn k" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a>
+<p class="apoio">+351 912 988 971 · <a class="mail" href="mailto:{EMAIL}">{EMAIL}</a> · sem compromisso</p></div>
+</div></section>"""
+
+
+# ---------------------------------------------------------------- páginas
+YTJS = "<script>document.querySelectorAll('a.yt').forEach(function(a){a.addEventListener('click',function(ev){var th=a.querySelector('.th');if(!th||th.querySelector('iframe'))return;ev.preventDefault();var i=document.createElement('iframe');i.src='https://www.youtube-nocookie.com/embed/'+a.dataset.id+'?autoplay=1&rel=0';i.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';i.allowFullscreen=true;i.title=a.getAttribute('aria-label');th.innerHTML='';th.appendChild(i)})})</script>\n"
+
+
+ORG = {"@type": "NewsMediaOrganization", "@id": BASE + "#org", "name": "Norte Basket", "url": BASE,
+       "logo": BASE + "img/nb-icone.svg", "slogan": "Cobertura completa do basquetebol do Norte",
+       "sameAs": ["https://www.instagram.com/nortebasket/"], "parentOrganization": {"@type": "Organization", "name": "Usina Vídeos", "url": "https://usinavideos.pt/"},
+       "areaServed": "Norte de Portugal", "email": EMAIL, "telephone": "+351912988971"}
+
+MESES = {'nov.': 11, 'dez.': 12, 'jan.': 1, 'fev.': 2, 'mar.': 3, 'abr.': 4, 'mai.': 5}
+
+
+def iso(dia, hora):
+    d, m = dia.split()[1], dia.split()[2]
+    ano = 2026 if MESES[m] >= 9 else 2027
+    return f'{ano}-{MESES[m]:02d}-{int(d):02d}T{hora}:00+00:00'
+
+
+def ld_home():
+    ev = [{"@type": "SportsEvent", "name": f"{a} × {b} · CN1 Masculina", "sport": "Basketball", "startDate": iso(d, h),
+           "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+           "location": {"@type": "Place", "name": pv, "address": {"@type": "PostalAddress", "addressLocality": lc, "addressCountry": "PT"}},
+           "homeTeam": {"@type": "SportsTeam", "name": a}, "awayTeam": {"@type": "SportsTeam", "name": b},
+           "organizer": {"@type": "SportsOrganization", "name": "Federação Portuguesa de Basquetebol", "url": "https://www.fpb.pt"}}
+          for d, h, a, b, sr, pv, lc in PROX_CN1]
+    ev += [{"@type": "SportsEvent", "name": f"{a} × {b} · {c}", "sport": "Basketball", "startDate": iso(d, h),
+            "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {"@type": "Place", "name": l.split(',')[0], "address": {"@type": "PostalAddress", "addressLocality": l.split(', ')[-1] if ', ' in l else 'Vila do Conde', "addressCountry": "PT"}},
+            "homeTeam": {"@type": "SportsTeam", "name": a}, "awayTeam": {"@type": "SportsTeam", "name": b}}
+           for d, h, a, b, c, l in AGENDA]
+    g = [ORG, {"@type": "WebSite", "name": "Norte Basket", "url": BASE, "inLanguage": "pt-PT", "publisher": {"@id": BASE + "#org"}}] + ev
+    return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)}</script>\n'
+
+
+def home():
+    n = NOTICIAS[0]
+    vids = ''.join(
+        f'<a class="vid yt" data-id="{v}" href="https://www.youtube.com/watch?v={v}" aria-label="Ver vídeo: {e(t)}"><span class="th">'
+        f'<img src="https://i.ytimg.com/vi/{v}/hqdefault.jpg" alt="" loading="lazy" width="480" height="270" onerror="this.remove()">'
+        f'<span class="pl">{PLAY}</span></span><span><b>{e(t)}</b><span>{e(m)}</span></span></a>'
+        for v, t, m in VIDEOS)
+    agenda = ''.join(
+        f'<li><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
+        f'<span class="meta" style="display:block">{e(c)} · {e(l)}</span></span></li>' for d, h, a, b, c, l in AGENDA)
+    prox = ''.join(
+        f'<li><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
+        f'<span class="meta" style="display:block">{e(sr)} · {e(pv)}, {e(lc)}</span></span></li>' for d, h, a, b, sr, pv, lc in PROX_CN1)
+    cobs = ''.join(
+        f'<article class="cob"><div><span class="live">Hoje</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
+        f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a></p></div>'
+        '<div class="gal">' + ''.join(f'<a href="{u}.jpg"><img src="{u}-t.jpg" alt="{e(a)}" loading="lazy" width="600" height="800"></a>' for u, a in c['fotos']) + '</div></article>'
+        for c in COBS)
+    dests = ''.join(f'<div class="dn"><b>{e(n)}</b><h3>{e(t)}</h3><p>{e(x)}</p></div>' for n, t, x in DEST)
+    clubes = sorted({t for _, eq in CLASS for t, *_ in eq if t not in ('AJCOD', 'Olivais FC')} | {'CD José Régio', 'GDB Leça'})
+    chips = ''.join(f'<li>{e(c)}</li>' for c in clubes)
+    serv = ''.join(f'<div><dt>{e(t)}</dt><dd>{e(d)}</dd></div>' for t, d in SERVICOS)
+    body = f"""{nav('./')}
+<main>
+<section class="hero"><div class="wrap">
+<div>
+<h1>Cobertura completa do basquetebol <span>do Norte</span></h1>
+<p class="lead">Resultados com fonte oficial, highlights e jogos em direto, da CN1 às ligas regionais e à formação. Do Minho a Aveiro, com padrão de televisão.</p>
+<div class="acts"><a class="btn p" href="#agenda">Ver resultados da jornada</a><a class="btn s" href="#servicos">Serviços para clubes</a></div>
+<p class="prova"><span><b>Freire Neto</b> · jornalismo desportivo desde 1997</span><span><b>Usina Vídeos</b> · highlights de basquetebol desde 2025</span></p>
+</div>
+<figure class="foto"><img src="img/fotos/regio-ncr-1000.jpg" srcset="img/fotos/regio-ncr-640.jpg 640w, img/fotos/regio-ncr-1000.jpg 1000w" sizes="(max-width: 900px) 100vw, 480px" width="1000" height="1250" alt="Lançamento em suspensão de um atleta do CD José Régio, de preto, contra o NCR Valongo, de vermelho, no Pavilhão de Desportos de Vila do Conde" fetchpriority="high">
+<figcaption>CD José Régio × NCR Valongo · Nacional 2.ª Divisão · Foto: Usina Vídeos</figcaption></figure>
+</div></section>
+
+<section id="noticias"><div class="wrap">
+<div class="head"><h2>Notícias</h2></div>
+<article class="dest">
+<div class="txt"><span class="tag">{e(n['etiqueta'])}</span><h3><a href="noticias/{n['slug']}/" style="text-decoration:none">{e(n['titulo'])}</a></h3><p class="mut">{e(n['lead'])}</p>
+<span class="meta">Freire Neto · {e(n['data_txt'])}</span><a class="lk" href="noticias/{n['slug']}/">Ler a notícia completa</a></div>
+<div class="side">{board(n['resultados'])}</div>
+</article>
+</div></section>
+
+<section id="videos"><div class="wrap">
+<div class="head"><h2>Vídeos e highlights</h2><p class="mut">Lances e resumos produzidos pela Usina Vídeos. Publicados no canal <a class="lk" href="https://www.youtube.com/@DicasdoFreire">Dicas do Freire</a>.</p></div>
+<div class="vids">{vids}</div>
+</div></section>
+
+<section id="coberturas"><div class="wrap">
+<div class="head"><h2>Coberturas</h2></div>
+{cobs}
+<div class="duo">
+<div class="box"><span class="tag">Cobertura da época 2026/2027</span><h3>CD José Régio · Vila do Conde</h3>
+<p class="mut">Resultados, fotografias e lances em vídeo do basquetebol do José Régio, jogo a jogo.</p>
+<a class="lk" href="https://usinavideos.pt/cdjregio/">Ver a cobertura do CDJRegio</a></div>
+<div class="box" id="direto"><span class="tag">Em direto</span><h3>Próximo direto</h3>
+<p class="mut">Hoje, às 14:45: CD José Régio × Naval, na Taça, em Vila do Conde. Acompanhe nos stories do @nortebasket. Os diretos em vídeo ficam aqui e no YouTube.</p>
+<a class="lk" href="{wa('transmitir em direto um jogo do meu clube')}">Transmitir um jogo do meu clube</a></div>
+</div>
+</div></section>
+
+<section id="agenda"><div class="wrap">
+<div class="head"><h2>Agenda e resultados</h2><p class="mut">Liga Betclic, Proliga, CN1, 2.ª Divisão e 1.ª Divisão Feminina. Dados da FPB, atualizados a {ATUALIZADO}.</p></div>
+<div class="grid2">
+<div style="display:flex;flex-direction:column;gap:40px">{board(CN1_J6)}{board(N2)}</div>
+<div><h3 style="text-transform:uppercase;margin-bottom:12px">Próximos jogos · CN1</h3><ul class="agenda">{prox}</ul>
+<h3 style="text-transform:uppercase;margin:32px 0 12px">Próximos jogos · Liga Betclic, Proliga e outras</h3><ul class="agenda">{agenda}</ul>
+<p class="src">Fonte: <a href="https://www.fpb.pt/competicoes/">calendários da FPB</a>, jogos em casa no Grande Porto, Póvoa e Vila do Conde</p></div>
+</div>
+<div class="grid2" style="margin-top:56px">{classif(*CLASS[0])}{classif(*CLASS[1])}</div>
+<p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 6 jornadas</p>
+</div></section>
+
+<section id="numeros"><div class="wrap">
+<div class="head"><h2>Destaques e números</h2><p class="mut">Estatísticas oficiais da FPB após 6 jornadas da CN1 Masculina.</p></div>
+<div class="dests">{dests}</div>
+<div class="grid2" style="margin-top:48px">{marcadores()}
+<div><h3 style="text-transform:uppercase;margin-bottom:12px">Como ler</h3>
+<p class="mut">Pontos e ressaltos são totais da época na CN1 Masculina; a média é por jogo. A valorização é o índice MVP da FPB, que soma o que o jogador faz de positivo e desconta lançamentos falhados, perdas de bola e faltas.</p>
+<p class="src" style="margin-top:16px">Fonte: <a href="https://www.fpb.pt/estatistica/11442">estatísticas FPB</a></p></div>
+</div>
+</div></section>
+
+<section id="atletas"><div class="wrap">
+<div class="duo">
+<div class="box"><span class="tag">Atletas</span><h3>Perfis com vídeo e números oficiais</h3>
+<p class="mut">Cada perfil junta os highlights da época e os números da ficha oficial. Atletas da formação só aparecem com autorização do clube e dos encarregados de educação.</p>
+<a class="lk" href="{wa('o highlight reel / perfil de atleta')}">Pedir o meu highlight reel</a></div>
+<div class="box" id="clubes"><span class="tag">Clubes</span><h3>Clubes nesta edição</h3>
+<ul class="chips">{chips}</ul></div>
+</div>
+</div></section>
+
+<section id="servicos"><div class="wrap serv">
+<div class="side"><h2>Serviços para clubes e atletas</h2>
+<p class="mut">O mesmo trabalho que vê no Norte Basket, feito para o seu clube, a sua equipa ou a sua carreira. Orçamento por trabalho, com preços + IVA.</p>
+<div><a class="btn p" href="{wa('um orçamento de serviços')}">{WA_SVG}Pedir orçamento por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+<dl>{serv}</dl>
+</div></section>
+{redes()}
+{contacto_band()}
+</main>
+""" + YTJS
+    desc = 'Notícias, resultados, highlights e jogos em direto do basquetebol do Norte de Portugal, do Minho a Aveiro.'
+    return head('Norte Basket · Cobertura completa do basquetebol do Norte', desc, BASE, ld_home()) + body + footer()
+
+
+def noticia(n):
+    url = f'{BASE}noticias/{n["slug"]}/'
+    ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n['titulo'],
+          "datePublished": n['data'], "dateModified": n['data'], "inLanguage": "pt-PT",
+          "author": {"@type": "Person", "name": "Freire Neto"}, "image": BASE + "img/og.png",
+          "publisher": {"@type": "NewsMediaOrganization", "name": "Norte Basket", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "img/og.png"}}, "mainEntityOfPage": url,
+          "description": n['resumo']}
+    bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Norte Basket", "item": BASE},
+        {"@type": "ListItem", "position": 2, "name": "Notícias", "item": BASE + "#noticias"},
+        {"@type": "ListItem", "position": 3, "name": n['titulo'], "item": url}]}
+    extra = (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+             f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>\n'
+             f'<meta property="article:published_time" content="{n["data"]}">\n')
+    corpo = ''.join(f'<h2>{e(t)}</h2>' + ''.join(f'<p>{e(p)}</p>' for p in ps) for t, ps in n['corpo'])
+    partilha = 'https://wa.me/?text=' + up.quote(f'{n["titulo"]} {url}')
+    body = f"""{nav('../../', 'Notícias')}
+<main>
+<article class="art"><div class="wrap">
+<a class="back" href="../../#noticias">Notícias</a><br>
+<span class="tag">{e(n['etiqueta'])}</span>
+<h1>{e(n['titulo'])}</h1>
+<p class="by"><span>Por <b>Freire Neto</b></span><time datetime="{n['data']}">{e(n['data_txt'])}</time></p>
+<p class="lead">{e(n['lead'])}</p>
+{corpo}
+<div class="res">{board(n['resultados'])}</div>
+<h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
+<div class="share"><a class="btn s" href="{partilha}">{WA_SVG}Partilhar no WhatsApp</a></div>
+<div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
+<p class="mut">Resultados, fotografias, lances em vídeo e diretos, feitos pela Usina Vídeos.</p>
+<div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+</div></article>
+</main>
+"""
+    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra) + body + footer()
+
+
+def main():
+    os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
+    w = lambda p, s: open(os.path.join(OUT, p), 'w').write(s)
+    w('index.html', home())
+    for n in NOTICIAS:
+        os.makedirs(os.path.join(OUT, 'noticias', n['slug']), exist_ok=True)
+        w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n))
+    og = svg('<rect width="1200" height="630" fill="#081629"></rect><g transform="translate(330,20) scale(0.92)">' + escudo('og') + '</g>', '0 0 1200 630', 1200, 630)
+    w(os.path.join('img', 'og.svg'), og)
+    os.system(f"rsvg-convert '{os.path.join(OUT, 'img', 'og.svg')}' -o '{os.path.join(OUT, 'img', 'og.png')}' && rm '{os.path.join(OUT, 'img', 'og.svg')}'")
+    w(os.path.join('img', 'nb-icone.svg'), svg(escudo('fav'), '60 50 480 570', 480, 570, 'Norte Basket'))
+    print('ok:', OUT)
+
+
+if __name__ == '__main__':
+    main()
