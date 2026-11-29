@@ -272,7 +272,7 @@ NOTICIAS = [dict(
             ('No 2.º período, o Naval fez um parcial de 25-14 e foi para o intervalo a vencer por 41-32. Miguel Lessa ainda foi das referências do Régio no ataque.', 41),
             ('A equipa da casa respondeu com um 3.º período de 19-12 e reduziu para 51-53, a atacar o cesto com mais decisão.', 21),
             ('No arranque do último período, um triplo de Vasco Azevedo pôs o Régio na frente. A 6:02 do fim, a equipa da casa vencia por 58-56.', 23),
-            ('O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. O marcador teve 6 empates e 10 mudanças de liderança.', 27)]),
+            ('O Naval voltou à frente (60-62 a 2:58 do fim) e fechou o jogo com um parcial de 7-4. O marcador teve 6 empates e 10 mudanças de liderança.', 62)]),
         ('A análise de Freire Neto', [
             ('Quando o capitão do CD José Régio, Miguel Lessa, se ressentiu de uma lesão muscular, a equipa da casa passou a ter dificuldade na marcação e dentro do garrafão. '
              'Melhor para o Naval, que, com a imposição física de Harrison Oriakhi e Gonçalo Barbosa, venceu a batalha de Vila do Conde.', 32),
