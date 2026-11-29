@@ -238,7 +238,7 @@ GAL_TACA = [('/cdjregio/img/taca-naval-24', 'Jogadores do Naval celebram a vitó
     ('/cdjregio/img/taca-naval-45', 'Ryan Montoya, n.º 11 do Naval, na defesa individual ao base do CD José Régio'),
     ('/cdjregio/img/taca-naval-46', 'Ryan Montoya (11) passa pelo Pikachu (6) em drible, com Harrison Oriakhi (13) a dar apoio no ataque do Naval'),
     ('/cdjregio/img/taca-naval-47', 'Vasco Azevedo, n.º 2 do CD José Régio, ataca o cesto entre Oriakhi (13), Francisco Pinto (9) e Barbosa (14)'),
-    ('/cdjregio/img/taca-naval-48', 'Gonçalo Barbosa, n.º 14 do Naval, sobe à bola entre Pedro Lima (16), o n.º 44 e o Pikachu (6), do CD José Régio'),
+    ('/cdjregio/img/taca-naval-48', 'Gonçalo Barbosa, n.º 14 do Naval, sobe à bola entre os n.º 16 e 44 e o Pikachu (6), do CD José Régio'),
     ('/cdjregio/img/taca-naval-49', 'Gonçalo Barbosa, n.º 14 do Naval, finaliza na passada perante Vasco Azevedo (2), Afonso Gonçalves (6) e a defesa do CD José Régio')]
 
 
@@ -267,7 +267,7 @@ NOTICIAS = [dict(
              'O Régio só não perdeu por mais porque obrigou o Naval a 25 perdas de bola e fez 20 pontos a partir delas.', 29)]),
         ('Os destaques', [
             ('Gonçalo Barbosa (n.º 14) foi o melhor em campo: 32 pontos, 12 ressaltos, 10 em 13 lançamentos de dois e 6 em 8 lances livres, com 40,5 de valorização. '
-             'Harrison Oriakhi (n.º 13) juntou 21 pontos e 10 ressaltos, com 10 em 13 de dois. Ryan Montoya fez 6 assistências.', 28),
+             'Harrison Oriakhi (n.º 13) juntou 21 pontos e 10 ressaltos, com 10 em 13 de dois. Ryan Montoya fez 6 assistências.', 49),
             ('No CD José Régio, Afonso Gonçalves, o «Pikachu», foi o melhor marcador, com 16 pontos e 2 triplos. '
              'Diego Sousa marcou 14, com 4 triplos em 7 tentativas e 5 assistências, e Miguel Lessa fez 13, com 5 em 6 de dois.', 35)]),
     ],
