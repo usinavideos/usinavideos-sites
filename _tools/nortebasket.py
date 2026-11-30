@@ -310,6 +310,10 @@ def liga_betclic():
 </div></section>
 """
 
+SEL_GEO = dict(titulo='Qualificação Mundial 2027 · Grupo I · 4.ª jornada', quando='29 nov. 2026 · Tbilisi',
+             fonte=('Lusa / RTP', 'https://www.rtp.pt/noticias/mundo/portugal-perde-na-georgia-e-fica-ainda-mais-distante-do-mundial2027-de-basquetebol_d1782397'),
+             jogos=[('Geórgia', 92, 'Portugal', 78)])
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -343,6 +347,24 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval',
+), dict(
+    slug='selecao-georgia-mundial-2027',
+    data='2026-11-29', data_txt='29 nov. 2026',
+    etiqueta='Seleção Nacional · Qualificação Mundial 2027',
+    titulo='Seleção perde na Geórgia e fica mais longe do Mundial 2027',
+    resumo='Portugal ganhava ao intervalo em Tbilisi, por 42-38, mas perdeu por 92-78 e continua em 4.º lugar no Grupo I, a duas jornadas do fim.',
+    lead=('A Seleção Nacional perdeu na Geórgia por 92-78, este domingo, na 4.ª jornada do Grupo I da segunda fase de qualificação para o Mundial 2027. '
+          'Portugal chegou ao intervalo a vencer por 42-38, mas não segurou a vantagem em Tbilisi.'),
+    corpo=[
+        ('As contas do grupo', [
+            'A duas jornadas do fim, Portugal continua em 4.º lugar, com 15 pontos, menos dois do que a Geórgia, líder provisória. Só os três primeiros seguem para o Mundial.',
+            'A Espanha e a Ucrânia também têm 15 pontos e ainda jogavam este domingo, com a Grécia e o Montenegro, que somam 13.']),
+        ('O caminho até aqui', [
+            'A equipa de Mário Gomes já tinha perdido com a Geórgia em agosto, em Matosinhos, por 98-90. '
+            'Depois venceu em Espanha por 95-89, um triunfo histórico, e recebeu e bateu a Ucrânia por 95-90.']),
+    ],
+    proximo='Faltam duas jornadas no Grupo I. Portugal precisa de vencer e de esperar por resultados dos adversários diretos. Fonte: Lusa, via RTP.',
+    resultados=SEL_GEO,
 ), dict(
     slug='liga-betclic-8-jornada-norte',
     data='2026-11-29', data_txt='29 nov. 2026',
