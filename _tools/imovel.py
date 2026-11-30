@@ -54,12 +54,12 @@ CREDITO = """<section id="credito" class="credito">
 </section>
 """
 def credito_ag(ag, curto):
-    t = wa(ag['num'], f"Olá {ag['curto']}, gostava de saber mais sobre o apoio no crédito habitação para a {curto}.")
+    t = wa(ag['num'], f"Olá {ag['curto']}, gostava de saber mais sobre o apoio no crédito habitação.")
     return f"""<section id="credito" class="credito">
   <div class="wrap cr">
     <div><span class="eyebrow" style="color:var(--gold-l)">Crédito habitação</span>
-      <h2 class="h2" style="color:#fff">Ajudamos também no crédito.</h2>
-      <p class="lead" style="color:#D9D3C6">A CENTURY 21 Arquitectos III apoia na intermediação de crédito habitação: compara propostas de vários bancos, procura as melhores condições para o seu perfil e acompanha todo o processo até à escritura.</p>
+      <h2 class="h2" style="color:#fff">{e(ag.get('cred_h2', 'Ajudamos também no crédito.'))}</h2>
+      <p class="lead" style="color:#D9D3C6">A {ag.get('agencia', 'CENTURY 21 Arquitectos III')} apoia na intermediação de crédito habitação: compara propostas de vários bancos, procura as melhores condições para o seu perfil e acompanha todo o processo até à escritura.</p>
       <p class="lead" style="color:#fff;font-weight:700">Fale diretamente com o {e(ag['nome'])} e saiba todos os detalhes.</p></div>
     <div class="crb"><a class="b wa" href="{t}" target="_blank" rel="noopener">Falar sobre crédito · {e(ag['curto'])}</a>
       <a class="b line" style="border-color:var(--gold-l);color:var(--gold-l)" href="https://century21.pt/credito-habitacao" target="_blank" rel="noopener">Simulador CENTURY 21 ↗</a>
@@ -69,13 +69,13 @@ def credito_ag(ag, curto):
 """
 
 
-AG_CSS = ":root{--navy:#252526;--navy-d:#19191A;--gold:#A8986A;--gold-l:#CDBF96}.hero .band{background:rgba(25,25,26,.86)}.bar{background:rgba(25,25,26,.97)}.credito{background:#19191A}.media,.map{background:#19191A}.dirs{max-width:620px}.dirs{grid-template-columns:1fr!important}"
+AG_CSS = ".dir .foto{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--gold-l);margin-bottom:12px;background:#fff}:root{--navy:#252526;--navy-d:#19191A;--gold:#A8986A;--gold-l:#CDBF96}.hero .band{background:rgba(25,25,26,.86)}.bar{background:rgba(25,25,26,.97)}.credito{background:#19191A}.media,.map{background:#19191A}.dirs{max-width:620px}.dirs{grid-template-columns:1fr!important}"
 
 
 CREDITO_CSS = ".credito{background:#0F2438;border-top:5px solid var(--gold)}.cr{display:grid;gap:28px;align-items:center}@media(min-width:900px){.cr{grid-template-columns:1.4fr 1fr}}.crb{display:grid;gap:12px}.crb .b{text-align:center;justify-content:center}.crb small{color:#B9B3A6;font-size:13px;line-height:1.5}"
 
 
-def angariacao(curto, ag=None):
+def angariacao(curto, ag=None, masc=False):
     if ag:
         n, c = ag['num'], ag['curto']
         a1 = wa(n, f'Olá {c}, tenho um imóvel e gostava de pedir uma avaliação gratuita.')
@@ -84,7 +84,7 @@ def angariacao(curto, ag=None):
   <div class="wrap">
     <span class="eyebrow">Tem um imóvel para vender ou arrendar?</span>
     <h2 class="h2">Quanto vale a sua casa? A avaliação é gratuita.</h2>
-    <p class="lead">Esta {e(curto)} foi apresentada com fotografia profissional, imagens de drone e vídeo-reportagem. O {e(ag['nome'])} faz o mesmo pelo seu imóvel em Matosinhos, Leça da Palmeira, Maia e Gondomar, do preço certo à escritura.</p>
+    <p class="lead">{'Este' if masc else 'Esta'} {e(curto)} foi {'apresentado' if masc else 'apresentada'} com fotografia profissional, imagens de drone e vídeo-reportagem. O {e(ag['nome'])} faz o mesmo pelo seu imóvel em {e(ag.get('zonas', 'Matosinhos, Leça da Palmeira, Maia e Gondomar'))}, do preço certo à escritura.</p>
     <div class="angs">
       <div class="angc"><b>1. Avaliação gratuita</b><p>Estudo de mercado da sua zona e preço de venda ou de renda ajustado à realidade, sem custos.</p></div>
       <div class="angc"><b>2. Apresentação profissional</b><p>Fotografia, drone e vídeo-reportagem, divulgados no site, nas redes sociais e nos portais.</p></div>
@@ -126,9 +126,9 @@ def leads(p, ref):
     ag = p.get('ag')
     if ag:
         n, c = ag['num'], ag['curto']
-        cards = [(wa(n, f"Olá {c}, gostava de marcar uma visita à {p['curto']}{r}."), 'Ver ao vivo', 'Marcar visita', f'WhatsApp {c} →'),
-                 (wa(n, f"Olá {c}, pode enviar-me a ficha completa da {p['curto']}{r}?"), 'Áreas, cadernetas e documentos', 'Receber a ficha completa', 'WhatsApp →'),
-                 (wa(n, f"Olá {c}, gostava de simular o crédito para a {p['curto']}{r}."), p.get('prest', 'Prestação estimada'), 'Simular o crédito', 'WhatsApp →'),
+        cards = [(wa(n, f"Olá {c}, gostava de marcar uma visita {'ao' if p.get('masc') else 'à'} {p['curto']}{r}."), 'Ver ao vivo', 'Marcar visita', f'WhatsApp {c} →'),
+                 (wa(n, f"Olá {c}, pode enviar-me a ficha completa {'do' if p.get('masc') else 'da'} {p['curto']}{r}?"), 'Áreas, cadernetas e documentos', 'Receber a ficha completa', 'WhatsApp →'),
+                 ((wa(n, f"Olá {c}, gostava de saber as condições de arrendamento do {p['curto']}{r}."), p.get('prest', 'Condições'), 'Pedir as condições', 'WhatsApp →') if p.get('rent') else (wa(n, f"Olá {c}, gostava de simular o crédito para {'o' if p.get('masc') else 'a'} {p['curto']}{r}."), p.get('prest', 'Prestação estimada'), 'Simular o crédito', 'WhatsApp →')),
                  (f"tel:+{n}", 'Prefere falar já?', f"Ligar ao {c}", ag['tel'] + ' →')]
         return '<section id="interesse" style="padding-top:0"><div class="wrap">\n  <div class="lcards">' + ''.join(
             f'<a class="lc" href="{h}"{"" if h.startswith("tel:") else " target=\"_blank\" rel=\"noopener\""}><small>{e(a)}</small><b>{e(b)}</b><span>{e(d)}</span></a>' for h, a, b, d in cards) + '</div></div></section>'
@@ -272,6 +272,7 @@ def build(p):
     if not p.get('navs'):
         if p.get('video'): navs.insert(1, ('video', 'Vídeo'))
         if p.get('tour'): navs.insert(2 if p.get('video') else 1, ('tour', 'Visita 3D'))
+    if not p['gallery']: navs = [n for n in navs if n[0] != 'galeria']
     navs = navs + [('localizacao', 'Localização'), ('contacto', 'Contacto')]
     nav = ''.join(f'<a href="#{a}">{b}</a>' for a, b in navs)
 
@@ -355,7 +356,7 @@ def build(p):
 
     def dir_card(d):
         return f'''<article class="dir">
-        <h3>{d['nome']}</h3>
+        {f'<img class="foto" src="{d["foto"]}" alt="{e(d["nome"])}" width="96" height="96">' if d.get('foto') else ''}<h3>{d['nome']}</h3>
         <p class="role">{d.get('role', 'Consultor · Cordial Level | CENTURY 21 Arquitectos · AMI 11414')}</p>
         <p class="cta-lbl">Fale comigo!</p>
         <div class="btns">
@@ -394,7 +395,7 @@ def build(p):
 <nav class="nav" aria-label="Secções"><div class="wrap"><a class="brand" href="{'#inicio' if ag else '../'}">{ag['brand'] if ag else 'Cordial <b>Level</b>'}</a>{nav}</div></nav>
 
 <header id="inicio" class="hero{'' if p.get('hero') else ' plain'}">
-  {f'<img src="{img(p["hero"], 2200)}" srcset="{img(p["hero"], 900)} 900w, {img(p["hero"], 2200)} 1920w" sizes="100vw" alt="{e(p["hero_alt"])}" fetchpriority="high"' + (f' style="object-position:{p["hero_pos"]}"' if p.get("hero_pos") else '') + '>' if p.get('hero') else '<img class="logo" src="../img/logo-cordial-level-claro.png" alt="Cordial Level">'}
+  {f'<img src="{img(p["hero"], 2200)}" srcset="{img(p["hero"], 900)} 900w, {img(p["hero"], 2200)} 1920w" sizes="100vw" alt="{e(p["hero_alt"])}" fetchpriority="high"' + (f' style="object-position:{p["hero_pos"]}"' if p.get("hero_pos") else '') + '>' if p.get('hero') else ('' if ag else '<img class="logo" src="../img/logo-cordial-level-claro.png" alt="Cordial Level">')}
   <div class="band"><div class="wrap">
     <div class="loc">{e(p['loc'])}</div>
     <h1>{e(p['h1'])}</h1>
@@ -426,14 +427,14 @@ def build(p):
 {video}
 {tour}
 
-<section id="galeria">
+{'' if not p['gallery'] else f'''<section id="galeria">
   <div class="wrap">
     <span class="eyebrow">Fotografias</span>
-    <h2 class="h2">{e(p['gal_h2'])}</h2>
+    <h2 class="h2">{e(p.get('gal_h2', ''))}</h2>
     <div class="gal">{gal}</div>
     <p class="more">Toque numa fotografia para ampliar. {e(p.get('gal_note', ''))}</p>
   </div>
-</section>
+</section>'''}
 
 <section id="localizacao" class="dark">
   <div class="wrap">
@@ -446,7 +447,7 @@ def build(p):
 </section>
 
 {closing}
-{'' if p.get('rent') else (credito_ag(ag, p['curto']) if ag else CREDITO)}{angariacao(p['curto'], ag) if p.get('angariacao', True) else ''}<section id="contacto">
+{'' if (p.get('rent') and not p.get('credito')) else (credito_ag(ag, p['curto']) if ag else CREDITO)}{angariacao(p['curto'], ag, p.get('masc')) if p.get('angariacao', True) else ''}<section id="contacto">
   <div class="wrap">
     <span class="eyebrow">Contacto</span>
     <h2 class="h2">Marque a sua visita</h2>
@@ -461,7 +462,7 @@ def build(p):
 {'' if ag else '<section id="redes" style="padding-top:0"><div class="wrap">' + social_banner('cl') + '</div></section>'}
 
 <footer><div class="wrap">
-  <span><b style="color:#F7F5F0;font-weight:700">{e(assin)}</b> · {(f'<a href="{ag["ig"]}">Instagram @josembacelar</a> · <a href="{ag["site"]}">{ag["site_txt"]}</a>' if ag else '<a href="https://www.instagram.com/cordiallevel/">Instagram</a> · <a href="https://www.facebook.com/cordiallevel/">Facebook</a> · <a href="https://www.youtube.com/@CordialLevelPT">YouTube</a>')}<br>{e(p['legal'])} Cada agência CENTURY 21 é jurídica e financeiramente independente.</span>
+  <span><b style="color:#F7F5F0;font-weight:700">{e(assin)}</b> · {(f'<a href="{ag["ig"]}">Instagram {ag.get("ig_txt", "@josembacelar")}</a>{f' · <a href="{ag["fb"]}">Facebook</a>' if ag.get("fb") else ''}{f' · <a href="{ag["li"]}">LinkedIn</a>' if ag.get("li") else ''} · <a href="{ag["site"]}">{ag["site_txt"]}</a>' if ag else '<a href="https://www.instagram.com/cordiallevel/">Instagram</a> · <a href="https://www.facebook.com/cordiallevel/">Facebook</a> · <a href="https://www.youtube.com/@CordialLevelPT">YouTube</a>')}<br>{e(p['legal'])} Cada agência CENTURY 21 é jurídica e financeiramente independente.</span>
   <a class="usina" href="{usina}" target="_blank" rel="noopener" aria-label="Usina Vídeos — WhatsApp"><span>Produção audiovisual</span><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" width="1367" height="298"></a>
 </div></footer>
 
@@ -1007,6 +1008,53 @@ IMOVEIS = {
         maps='Senhora da Hora, Matosinhos', geo=(41.1907781, -8.6749612),
         legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21. *Prestação indicativa do simulador CENTURY 21, sujeita a aprovação bancária. Certificado energético C.',
         video='3se-8yLE3XU', video_img='bae-07', video_h2='A moradia em vídeo, com imagens de drone', tour=None,
+    ),
+    'tiago-bessa': dict(
+        ag=dict(nome='Tiago Branquinha', curto='Tiago', num='351910718791', tel='+351 910 718 791', mail='tiagobranquinha@century21.pt',
+                site='https://tiagobranquinha.century21.pt', site_txt='tiagobranquinha.century21.pt',
+                role='Consultor imobiliário · CENTURY 21 Arquitectos II · AMI 11414',
+                assin='Tiago Branquinha · CENTURY 21 Arquitectos II · AMI 11414', ig='https://www.instagram.com/branquinha.viverviajar/', ig_txt='@branquinha.viverviajar', fb='https://www.facebook.com/tiagobranquinha/', li='https://www.linkedin.com/in/tiago-branquinha-449051400',
+                brand='Tiago <b>Branquinha</b>', base='tiagobranquinha', sig='Quanto vale a sua casa? Fale comigo.',
+                foto='img/tiago.jpg', agencia='CENTURY 21 Arquitectos II', zonas='Ramalde, Bessa, Boavista e em todo o Porto',
+                cred_h2='Prefere comprar? Ajudamos no crédito.'),
+        out='interno/tiagobranquinha-bessa',  # privado com palavra-passe até o cliente aprovar e pagar
+        ref='C0393-01770', curto='T2 renovado e mobilado no Bessa', ficha_url='https://century21.pt/ref/C0393-01770',
+        prest='2 rendas + 2 cauções', rent=True, credito=True, masc=True,
+        title='Oportunidade exclusiva no Bessa: T2 mobilado para arrendar · 1 400 €/mês · Tiago Branquinha',
+        desc='T2 renovado, mobilado e equipado para arrendar no Bessa, Porto: 88,66 m² úteis, 2 casas de banho, 4.º andar com elevador, certificado energético B. 1 400 €/mês. Metro, autocarros, escolas, farmácia e supermercado perto.',
+        loc='Bessa · Ramalde · Porto · Ref. C0393-01770', h1='Oportunidade exclusiva no Bessa: T2 renovado e mobilado',
+        sub='88,66 m² úteis, duas casas de banho e 4.º andar com elevador, entre o Bessa e a Avenida da Boavista. É trazer as malas.',
+        price='1 400 €/mês',
+        quote='Uma casa pronta a viver, com escola, farmácia, metro e autocarro a poucos passos.',
+        intro='T2 renovado, mobilado e equipado para arrendamento de longa duração no Bessa, em Ramalde. A sala está mobilada, o quarto principal tem roupeiro embutido e o segundo quarto, também com roupeiro e sofá-cama, serve de escritório, quarto de hóspedes ou quarto de criança. A cozinha está equipada e há uma lavandaria independente. Sem obras pendentes, com muita arrumação e certificado energético B.',
+        ficha_h2='Renovado, mobilado e equipado',
+        ficha_lead=['88,66 m² úteis e 98,75 m² de área bruta, num 4.º andar com elevador, num prédio de 2001: sala, cozinha, dois quartos com roupeiro, duas casas de banho e lavandaria.',
+                    'A cozinha tem forno, placa, frigorífico e máquina de lavar loiça; a lavandaria tem máquina de lavar roupa, tanque e estendal.'],
+        facts=[('Renda', '1 400 €/mês'), ('Tipologia', 'T2 · 2 WC'), ('Área útil', '88,66 m²'), ('Área bruta', '98,75 m²'), ('Andar', '4.º com elevador'),
+               ('Estado', 'Renovado e mobilado'), ('Ano', '2001'), ('Cert. energético', 'B'), ('Ref.', 'C0393-01770')],
+        rooms_h3='Condições de arrendamento',
+        rooms=[('Renda mensal', '1 400 €'), ('À entrada', '2 rendas + 2 cauções'), ('Garantia', 'pode ser pedido fiador'), ('Contrato', 'longa duração')],
+        feat_h3='Destaques',
+        features=['Renovado, mobilado e equipado', 'Quarto principal com roupeiro embutido', 'Segundo quarto com roupeiro e sofá-cama: escritório, hóspedes ou criança',
+                  'Duas casas de banho', 'Cozinha equipada: forno, placa, frigorífico e máquina de lavar loiça', 'Lavandaria independente com máquina de lavar roupa, tanque e estendal',
+                  '4.º andar com elevador', 'Muita arrumação, sem obras pendentes', 'Certificado energético B'],
+        extras=[
+            dict(id='perto', eb='Tudo perto', h2='Escola, farmácia, metro e autocarro a poucos passos', dark=True,
+                 paras=['Distâncias aproximadas, em linha reta, a partir da localização do anúncio:'],
+                 chips=['Farmácia Barreiros-Bessa · ~110 m', 'Escola Clara de Resende · ~110 m', 'Escola Fontes Pereira de Melo · ~100 m',
+                        'Escolas básicas João de Deus e Padre Américo · ~450 m', 'Metrobus e autocarros STCP na Avenida da Boavista · ~400 m',
+                        'Supermercado Pingo Doce Boavista · ~550 m', 'Metro de Francos · ~600 m', 'Metro de Ramalde e Casa da Música · 1 a 1,3 km',
+                        'Agência CENTURY 21 Arquitectos II · na mesma zona']),
+        ],
+        closing=dict(id='versatil', eb='Oportunidade exclusiva', h2='Pronto a viver, entre o Bessa e a Boavista',
+                     paras=['Um T2 renovado e mobilado, ideal para um casal, uma pequena família ou quem trabalha a partir de casa, num contrato de longa duração.',
+                            'Fale com o Tiago Branquinha para conhecer as condições e marcar a visita.']),
+        gallery=[], alt='T2 mobilado para arrendar no Bessa, Porto',
+        loc_h2='Bessa e Ramalde: perto de tudo',
+        loc_txt='Junto ao Bessa e a poucos minutos da Avenida da Boavista: escolas, farmácia e serviços na rua, supermercado e autocarros na Boavista, metro em Francos e acesso rápido à VCI, à Casa da Música e ao Parque da Cidade.',
+        maps='Bessa, Porto', geo=(41.163624, -8.642979),
+        legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21. Localização no mapa aproximada. Arrendamento sujeito a análise do perfil do arrendatário. Certificado energético B.',
+        video=None, tour=None,
     ),
 }
 
