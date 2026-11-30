@@ -306,7 +306,8 @@ def liga_betclic():
 <p class="mut" style="margin-top:8px">O FC Porto lidera a Liga Betclic Masculina, com 7 vitórias em 8 jogos. O CD Póvoa ESC Online é 6.º, com 4 vitórias. Classificação e calendário da FPB, atualizados a {ATUALIZADO}.</p>
 <div class="duo" style="margin-top:24px"><div>{tab}</div>
 <div><h3 style="margin-bottom:12px">Próximos jogos</h3><ul class="agenda prox">{prox}</ul>
-<p class="src">Fonte: <a href="https://www.fpb.pt/calendario/11440/">calendário FPB</a> · <a href="https://www.fpb.pt/classificacao/11440/">classificação FPB</a></p></div></div>
+<p class="src">Fonte: <a href="https://www.fpb.pt/calendario/11440/">calendário FPB</a> · <a href="https://www.fpb.pt/classificacao/11440/">classificação FPB</a></p>
+<p style="margin-top:16px"><a class="btn s" href="equipas/">Ver todas as equipas do Norte, masculino e feminino</a></p></div></div>
 </div></section>
 """
 
@@ -561,7 +562,7 @@ section{padding:80px 0;border-top:1px solid var(--line)}
 .rd:hover b{color:var(--o)}
 .cob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:32px;margin-bottom:32px;padding:32px;background:var(--a2);border:1px solid var(--line)}
 .cob h3{font-size:clamp(30px,3.4vw,42px);text-transform:uppercase;margin:8px 0 10px}
-.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.inl{margin:20px 0 28px}.inl a{display:block;cursor:zoom-in}.inl img{width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:6px;background:var(--a2)}.inl figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}.cls tr.hl td{background:rgba(232,119,46,.16);font-weight:700}.cls tr.hl td.e{color:#fff}.prox li.casa .j{color:var(--o)}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.reel{display:block;width:100%;max-width:400px;height:auto;margin:16px auto 0;border-radius:8px;background:#000}.inl{margin:20px 0 28px}.inl a{display:block;cursor:zoom-in}.inl img{width:100%;height:auto;max-height:640px;object-fit:contain;border-radius:6px;background:var(--a2)}.inl figcaption{font-size:.85rem;color:var(--mut);margin-top:6px}.cls tr.hl td{background:rgba(232,119,46,.16);font-weight:700}.cls tr.hl td.e{color:#fff}.prox li.casa .j{color:var(--o)}.cls .loc{display:block;font-family:var(--b,inherit);font-weight:400;font-size:12px;color:var(--mut)}.resumo{margin:12px 0 0;padding-left:18px}.resumo li{margin:6px 0;line-height:1.5}.galx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.galx a{display:block;aspect-ratio:16/9;overflow:hidden;border-radius:4px;background:var(--a)}.galx img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:640px){.galx{grid-template-columns:repeat(2,minmax(0,1fr))}}.capa{margin:20px 0}.capa img{width:100%;height:auto;border-radius:6px;display:block}.capa figcaption{font-size:.85rem;opacity:.75;margin-top:6px}.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .gal a:nth-child(n+5){display:none}
 .gal a{display:block;aspect-ratio:3/4;overflow:hidden;background:var(--a)}
 .gal img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
@@ -640,7 +641,7 @@ PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path
 
 NAV = [('', 'Início'), ('#noticias', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),
        ('#direto', 'Em direto'), ('#liga-betclic', 'Porto e Póvoa'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('#atletas', 'Atletas'),
-       ('#clubes', 'Clubes'), ('#servicos', 'Serviços'), ('#contacto', 'Contacto')]
+       ('equipas/', 'Equipas'), ('#clubes', 'Clubes'), ('#servicos', 'Serviços'), ('#contacto', 'Contacto')]
 
 
 def nav(home, atual='Início'):
@@ -1040,6 +1041,51 @@ var pr=document.querySelector('.prog'),art=document.querySelector('.art');if(pr&
 })();</script>"""
 
 
+def equipas_pag():
+    from nb_equipas_data import comps, NORTE
+    cs = comps()
+    def tab(c):
+        rows = ''.join(f'<tr{" class=\"hl\"" if t in NORTE else ""}><td class="p">{i}</td><td class="e">{e(t)}'
+                       f'{(" <span class=\"loc\">" + e(NORTE[t]) + "</span>") if t in NORTE else ""}</td><td>{j}</td><td>{v}</td><td>{d}</td><td class="pts">{p}</td></tr>'
+                       for i, (t, j, v, d, p) in enumerate(c['eq'], 1))
+        n = sum(1 for x in c['eq'] if x[0] in NORTE)
+        return (f'<div class="scroll" style="margin-top:20px"><table class="cls"><caption>{e(c["nome"])} · {e(c["serie"])} · {n} do Norte</caption>'
+                '<thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead>'
+                f'<tbody>{rows}</tbody></table></div>'
+                f'<p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/{c["id"]}/">classificação FPB</a></p>')
+    def resumo(g):
+        lis = ''
+        vistos = []
+        for c in cs:
+            if c['genero'] != g or c['nome'] in vistos:
+                continue
+            vistos.append(c['nome'])
+            eqs = [t for cc in cs if cc['nome'] == c['nome'] for (t, *_ ) in cc['eq'] if t in NORTE]
+            lis += f'<li><b>{e(c["nome"])}</b> · {len(eqs)} equipas: {e(", ".join(eqs))}</li>'
+        return f'<ul class="resumo">{lis}</ul>'
+    blocos = ''
+    for g, titulo in (('M', 'Masculino'), ('F', 'Feminino')):
+        blocos += f'<h2 id="{"masculino" if g == "M" else "feminino"}">{titulo}</h2>' + resumo(g) + ''.join(tab(c) for c in cs if c['genero'] == g)
+    url = BASE + 'equipas/'
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Equipas do Norte nos campeonatos seniores", "url": url,
+          "inLanguage": "pt-PT", "publisher": ORG, "dateModified": "2026-11-30"}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    body = f"""{nav('../', 'Equipas')}
+<main><article class="art"><div class="wrap">
+<span class="tag">Seniores · época 2026/27</span>
+<h1>As equipas do Norte nos campeonatos nacionais</h1>
+<p class="by"><span>Por <b>Freire Neto</b></span><time datetime="2026-11-30">Atualizado a 30 nov. 2026</time></p>
+<p class="lead">Do Minho a Aveiro, estas são as equipas do Norte nos campeonatos seniores masculinos e femininos da FPB, com a classificação de cada prova. As equipas do Norte estão destacadas, com a localidade.</p>
+<nav class="share" aria-label="Ir para"><a class="btn s" href="#masculino">Masculino</a><a class="btn s" href="#feminino">Feminino</a></nav>
+{blocos}
+<p class="src" style="margin-top:32px">Classificações tiradas do site da FPB a 30 nov. 2026. Em «Norte» incluímos os distritos de Viana do Castelo, Braga, Porto, Vila Real, Bragança e Aveiro. Viu um erro ou falta a sua equipa? <a href="{wa('a página das equipas do Norte')}">Fale connosco</a>.</p>
+{partilha('As equipas do Norte nos campeonatos nacionais de basquetebol', url)}
+</div></article></main>
+{rede()}"""
+    return head('Equipas do Norte nos campeonatos de basquetebol · Norte Basket',
+                'Todas as equipas do Norte e de Aveiro na Liga Betclic, Proliga, CN1, 2.ª Divisão e divisões femininas, com as classificações da FPB.', url, extra) + body + footer()
+
+
 def main():
     os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
     w = lambda p, s: open(os.path.join(OUT, p), 'w').write(s)
@@ -1047,6 +1093,8 @@ def main():
     for n in NOTICIAS:
         os.makedirs(os.path.join(OUT, 'noticias', n['slug']), exist_ok=True)
         w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n))
+    os.makedirs(os.path.join(OUT, 'equipas'), exist_ok=True)
+    w(os.path.join('equipas', 'index.html'), equipas_pag())
     for g in GALERIAS:
         g['fotos'] = g['fotos'] or galeria_completa()
         os.makedirs(os.path.join(OUT, 'galerias', g['slug']), exist_ok=True)
