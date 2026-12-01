@@ -28,7 +28,7 @@ PLAY = '<span class="play" aria-hidden="true"><svg width="40%" height="40%" view
 e = html.escape
 
 
-IMG_V = '20261201c'  # muda quando as fotos mudam, para o browser não mostrar as antigas
+IMG_V = '20261201d'  # muda quando as fotos mudam, para o browser não mostrar as antigas
 
 
 def img(name, w=None):
@@ -1053,15 +1053,17 @@ IMOVEIS = {
                   'Duas casas de banho', 'Cozinha equipada: forno, placa, frigorífico e máquina de lavar loiça', 'Lavandaria independente com máquina de lavar roupa, tanque e estendal',
                   '4.º andar com elevador', 'Muita arrumação, sem obras pendentes', 'Certificado energético B'],
         extras=[
-            dict(id='drone', eb='Vista de cima', h2='O prédio e o Bessa, vistos de drone', photos=['tb-02', 'tb-03', 'tb-04'],
+            dict(id='drone', eb='Vista de cima', h2='O prédio e o Bessa, vistos de drone', photos=['tb-02', 'tb-06', 'tb-08'],
                  paras=['Um prédio de 2001 com elevador, numa zona de avenidas largas entre o Bessa e a Boavista, com escolas, comércio e transportes à volta.']),
-            dict(id='sala', eb='A casa', h2='Sala mobilada, com zona de refeições para seis', photos=['tb-07', 'tb-10', 'tb-11'],
+            dict(id='sala', eb='A casa', h2='Sala mobilada, com zona de refeições para seis', photos=['tb-12', 'tb-13', 'tb-14'],
                  paras=['Sofá, mesa de jantar com seis cadeiras, aparador e pavimento em madeira. As janelas largas dão luz natural à sala durante todo o dia.']),
-            dict(id='quartos', eb='Dois quartos', h2='Quarto principal e um segundo quarto versátil', dark=True, photos=['tb-21', 'tb-22', 'tb-24'],
+            dict(id='quartos', eb='Dois quartos', h2='Quarto principal e um segundo quarto versátil', dark=True, photos=['tb-27', 'tb-28', 'tb-31'],
                  paras=['O quarto principal tem cama de casal e roupeiro embutido. O segundo quarto, também com roupeiro, tem sofá-cama e serve de escritório, quarto de hóspedes ou quarto de criança.']),
-            dict(id='decoracao', eb='Sugestão de decoração', h2='Imagine a casa com um toque seu', photos=['hs-01', 'hs-02', 'hs-03'],
-                 paras=['Três sugestões de decoração em estilo escandinavo, criadas com inteligência artificial a partir das fotografias reais, para ajudar a imaginar a casa já habitada.',
-                        'Imagens geradas com IA. O mobiliário e a decoração acrescentados (televisão, quadros, plantas, estantes, almofadas) não estão incluídos no arrendamento.']),
+            dict(id='decoracao', eb='Sugestão de decoração', h2='Imagine a casa com um toque seu', photos=['hs-06', 'hs-05', 'hs-07'],
+                 paras=['Sugestões de decoração em estilo escandinavo, criadas com inteligência artificial a partir das fotografias reais, para ajudar a imaginar a casa já habitada.',
+                        'Imagens geradas com IA. O mobiliário e a decoração acrescentados (televisão, quadros, plantas, estantes, tapetes, almofadas) não estão incluídos no arrendamento.']),
+            dict(id='decoracao-quartos', eb='Sugestão de decoração', h2='Quartos e cozinha prontos a viver', photos=['hs-04', 'hs-03', 'hs-02'],
+                 paras=['Mais três sugestões geradas com IA para os quartos e a cozinha. Mobiliário e decoração acrescentados não incluídos.']),
             dict(id='perto', eb='Tudo perto', h2='Escola, farmácia, metro e autocarro a poucos passos',
                  paras=['Distâncias aproximadas, em linha reta, a partir da localização do anúncio:'],
                  chips=['Farmácia Barreiros-Bessa · ~110 m', 'Escola Clara de Resende · ~110 m', 'Escola Fontes Pereira de Melo · ~100 m',
@@ -1069,15 +1071,15 @@ IMOVEIS = {
                         'Supermercado Pingo Doce Boavista · ~550 m', 'Metro de Francos · ~600 m', 'Metro de Ramalde e Casa da Música · 1 a 1,3 km',
                         'Agência CENTURY 21 Arquitectos II · na mesma zona']),
         ],
-        closing=dict(id='versatil', eb='Oportunidade exclusiva', h2='Pronto a viver, entre o Bessa e a Boavista', photos=['tb-37'],
+        closing=dict(id='versatil', eb='Oportunidade exclusiva', h2='Pronto a viver, entre o Bessa e a Boavista', photos=['tb-44'],
                      paras=['Um T2 renovado e mobilado, ideal para um casal, uma pequena família ou quem trabalha a partir de casa, num contrato de longa duração.',
                             'Fale com o Tiago Branquinha para conhecer as condições e marcar a visita.']),
-        gallery=[('tb-01', 'O prédio visto de drone'), ('tb-02', 'O prédio e a avenida, vistos de drone'), ('tb-03', 'O Bessa visto de drone'), ('tb-04', 'O prédio e o verde à volta, vistos de drone'), ('tb-05', 'O prédio inteiro visto de drone'), ('tb-06', 'Sala'), ('tb-07', 'Sala e zona de refeições'), ('tb-08', 'Mesa de jantar para seis'), ('tb-09', 'Sala'), ('tb-10', 'Sala'), ('tb-11', 'A sala vista do hall'), ('tb-12', 'Cozinha equipada'), ('tb-13', 'Cozinha equipada'), ('tb-14', 'Cozinha equipada'), ('tb-15', 'Cozinha com arrumação'), ('tb-16', 'Lavandaria com vista para o verde'), ('tb-17', 'Lavandaria com máquina de lavar roupa'), ('tb-18', 'Lavandaria'), ('tb-19', 'Quarto principal'), ('tb-20', 'Quarto principal com roupeiro embutido'), ('tb-21', 'Quarto principal'), ('tb-22', 'Quarto principal, com vista para o verde'), ('tb-23', 'Segundo quarto com roupeiro embutido'), ('tb-24', 'Segundo quarto'), ('tb-25', 'Casa de banho principal'), ('tb-26', 'Casa de banho principal'), ('tb-27', 'Casa de banho principal'), ('tb-28', 'Casa de banho de serviço'), ('tb-29', 'Hall'), ('tb-30', 'Hall'), ('tb-31', 'Corredor'), ('tb-32', 'Hall de entrada'), ('tb-33', 'Entrada do prédio'), ('tb-34', 'Entrada do prédio'), ('tb-35', 'Entrada do prédio'), ('tb-36', 'Entrada do prédio'), ('tb-37', 'Fachada do prédio'), ('hs-01', 'Sugestão de decoração: sala'), ('hs-02', 'Sugestão de decoração: sala'), ('hs-03', 'Sugestão de decoração: cozinha')],
+        gallery=[('tb-01', 'O prédio visto de drone'), ('tb-02', 'O prédio e a avenida, vistos de drone'), ('tb-03', 'O prédio e o Bessa, vistos de drone'), ('tb-04', 'O prédio e o verde à volta, vistos de drone'), ('tb-05', 'O prédio inteiro visto de drone'), ('tb-06', 'O prédio e o Estádio do Bessa, vistos de drone'), ('tb-07', 'O Estádio do Bessa visto de drone'), ('tb-08', 'O Bessa e o Porto vistos de drone'), ('tb-09', 'A zona e a cidade vistas de drone'), ('tb-10', 'Sala'), ('tb-11', 'Sala com mesa de jantar para seis'), ('tb-12', 'Sala e zona de refeições'), ('tb-13', 'Sala'), ('tb-14', 'Sala'), ('tb-15', 'Cozinha equipada'), ('tb-16', 'Cozinha equipada'), ('tb-17', 'Cozinha equipada'), ('tb-18', 'Cozinha equipada'), ('tb-19', 'Cozinha equipada'), ('tb-20', 'Cozinha com arrumação'), ('tb-21', 'Cozinha com zona de refeições'), ('tb-22', 'Lavandaria com vista para o verde'), ('tb-23', 'Lavandaria com máquina de lavar roupa'), ('tb-24', 'Lavandaria'), ('tb-25', 'Quarto principal'), ('tb-26', 'Quarto principal com roupeiro embutido'), ('tb-27', 'Quarto principal'), ('tb-28', 'Quarto principal, com vista para o verde'), ('tb-29', 'Segundo quarto com roupeiro embutido'), ('tb-30', 'Segundo quarto'), ('tb-31', 'Segundo quarto'), ('tb-32', 'Casa de banho principal'), ('tb-33', 'Casa de banho principal'), ('tb-34', 'Casa de banho principal'), ('tb-35', 'Casa de banho de serviço'), ('tb-36', 'Hall'), ('tb-37', 'Hall'), ('tb-38', 'Corredor'), ('tb-39', 'Hall de entrada'), ('tb-40', 'Entrada do prédio'), ('tb-41', 'Entrada do prédio'), ('tb-42', 'Entrada do prédio'), ('tb-43', 'Entrada do prédio'), ('tb-44', 'Fachada do prédio'), ('hs-01', 'Sugestão de decoração: cozinha'), ('hs-02', 'Sugestão de decoração: cozinha'), ('hs-03', 'Sugestão de decoração: segundo quarto'), ('hs-04', 'Sugestão de decoração: quarto principal'), ('hs-05', 'Sugestão de decoração: sala de estar'), ('hs-06', 'Sugestão de decoração: sala de jantar'), ('hs-07', 'Sugestão de decoração: sala'), ('hs-08', 'Sugestão de decoração: sala'), ('hs-09', 'Sugestão de decoração: sala')],
         alt='T2 mobilado para arrendar no Bessa, Porto', gal_h2='Por dentro, o prédio e a zona',
         gal_note='Fotografias e drone Usina Vídeos, tratadas para cor e luz. As imagens assinaladas «Editada com IA» foram retocadas com inteligência artificial apenas para retirar pessoas e objetos (sem alterar a casa). As assinaladas «Decoração com IA» são sugestões de decoração geradas com IA: o mobiliário acrescentado não está incluído.',
-        sim=('tb-16', 'tb-17', 'tb-18', 'tb-22', 'tb-25', 'tb-27', 'tb-28', 'tb-29', 'tb-30', 'tb-32', 'tb-37', 'hs-01', 'hs-02', 'hs-03'), sim_txt='Editada com IA', sim_lbl={'hs-01': 'Decoração com IA', 'hs-02': 'Decoração com IA', 'hs-03': 'Decoração com IA'},
+        sim=('tb-16', 'tb-17', 'tb-22', 'tb-23', 'tb-24', 'tb-28', 'tb-35', 'tb-36', 'tb-37', 'tb-39', 'tb-44', 'hs-01', 'hs-02', 'hs-03', 'hs-04', 'hs-05', 'hs-06', 'hs-07', 'hs-08', 'hs-09'), sim_txt='Editada com IA', sim_lbl={'hs-01': 'Decoração com IA', 'hs-02': 'Decoração com IA', 'hs-03': 'Decoração com IA', 'hs-04': 'Decoração com IA', 'hs-05': 'Decoração com IA', 'hs-06': 'Decoração com IA', 'hs-07': 'Decoração com IA', 'hs-08': 'Decoração com IA', 'hs-09': 'Decoração com IA'},
         hero='tb-05', hero_pos='50% 50%', hero_stack=True, hero_alt='O prédio do T2 para arrendar no Bessa, visto de drone',
-        photos_intro=['tb-06', 'tb-12', 'tb-20'], photos_ficha=['tb-08', 'tb-13', 'tb-19'], photos_rooms=['tb-23', 'tb-26', 'tb-16'],
+        photos_intro=['tb-10', 'tb-15', 'tb-26'], photos_ficha=['tb-11', 'tb-18', 'tb-25'], photos_rooms=['tb-29', 'tb-32', 'tb-22'],
         loc_h2='Bessa e Ramalde: perto de tudo',
         loc_txt='Junto ao Bessa e a poucos minutos da Avenida da Boavista: escolas, farmácia e serviços na rua, supermercado e autocarros na Boavista, metro em Francos e acesso rápido à VCI, à Casa da Música e ao Parque da Cidade.',
         maps='Bessa, Porto', geo=(41.163624, -8.642979),
