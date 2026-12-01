@@ -69,6 +69,7 @@ def credito_ag(ag, curto):
 """
 
 
+HERO_STACK = ".hero{min-height:0!important;display:block}.hero>img{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:80vh;object-fit:cover}@media(min-width:900px){.hero>img{max-height:58vh}}"
 AG_CSS = ".dir .foto{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--gold-l);margin-bottom:12px;background:#fff}:root{--navy:#252526;--navy-d:#19191A;--gold:#A8986A;--gold-l:#CDBF96}.hero .band{background:rgba(25,25,26,.86)}.bar{background:rgba(25,25,26,.97)}.credito{background:#19191A}.media,.map{background:#19191A}.dirs{max-width:620px}.dirs{grid-template-columns:1fr!important}"
 
 
@@ -389,7 +390,7 @@ def build(p):
 <link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}{CREDITO_CSS}{SOCIAL_CSS}{ANG_CSS if p.get('angariacao', True) else ''}{AG_CSS if ag else ''}</style>
+<style>{CSS}{CREDITO_CSS}{SOCIAL_CSS}{ANG_CSS if p.get('angariacao', True) else ''}{AG_CSS if ag else ''}{HERO_STACK if p.get('hero_stack') else ''}</style>
 </head>
 <body>
 <nav class="nav" aria-label="Secções"><div class="wrap"><a class="brand" href="{'#inicio' if ag else '../'}">{ag['brand'] if ag else 'Cordial <b>Level</b>'}</a>{nav}</div></nav>
@@ -1059,7 +1060,7 @@ IMOVEIS = {
         alt='T2 mobilado para arrendar no Bessa, Porto', gal_h2='Por dentro, o prédio e a zona',
         gal_note='Fotografias e drone Usina Vídeos, tratadas para cor e luz. As imagens assinaladas «Editada com IA» foram retocadas com inteligência artificial apenas para retirar pessoas e objetos (sem alterar a casa).',
         sim=('tb-13', 'tb-32', 'tb-36'), sim_txt='Editada com IA',
-        hero='tb-01', hero_pos='50% 55%', hero_alt='O prédio do T2 para arrendar no Bessa, visto de drone',
+        hero='tb-05', hero_pos='50% 50%', hero_stack=True, hero_alt='O prédio do T2 para arrendar no Bessa, visto de drone',
         photos_intro=['tb-06', 'tb-14', 'tb-22'], photos_ficha=['tb-07', 'tb-15', 'tb-21'], photos_rooms=['tb-26', 'tb-29', 'tb-19'],
         loc_h2='Bessa e Ramalde: perto de tudo',
         loc_txt='Junto ao Bessa e a poucos minutos da Avenida da Boavista: escolas, farmácia e serviços na rua, supermercado e autocarros na Boavista, metro em Francos e acesso rápido à VCI, à Casa da Música e ao Parque da Cidade.',
