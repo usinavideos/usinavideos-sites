@@ -1074,7 +1074,7 @@ IMOVEIS = {
         loc_txt='Junto ao Bessa e a poucos minutos da Avenida da Boavista: escolas, farmácia e serviços na rua, supermercado e autocarros na Boavista, metro em Francos e acesso rápido à VCI, à Casa da Música e ao Parque da Cidade.',
         maps='Bessa, Porto', geo=(41.163624, -8.642979),
         legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21. Localização no mapa aproximada. Arrendamento sujeito a análise do perfil do arrendatário. Certificado energético B.',
-        video=None, tour=None, video_file='t2-bessa.mp4', video_img='tb-06', video_top=True,
+        video='6mFS2URb0EU', tour=None, video_img='tb-06', video_top=True,
         video_h2='Veja o T2 em 90 segundos',
     ),
 }
