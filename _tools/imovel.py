@@ -271,7 +271,7 @@ def build(p):
     msg = lambda nome: f"Olá {nome}, vi a apresentação do imóvel {p['curto']}{f' (ref. {ref})' if ref else ''} e gostaria de mais informações."
     navs = p.get('navs') or [('ficha', 'O imóvel'), ('galeria', 'Fotografias')]
     if not p.get('navs'):
-        if p.get('video'): navs.insert(1, ('video', 'Vídeo'))
+        if p.get('video') or p.get('video_file'): navs.insert(1, ('video', 'Vídeo'))
         if p.get('tour'): navs.insert(2 if p.get('video') else 1, ('tour', 'Visita 3D'))
     if not p['gallery']: navs = [n for n in navs if n[0] != 'galeria']
     navs = navs + [('localizacao', 'Localização'), ('contacto', 'Contacto')]
@@ -332,7 +332,15 @@ def build(p):
         maplink = 'https://www.google.com/maps/search/?api=1&query=' + up.quote(p['maps']); mapframe = ''
 
     video = ''
-    if p.get('video'):
+    if p.get('video_file'):
+        video = f'''<section id="video" class="dark">
+  <div class="wrap">
+    <span class="eyebrow">O vídeo</span>
+    <h2 class="h2">{e(p.get('video_h2', 'Conheça o imóvel em vídeo'))}</h2>
+    <div class="media" style="aspect-ratio:16/9"><video controls playsinline preload="none" poster="{img(p.get('video_img', p.get('hero')))}" style="width:100%;height:100%;display:block;background:#000"><source src="{p['video_file']}" type="video/mp4"></video></div>
+  </div>
+</section>'''
+    elif p.get('video'):
         video = f'''<section id="video" class="dark">
   <div class="wrap">
     <span class="eyebrow">O vídeo</span>
@@ -405,7 +413,7 @@ def build(p):
     <p class="by">{e(assin)}{f" · Ref. {ref}" if ref else ""}</p>
   </div></div>
 </header>
-
+{video if p.get('video_top') else ''}
 <div class="quote">
   <p class="q">“{e(p['quote'])}”</p>
   <div class="rule"></div>
@@ -425,7 +433,7 @@ def build(p):
 </section>'''}
 {extras}
 
-{video}
+{'' if p.get('video_top') else video}
 {tour}
 
 {'' if not p['gallery'] else f'''<section id="galeria">
@@ -1066,7 +1074,8 @@ IMOVEIS = {
         loc_txt='Junto ao Bessa e a poucos minutos da Avenida da Boavista: escolas, farmácia e serviços na rua, supermercado e autocarros na Boavista, metro em Francos e acesso rápido à VCI, à Casa da Música e ao Parque da Cidade.',
         maps='Bessa, Porto', geo=(41.163624, -8.642979),
         legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21. Localização no mapa aproximada. Arrendamento sujeito a análise do perfil do arrendatário. Certificado energético B.',
-        video=None, tour=None,
+        video=None, tour=None, video_file='t2-bessa.mp4', video_img='tb-06', video_top=True,
+        video_h2='Veja o T2 em 90 segundos',
     ),
 }
 
