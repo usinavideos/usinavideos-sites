@@ -1026,7 +1026,7 @@ IMOVEIS = {
                 brand='Tiago <b>Branquinha</b>', base='tiagobranquinha', sig='Quanto vale a sua casa? Fale comigo.',
                 foto='img/tiago.jpg', agencia='CENTURY 21 Arquitectos II', zonas='Ramalde, Bessa, Boavista e em todo o Porto',
                 cred_h2='Prefere comprar? Ajudamos no crédito.'),
-        out='interno/tiagobranquinha-bessa',  # privado com palavra-passe até o cliente aprovar e pagar
+        out='tiagobranquinha/t2-bessa',  # público: aprovado e pago (1 dez 2026)
         ref='C0393-01770', curto='T2 renovado e mobilado no Bessa', ficha_url='https://century21.pt/ref/C0393-01770',
         prest='2 rendas + 2 cauções', rent=True, credito=True, masc=True,
         title='Oportunidade exclusiva no Bessa: T2 mobilado para arrendar · 1 400 €/mês · Tiago Branquinha',
