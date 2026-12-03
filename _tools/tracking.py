@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Aviso de cookies + medição (GA4 e Meta Pixel) com consentimento, em todas as páginas do usinavideos.pt.
+"""Aviso de cookies + medição (GA4 e Meta Pixel com consentimento; Metricool sem cookies) com consentimento, em todas as páginas do usinavideos.pt.
 
 Idempotente: pode correr depois de qualquer gerador (site_usina, imovel, cordiallevel, proposta, blog...).
 - Garante o bloco GA4 + Pixel (se faltar, insere antes de </head>).
@@ -27,6 +27,11 @@ document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.
 CONSENT = '<script src="/consent.js"></script>\n'
 FB_INIT = f"fbq('init','{PX}');"
 FB_CONSENT = "fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');"
+MC_HASH = 'fb85af0c82082f3bec502cc6a95971e1'  # marca Usina Vídeos no Metricool
+# Contador de visitas Metricool: sem cookies (medição de audiência anónima, isenta de consentimento).
+MC = ('<!-- Metricool (sem cookies) -->\n<script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");'
+      'c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}'
+      'uvMc(function(){beTracker.t({hash:"' + MC_HASH + '"})});</script>\n')
 NOSCRIPT = re.compile(r'<noscript><img[^>]*facebook\.com/tr\?id=' + PX + r'[^>]*/?></noscript>\n?')
 LINK = {'pt': ('Política de cookies', 'Preferências de cookies', '/cookies/'),
         'en': ('Cookie policy', 'Cookie preferences', '/cookies/#en'),
@@ -81,6 +86,8 @@ def fix(s):
     if FB_CONSENT not in s:
         s = s.replace(FB_INIT, FB_CONSENT + FB_INIT)
     s = NOSCRIPT.sub('', s)
+    if 'tracker.metricool.com' not in s:
+        s = s.replace('</head>', MC + '</head>', 1)
     if 'data-cookies' not in s and '</footer>' in s:
         m = re.search(r'<html[^>]*lang="([a-z]{2})', s)
         a, b, u = LINK.get(m.group(1) if m else 'pt', LINK['pt'])

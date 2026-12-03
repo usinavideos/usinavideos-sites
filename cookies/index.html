@@ -31,7 +31,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');fbq('init','2965321207157558');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly/.test(h))fbq('track','Schedule');});</script>
-<style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style></head>
+<style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style><!-- Metricool (sem cookies) -->
+<script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}uvMc(function(){beTracker.t({hash:"fb85af0c82082f3bec502cc6a95971e1"})});</script>
+</head>
 <body>
 <header><a href="/"><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"></a></header>
 <main>
@@ -50,6 +52,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </tbody></table></div>
 <p class="sm">Os vídeos do YouTube só carregam quando carrega no botão de reprodução. A partir desse momento aplicam-se as regras de privacidade do YouTube (Google).</p>
 
+<h2 id="contador">Contador de visitas sem cookies</h2>
+<p>Para saber quantas pessoas visitam cada página, usamos também o contador da Metricool. Não guarda cookies nem nada no seu dispositivo: regista apenas a página vista e o país, de forma anónima e agregada, só para a Usina Vídeos. É uma medição de audiência que não precisa do seu consentimento e não é cruzada com outros dados nem usada para publicidade.</p>
+
 <h2 id="formularios">Formulários de contacto</h2>
 <p>Quando pede uma avaliação na página da Cordial Level, o nome, o telemóvel, a zona e, se o indicar, o e-mail são enviados por e-mail aos consultores da Cordial Level | CENTURY 21 Arquitectos, através do serviço FormSubmit (formsubmit.co). Usamos estes dados só para o contactar sobre o pedido. Se indicar o e-mail, recebe uma confirmação automática. Pode pedir para apagar os seus dados pelos contactos abaixo.</p>
 <h2>Quem é responsável</h2>
@@ -59,14 +64,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <section id="en" lang="en">
 <h2>Cookie policy (English)</h2>
-<p>We only use statistics cookies (Google Analytics 4: _ga, up to 2 years) and advertising cookies (Meta Pixel: _fbp, _fbc, up to 3 months) if you click <b>Accept</b>. Your choice is stored for 6 months (uv_consent). The site works the same if you decline.</p>
+<p>We only use statistics cookies (Google Analytics 4: _ga, up to 2 years) and advertising cookies (Meta Pixel: _fbp, _fbc, up to 3 months) if you click <b>Accept</b>. Your choice is stored for 6 months (uv_consent). The site works the same if you decline. We also use the Metricool visit counter, which sets no cookies and records only the page viewed and the country, anonymously and in aggregate.</p>
 <p><button class="btn" type="button" data-cookies>Change my preferences</button></p>
 <p>Controller: Usina Vídeos · Freire Neto · <a href="mailto:freireneto@me.com">freireneto@me.com</a>.</p>
 </section>
 
 <section id="es" lang="es">
 <h2>Política de cookies (Español)</h2>
-<p>Solo usamos cookies de estadística (Google Analytics 4: _ga, hasta 2 años) y de publicidad (Meta Pixel: _fbp, _fbc, hasta 3 meses) si hace clic en <b>Aceptar</b>. Su elección se guarda durante 6 meses (uv_consent). El sitio funciona igual si las rechaza.</p>
+<p>Solo usamos cookies de estadística (Google Analytics 4: _ga, hasta 2 años) y de publicidad (Meta Pixel: _fbp, _fbc, hasta 3 meses) si hace clic en <b>Aceptar</b>. Su elección se guarda durante 6 meses (uv_consent). El sitio funciona igual si las rechaza. También usamos el contador de visitas de Metricool, que no instala cookies y solo registra la página vista y el país, de forma anónima y agregada.</p>
 <p><button class="btn" type="button" data-cookies>Cambiar mis preferencias</button></p>
 <p>Responsable: Usina Vídeos · Freire Neto · <a href="mailto:freireneto@me.com">freireneto@me.com</a>.</p>
 </section>
