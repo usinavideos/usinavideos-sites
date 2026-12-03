@@ -379,6 +379,7 @@ def _build(p):
         <div class="btns">
           <a class="b wa" href="{wa(d['num'], msg(d['curto']))}" target="_blank" rel="noopener">{WA_ICON}WhatsApp {d['curto']}</a>
           <a class="b line" href="tel:+{d['num']}">{TEL_ICON}Ligar · {d['tel']}</a>
+          <small style="display:block;text-align:center;font-size:12px;color:#77716E;margin-top:-4px">Chamada para a rede móvel nacional</small>
           <a class="b line" href="{d['site']}" target="_blank" rel="noopener">Site CENTURY 21</a>
         </div>
         <p class="mail">E-mail: <a href="mailto:{d['mail']}?subject={up.quote(('Ref. ' + ref + ' · ' if ref else '') + p['curto'])}">{d['mail']}</a></p>
@@ -486,7 +487,7 @@ def _build(p):
   <a class="usina" href="{usina}" target="_blank" rel="noopener" aria-label="Usina Vídeos — WhatsApp"><span>Produção audiovisual</span><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" width="1367" height="298"></a>
 </div></footer>
 
-<nav class="bar" aria-label="Contacto rápido por WhatsApp"><p class="bar-lbl">Fale diretamente connosco</p>{bar}</nav>
+<nav class="bar" aria-label="Contacto rápido por WhatsApp"><p class="bar-lbl">Fale diretamente connosco</p>{bar}{"<small style=\"grid-column:1/-1;text-align:center;font-size:11px;color:#C9C2B0;margin-top:-2px\">Chamada para a rede móvel nacional</small>" if p.get("bar_tel") else ""}</nav>
 
 <div class="lb" role="dialog" aria-modal="true" aria-label="Fotografia ampliada"><img alt=""><button class="x" aria-label="Fechar">×</button><button class="p" aria-label="Anterior">‹</button><button class="n" aria-label="Seguinte">›</button><div class="c"></div></div>
 <script>{JS}</script>

@@ -91,6 +91,7 @@ def end_slide(n, total, title, lead, facts, link, link_label='Apresentação com
 <h2>{e(title)}</h2><p class="lead">{e(lead)}</p>
 <div class="facts">{fx}</div>
 <div class="who"><div><b>Casemiro Ramos</b><span>WhatsApp 935 101 667</span></div><div><b>Francisco Medeiros</b><span>WhatsApp 912 706 395</span></div></div>
+<p class="lead" style="font-size:22px;margin-top:10px">Chamada para a rede móvel nacional</p>
 <div class="web">{e(link_label)}: {e(link)}<br>Todos os imóveis: century21.pt/consultores/cramos
 <small>Cordial Level | CENTURY 21 Arquitectos · AMI 11414 · Ref. {e(n and '')}</small></div></div>''')
 

@@ -332,7 +332,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <div class="foto"><img src="/cordiallevel/img/casemiro.jpg" alt="Casemiro Ramos" width="84" height="84" loading="lazy"></div>
           <div><h3>Casemiro Ramos</h3><p class="papel">Consultor · CENTURY 21 Arquitectos</p></div>
         </div>
-        <p class="dados"><span>WhatsApp 935 101 667</span></p>
+        <p class="dados"><span>WhatsApp 935 101 667</span><span style="font-size:12px">Chamada para a rede móvel nacional</span></p>
         <div class="acoes">
           <a class="btn btn-azul" href="https://wa.me/351935101667?text=Ol%C3%A1%20Casemiro%2C%20gostava%20de%20pedir%20a%20avalia%C3%A7%C3%A3o%20do%20meu%20im%C3%B3vel." target="_blank" rel="noopener">WhatsApp</a>
         </div>
@@ -342,7 +342,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
           <div class="foto"><img src="/cordiallevel/img/francisco.jpg" alt="Francisco Medeiros" width="84" height="84" loading="lazy"></div>
           <div><h3>Francisco Medeiros</h3><p class="papel">Consultor · CENTURY 21 Arquitectos</p></div>
         </div>
-        <p class="dados"><span>WhatsApp e telemóvel <a href="tel:+351912706395">912 706 395</a></span><span><a href="mailto:franciscomedeiros@century21.pt">franciscomedeiros@century21.pt</a></span></p>
+        <p class="dados"><span>WhatsApp e telemóvel <a href="tel:+351912706395">912 706 395</a></span><span style="font-size:12px">Chamada para a rede móvel nacional</span><span><a href="mailto:franciscomedeiros@century21.pt">franciscomedeiros@century21.pt</a></span></p>
         <div class="acoes">
           <a class="btn btn-azul" href="https://wa.me/351912706395?text=Ol%C3%A1%20Francisco%2C%20gostava%20de%20pedir%20a%20avalia%C3%A7%C3%A3o%20do%20meu%20im%C3%B3vel." target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn btn-linha" href="tel:+351912706395">Ligar</a>
@@ -429,7 +429,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
       _cc:'cramos@century21.pt,franciscomedeiros@century21.pt',
       Nome:nome,'Telemóvel':tel,Zona:g('zona').value,'E-mail':email||'(não indicado)',Origem:origem||'direto',
       'Página':location.href};
-    if(email){dados.email=email;dados._autoresponse='Olá '+nome.split(' ')[0]+', recebemos o seu pedido de avaliação gratuita do imóvel em '+g('zona').value+'. O Casemiro Ramos ou o Francisco Medeiros, consultores da Cordial Level, vão contactá-lo pelo telemóvel '+tel+'. Se preferir, fale já connosco por WhatsApp: Casemiro 935 101 667 ou Francisco 912 706 395. A avaliação é gratuita e sem compromisso. Cordial Level | CENTURY 21 Arquitectos · AMI 11414';}
+    if(email){dados.email=email;dados._autoresponse='Olá '+nome.split(' ')[0]+', recebemos o seu pedido de avaliação gratuita do imóvel em '+g('zona').value+'. O Casemiro Ramos ou o Francisco Medeiros, consultores da Cordial Level, vão contactá-lo pelo telemóvel '+tel+'. Se preferir, fale já connosco por WhatsApp: Casemiro 935 101 667 ou Francisco 912 706 395 (chamada para a rede móvel nacional). A avaliação é gratuita e sem compromisso. Cordial Level | CENTURY 21 Arquitectos · AMI 11414';}
     fetch('https://formsubmit.co/ajax/manoelneto@century21.pt',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(dados)})
       .then(function(r){return r.json()}).then(function(j){fim(j&&(j.success===true||j.success==='true'))}).catch(function(){fim(false)});
   });
