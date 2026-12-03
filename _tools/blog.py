@@ -43,6 +43,29 @@ POSTS = [
          dica='Num jogo de Taça, a ficha oficial da FPB sai pouco depois do apito final: é ela que dá os números certos para a crónica e para os posts do clube.',
          veredito='Derrota por cinco pontos num jogo equilibrado. A cobertura completa está no Norte Basket.',
          links=[('Crónica e estatísticas no Norte Basket', '/nortebasket/noticias/taca-cdjregio-naval/'), ('Galeria com as 80 fotos do jogo', '/nortebasket/galerias/cdjregio-naval-taca-2026/'), ('Cobertura do CD José Régio', '/cdjregio/'), ('Pedir orçamento', '/#contacto')]),
+    dict(slug='moradia-t3-condominio-fechado-folgosa-maia-bastidores', cat='bastidores', date='2026-12-03',
+         title='Bastidores em Folgosa: a moradia T3 em condomínio fechado que vamos mostrar em breve',
+         desc='A Usina Vídeos esteve em Folgosa, na Maia, a preparar a foto e vídeo-reportagem de uma moradia T3 em condomínio fechado com piscina, court de ténis, sauna e banho turco. Em breve, com a CENTURY 21 Core.',
+         img='/img/blog/folgosa-condominio-maia.jpg', img_cap='O condomínio em Folgosa, na Maia, ao fim da tarde · foto Freire Neto / Usina Vídeos',
+         lead='Quarta-feira ao fim da tarde, luz dourada e um condomínio fechado em Folgosa, na Maia. Fomos preparar a foto e vídeo-reportagem de uma moradia que promete dar que falar.',
+         body='''<p>A Usina Vídeos esteve esta quarta-feira, 2 de dezembro, em Folgosa, na Maia, para preparar a foto e vídeo-reportagem de uma moradia T3 em condomínio fechado. O imóvel vai ser apresentado em breve pela CENTURY 21 Core.</p>
+<h2>A moradia</h2>
+<ul><li><b>T3 amplo</b>, com espaço para a família crescer.</li>
+<li><b>Sótão com claraboia</b>, cheio de luz natural.</li>
+<li><b>Arrumos</b> e <b>garagem para 3 carros</b>.</li></ul>
+<figure><img src="/img/blog/folgosa-sotao-claraboia.jpg" srcset="/img/blog/folgosa-sotao-claraboia-t.jpg 900w, /img/blog/folgosa-sotao-claraboia.jpg 1920w" sizes="(max-width: 800px) 100vw, 760px" alt="Claraboia aberta no sótão da moradia, com céu azul" loading="lazy" width="1920" height="1080" style="width:100%;height:auto"><figcaption>O sótão tem claraboia e muita luz natural · foto Usina Vídeos</figcaption></figure>
+<h2>O condomínio</h2>
+<p>A moradia faz parte de um condomínio fechado com jardins, <b>piscina</b>, <b>court de ténis</b>, <b>sauna</b> e <b>banho turco</b>. Lazer sem sair de casa, numa zona tranquila da Maia, rodeada de verde.</p>
+<figure><img src="/img/blog/folgosa-jardim.jpg" srcset="/img/blog/folgosa-jardim-t.jpg 900w, /img/blog/folgosa-jardim.jpg 1920w" sizes="(max-width: 800px) 100vw, 760px" alt="Jardim do condomínio em Folgosa, com laranjeira e moradias ao fundo" loading="lazy" width="1920" height="1080" style="width:100%;height:auto"><figcaption>Os jardins do condomínio · foto Usina Vídeos</figcaption></figure>
+<h2>Como preparamos uma reportagem</h2>
+<p>Antes de gravar, vamos ao local. Vemos a luz a cada hora, os melhores ângulos para o drone, as divisões que merecem mais tempo e o percurso que o vídeo vai fazer. É assim que uma casa passa a ser uma história: com fotografia, vídeo e drone pensados para mostrar cada detalhe a quem procura casa.</p>
+<figure><img src="/img/blog/folgosa-bastidores-usina.jpg" srcset="/img/blog/folgosa-bastidores-usina-t.jpg 900w, /img/blog/folgosa-bastidores-usina.jpg 1920w" sizes="(max-width: 800px) 100vw, 760px" alt="Freire Neto a fotografar o condomínio ao pôr do sol" loading="lazy" width="1920" height="1080" style="width:100%;height:auto"><figcaption>Freire Neto a estudar os ângulos no exterior · Usina Vídeos</figcaption></figure>
+<h2>Quer ser dos primeiros a visitar?</h2>
+<p>A reportagem completa sai em breve. Para visitar ou reservar antes de todos, fale diretamente com <b>Celso Faria</b>, Diretor Comercial da CENTURY 21 Core, pelo <a href="tel:+351934364242">+351 934 364 242</a> ou no Instagram <a href="https://www.instagram.com/celsofariacentury21core/" target="_blank" rel="noopener">@celsofariacentury21core</a>.</p>
+<p><a href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20vi%20os%20bastidores%20em%20Folgosa%20e%20quero%20uma%20reportagem%20do%20meu%20im%C3%B3vel." target="_blank" rel="noopener" style="display:inline-block;background:#E5AE29;color:#211E1F;font-weight:700;padding:14px 24px;border-radius:4px;text-decoration:none">Pedir uma reportagem do meu imóvel</a><br><small>Resposta no próprio dia · sem compromisso</small></p>''',
+         dica='Visite o imóvel à mesma hora a que vai gravar: a luz do fim da tarde muda tudo no exterior e diz-lhe por onde começar.',
+         veredito='Uma moradia com espaço, lazer e verde à porta. A reportagem completa chega em breve.',
+         links=[('Ver o portefólio', '/portefolio/'), ('Pedir orçamento', '/#contacto')]),
     dict(slug='certificado-energetico-valor-casa-vale-eficiencia', cat='mercados', date='2026-11-24',
          title='Certificado energético: quanto pesa no valor da casa quando vende ou arrenda',
          desc='O certificado energético é obrigatório para vender ou arrendar e tem de constar no anúncio. O que diz a lei, o que mostram os preços anunciados e o que muda com o Vale Eficiência II, reaberto a 23 de novembro.',
