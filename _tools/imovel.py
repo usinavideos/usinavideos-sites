@@ -252,6 +252,9 @@ footer .usina{display:flex;align-items:center;gap:12px;color:inherit;text-decora
 footer a{color:inherit}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,40,75,.97);border-top:1px solid var(--gold)}
 .bar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;background:#1E9E4A;color:#fff;text-decoration:none;font-weight:700;font-size:14px}
+.bar:has(.tel){grid-template-columns:1fr auto 1fr auto}.bar a.tel{background:transparent;border:1px solid var(--gold-l);padding:0 14px}.bar a.tel span{display:none}
+@media(max-width:440px){.bar:has(.tel){gap:6px;padding-left:8px;padding-right:8px}.bar:has(.tel) a{gap:6px;font-size:13px;min-width:0}.bar:has(.tel) a img{display:none}.bar a.tel{padding:0 12px}}
+@media(min-width:900px){.bar:has(.tel){grid-template-columns:auto auto auto auto}.bar a.tel span{display:inline}}
 @media(min-width:900px){.bar{left:auto;right:18px;bottom:18px;grid-template-columns:auto auto;border:1px solid var(--gold);border-radius:22px;padding:10px 10px 10px}.bar a{padding:0 18px}}
 """
 
@@ -387,6 +390,9 @@ def _build(p):
     assin = ag['assin'] if ag else 'Cordial Level | CENTURY 21 Arquitectos · AMI 11414'
     bar = ''.join(f'<a href="{wa(d["num"], msg(d["curto"]))}" target="_blank" rel="noopener" aria-label="Fale comigo: WhatsApp {d["nome"]}">{WA_ICON}{d["curto"]}</a>' for d in dirs)
     if ag: bar += f'<a href="tel:+{ag["num"]}" aria-label="Ligar a {ag["nome"]}" style="background:transparent;border:1px solid var(--gold-l)">{TEL_ICON}Ligar</a>'
+    if not ag and p.get('bar_tel'):
+        bar = ''.join(f'<a href="{wa(d["num"], msg(d["curto"]))}" target="_blank" rel="noopener" aria-label="Fale comigo: WhatsApp {d["nome"]}">{WA_ICON}{d["curto"]}</a>'
+                      f'<a class="tel" href="tel:+{d["num"]}" aria-label="Ligar a {d["nome"]}, {d["tel"]}">{TEL_ICON}<span>Ligar</span></a>' for d in dirs)
     usina = USINA_WA + up.quote(f"Olá Freire, vi a apresentação do imóvel {p['curto']} e gostaria de saber mais sobre os serviços da Usina Vídeos.")
 
     return f'''<!doctype html>
@@ -1022,6 +1028,65 @@ IMOVEIS = {
         maps='Senhora da Hora, Matosinhos', geo=(41.1907781, -8.6749612),
         legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21. *Prestação indicativa do simulador CENTURY 21, sujeita a aprovação bancária. Certificado energético C.',
         video='3se-8yLE3XU', video_img='bae-07', video_h2='A moradia em vídeo, com imagens de drone', tour=None,
+    ),
+    't2senhoradahora': dict(
+        ref='C0393-01762', curto='T2 na Senhora da Hora', ficha_url='https://century21.pt/comprar/C0393-01762', prest='Simulação personalizada',
+        title='T2 com garagem box na Senhora da Hora, junto ao metro Sete Bicas · 237 000 € · Cordial Level',
+        desc='T2 no 3.º andar na Senhora da Hora, Matosinhos: 85 m², sala com fogão de sala, cozinha, marquise, despensa e garagem box fechada. Junto ao metro Sete Bicas e ao NorteShopping. 237 000 €. Fotografias e visita virtual 3D.',
+        hero='sh-hero', hero_pos='50% 40%', hero_alt='Sala ampla com fogão de sala e pavimento em madeira do T2 na Senhora da Hora',
+        loc='Senhora da Hora · Matosinhos · Ref. C0393-01762', h1='T2 com garagem box, junto ao metro Sete Bicas',
+        sub='85 m² num 3.º andar, sala com fogão de sala, marquise, despensa e garagem box fechada, a poucos minutos do NorteShopping.',
+        price='237 000 €',
+        quote='Metro, comércio e serviços à porta, numa zona residencial com jardins.',
+        intro='Apartamento T2 no 3.º andar, na Senhora da Hora, em Matosinhos, com 85 m². Tem dois quartos, uma sala com fogão de sala, cozinha funcional, marquise, casa de banho completa, despensa e uma garagem box fechada. O prédio tem excelente qualidade de construção e fica junto ao metro Sete Bicas e ao NorteShopping, com comércio e serviços por perto. Para habitação própria ou investimento, por 237 000 €.',
+        photos_intro=['sh-04', 'sh-13', 'sh-25'],
+        ficha_h2='Dois quartos, fogão de sala e garagem box',
+        ficha_lead=['82,85 m² úteis num 3.º andar: sala de cerca de 22 m² com fogão de sala, cozinha com marquise, dois quartos (cerca de 11,3 m² e 9,3 m²), casa de banho completa e despensa. Pavimento em madeira na sala, no corredor e nos quartos.',
+                    'A garagem é uma box fechada de cerca de 22 m², no próprio edifício. Prédio de 1991, com zonas verdes no condomínio. Certificado energético D.'],
+        photos_ficha=['sh-03', 'sh-14', 'sh-19'],
+        facts=[('Preço', '237 000 €'), ('Tipologia', 'T2 · 1 WC'), ('Área útil', '82,85 m²'), ('Área', '85 m²'), ('Andar', '3.º'),
+               ('Garagem', 'Box fechada · 22 m²'), ('Despensa', 'Sim'), ('Ano', '1991'), ('Cert. energético', 'D'), ('Ref.', 'C0393-01762')],
+        rooms_h3='Áreas aproximadas',
+        rooms=[('Sala com fogão de sala', '~22 m²'), ('Quarto 1', '~11,3 m²'), ('Quarto 2, com roupeiro', '~9,3 m²'), ('Casa de banho completa', '~3,2 m²'), ('Garagem box fechada', '~22 m²')],
+        photos_rooms=['sh-38', 'sh-29', 'sh-18'],
+        feat_h3='Destaques',
+        features=['Sala com fogão de sala', 'Cozinha funcional com marquise e zona de lavandaria', 'Dois quartos, um com roupeiro', 'Casa de banho completa',
+                  'Despensa', 'Garagem box fechada', 'Excelente qualidade de construção', 'Zonas verdes no condomínio',
+                  'Metro Sete Bicas e NorteShopping por perto', 'Visita virtual 3D'],
+        extras=[
+            dict(id='sala', eb='A casa', h2='Uma sala ampla, aquecida pelo fogão de sala', photos=['sh-01', 'sh-06', 'sh-07'],
+                 paras=['Pavimento em madeira, janelas largas e um fogão de sala que aquece a casa nos meses frios. Espaço para a zona de estar e para a mesa de refeições.']),
+            dict(id='zona', eb='O condomínio', h2='Jardins à volta e garagem no próprio edifício', dark=True, photos=['sh-31', 'sh-36', 'sh-34'],
+                 paras=['Da janela vêem-se as zonas verdes do condomínio. As garagens box ficam no rés-do-chão do edifício, numa rua tranquila da Senhora da Hora.']),
+            dict(id='decoracao', eb='Sugestão de decoração', h2='Imagine a casa já com o seu toque', photos=['hs-01', 'hs-02', 'hs-03'],
+                 paras=['Sugestões de decoração em estilo escandinavo, criadas com inteligência artificial a partir das fotografias reais da sala, da cozinha e do quarto, para ajudar a imaginar a casa já habitada.',
+                        'Imagens geradas com IA. O mobiliário e a decoração acrescentados não estão incluídos na venda.']),
+            dict(id='diferenciais', eb='Cordial Level', h2='Como apresentamos este imóvel',
+                 paras=['Cada imóvel da Cordial Level tem fotografia profissional tratada, visita virtual 3D, vídeo e esta página própria, para ver a casa com calma antes de marcar a visita. E dois consultores que acompanham todo o processo, da primeira visita à escritura.'],
+                 chips=['Fotografia profissional Usina Vídeos', 'Visita virtual 3D', 'Vídeo do imóvel', 'Página própria do imóvel', 'Dois consultores dedicados', 'Apoio no crédito habitação']),
+            dict(id='destaque', eb='Em destaque', h2='O essencial deste T2', photos=['sh-05', 'sh-24', 'sh-32'],
+                 chips=['T2 · 85 m²', '237 000 €', '3.º andar', 'Fogão de sala', 'Garagem box fechada', 'Despensa e marquise', 'Metro Sete Bicas', 'Visita 3D']),
+        ],
+        closing=dict(id='versatil', eb='Uma boa oportunidade', h2='Para viver ou para investir', photos=['sh-04'],
+                     paras=['Um T2 com garagem box junto ao metro e ao NorteShopping, por 237 000 €: uma boa opção para habitação própria ou para investimento.',
+                            'Fale com o Casemiro Ramos ou com o Francisco Medeiros para marcar a visita.']),
+        gallery=[('sh-01', 'Sala'), ('sh-02', 'Sala'), ('sh-03', 'Sala com fogão de sala'), ('sh-04', 'Sala com fogão de sala'), ('sh-05', 'Sala com fogão de sala'), ('sh-06', 'Sala com fogão de sala'), ('sh-07', 'Sala com fogão de sala'),
+                 ('sh-08', 'Hall de entrada'), ('sh-09', 'Corredor'), ('sh-10', 'Corredor'), ('sh-11', 'Corredor'),
+                 ('sh-12', 'Cozinha'), ('sh-13', 'Cozinha'), ('sh-14', 'Cozinha'), ('sh-15', 'Cozinha'), ('sh-16', 'Marquise e lavandaria'), ('sh-17', 'Marquise'), ('sh-18', 'Despensa'),
+                 ('sh-19', 'Quarto'), ('sh-20', 'Quarto'), ('sh-21', 'Quarto'), ('sh-22', 'Quarto'),
+                 ('sh-23', 'Quarto'), ('sh-24', 'Quarto'), ('sh-25', 'Quarto com roupeiro'), ('sh-26', 'Quarto com roupeiro'), ('sh-27', 'Quarto'),
+                 ('sh-28', 'Casa de banho'), ('sh-29', 'Casa de banho'), ('sh-30', 'Casa de banho'),
+                 ('sh-31', 'Vista sobre o jardim do condomínio'), ('sh-32', 'Vista sobre o jardim do condomínio'),
+                 ('sh-33', 'O edifício e as garagens'), ('sh-34', 'O edifício e as garagens'), ('sh-35', 'O edifício e as garagens'),
+                 ('sh-36', 'Jardim do condomínio'), ('sh-37', 'Jardim do condomínio'), ('sh-38', 'Garagem box fechada'), ('hs-01', 'Sugestão de decoração: sala'), ('hs-02', 'Sugestão de decoração: cozinha'), ('hs-03', 'Sugestão de decoração: quarto')],
+        alt='T2 na Senhora da Hora, Matosinhos', gal_h2='Por dentro, o condomínio e a garagem',
+        gal_note='Fotografias Usina Vídeos, tratadas digitalmente para cor e luz. As imagens assinaladas «Decoração com IA» são sugestões de decoração geradas com IA: o mobiliário acrescentado não está incluído.',
+        sim=('hs-01', 'hs-02', 'hs-03'), sim_lbl={'hs-01': 'Decoração com IA', 'hs-02': 'Decoração com IA', 'hs-03': 'Decoração com IA'},
+        loc_h2='Senhora da Hora: o metro e o NorteShopping à porta',
+        loc_txt='Na Senhora da Hora, em Matosinhos, junto à estação de metro Sete Bicas e ao NorteShopping, com comércio, serviços e escolas por perto, e acesso rápido ao Porto, a Matosinhos e à VCI.',
+        maps='Sete Bicas, Senhora da Hora, Matosinhos', geo=(41.1869, -8.6543),
+        legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21. Localização no mapa aproximada. Certificado energético D.',
+        video=None, video_file='video/t2-senhoradahora-720.mp4', video_img='sh-04', video_h2='O T2 em vídeo', tour='https://realsee.ai/bbEEVxbA', tour_img='sh-03', bar_tel=True,
     ),
     'tiago-bessa': dict(
         ag=dict(nome='Tiago Branquinha', curto='Tiago', num='351910718791', tel='+351 910 718 791', mail='tiagobranquinha@century21.pt',

@@ -190,6 +190,27 @@ def bosque():
     build('carrossel-bosque-picua', s)
 
 
+SH = ROOT / 'cordiallevel/t2senhoradahora/img'
+
+
+def t2sh():
+    T = 9
+    s = [
+        photo_slide(SH / 'sh-04.jpg', 1, T, 'Senhora da Hora · Matosinhos', 'T2 com garagem box, junto ao metro', '85 m² no 3.º andar, a poucos minutos do NorteShopping.', '237 000 €', big=True),
+        photo_slide(SH / 'sh-05.jpg', 2, T, 'Sala', 'Sala com fogão de sala', 'Cerca de 22 m², pavimento em madeira e janelas largas.'),
+        photo_slide(SH / 'hs-01.jpg', 3, T, 'Sugestão de decoração', 'Imagine-a já mobilada', 'Sugestão criada com IA a partir da fotografia real.', ia='DECORAÇÃO COM IA · ILUSTRATIVA'),
+        photo_slide(SH / 'sh-14.jpg', 4, T, 'Cozinha', 'Cozinha funcional com marquise', 'E uma despensa para arrumar tudo.'),
+        photo_slide(SH / 'sh-25.jpg', 5, T, 'Dois quartos', 'Um deles com roupeiro', 'Cerca de 11,3 m² e 9,3 m², com pavimento em madeira.', chips=('T2', '85 m²', '1 WC')),
+        photo_slide(SH / 'hs-03.jpg', 6, T, 'Sugestão de decoração', 'O quarto, pronto a viver', 'Sugestão criada com IA a partir da fotografia real.', ia='DECORAÇÃO COM IA · ILUSTRATIVA'),
+        photo_slide(SH / 'sh-38.jpg', 7, T, 'Garagem', 'Garagem box fechada', 'Com cerca de 22 m², no próprio edifício.'),
+        photo_slide(SH / 'sh-31.jpg', 8, T, 'Localização', 'Metro Sete Bicas e NorteShopping', 'Comércio e serviços por perto e jardins no condomínio.'),
+        end_slide(9, T, 'T2 · Senhora da Hora', 'Fogão de sala · marquise · despensa · garagem box · vídeo e visita virtual 3D na apresentação.',
+                  [('Preço', '237 000 €'), ('Área', '85 m²'), ('Andar', '3.º'), ('Garagem', 'Box fechada')], 'usinavideos.pt/cordiallevel/t2senhoradahora'),
+    ]
+    s[-1] = s[-1].replace('Ref. ', 'Ref. C0393-01762')
+    build('carrossel-t2-senhoradahora', s)
+
+
 if __name__ == '__main__':
     quais = sys.argv[2:] or ['foz', 'leca']
     for q in quais:

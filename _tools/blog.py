@@ -24,6 +24,38 @@ CATS = {'bastidores': 'Bastidores e making of', 'comunicacao': 'Comunicação e 
         'mercados': 'Mercados', 'cases': 'Cases'}
 
 POSTS = [
+    dict(slug='t2-senhora-da-hora-garagem-box-metro-sete-bicas', cat='mercados', date='2026-12-03',
+         title='T2 na Senhora da Hora, com garagem box, junto ao metro Sete Bicas',
+         desc='Já à venda: T2 no 3.º andar na Senhora da Hora, Matosinhos, com 85 m², fogão de sala, marquise, despensa e garagem box fechada, junto ao metro Sete Bicas e ao NorteShopping. 237 000 €. Vídeo, fotografias e visita virtual 3D.',
+         img='/img/blog/t2-senhoradahora.jpg', img_cap='A sala com fogão de sala · fotografia Usina Vídeos',
+         lead='Já à venda por 237 000 €: um T2 com 85 m², fogão de sala e garagem box fechada, a poucos passos do metro Sete Bicas e do NorteShopping.',
+         body='''<p>Depois do «em breve», chega a apresentação completa. O T2 fica na <b>Senhora da Hora, em Matosinhos</b>, junto à estação de metro <b>Sete Bicas</b> e ao <b>NorteShopping</b>, com comércio e serviços por perto. É apresentado pela <b>Cordial Level</b>, com os consultores Casemiro Ramos e Francisco Medeiros.</p>
+<figure class="bf"><video controls playsinline preload="none" poster="/cordiallevel/t2senhoradahora/img/sh-04.jpg" style="width:100%;border-radius:16px;background:#000;aspect-ratio:16/9"><source src="/cordiallevel/t2senhoradahora/video/t2-senhoradahora-720.mp4" type="video/mp4"></video><figcaption>O T2 na Senhora da Hora em vídeo · Usina Vídeos</figcaption></figure>
+<h2>Já à venda: 237 000 €</h2>
+<ul><li><b>T2</b> no 3.º andar, com 85 m² (82,85 m² úteis).</li>
+<li><b>Sala com fogão de sala</b>, com cerca de 22 m².</li>
+<li><b>Dois quartos</b> (cerca de 11,3 m² e 9,3 m², um com roupeiro) e <b>casa de banho completa</b>.</li>
+<li><b>Cozinha funcional</b> com <b>marquise</b> e <b>despensa</b>.</li>
+<li><b>Garagem box fechada</b> com cerca de 22 m².</li>
+<li>Prédio de 1991, com excelente qualidade de construção e zonas verdes no condomínio · certificado energético D · ref. <a href="https://century21.pt/comprar/C0393-01762" target="_blank" rel="noopener">C0393-01762</a>.</li></ul>
+<figure class="bf"><img src="/cordiallevel/t2senhoradahora/img/sh-31.jpg" alt="Vista do T2 sobre o jardim do condomínio" width="1800" height="1350" loading="lazy"><figcaption>Vista sobre o jardim do condomínio · fotografia Usina Vídeos</figcaption></figure>
+<h2>Para viver ou para investir</h2>
+<p>Com o metro, o NorteShopping, comércio e serviços por perto, é uma opção para habitação própria ou para investimento. Para marcar uma visita, fale diretamente com o Casemiro Ramos ou com o Francisco Medeiros. Se precisar de crédito habitação, a equipa ajuda a comparar propostas de vários bancos.</p>
+<h2>Tem um imóvel na zona?</h2>
+<p>Se tem um apartamento para vender ou arrendar na Senhora da Hora ou em Matosinhos, peça uma <a href="/cordiallevel/avaliacao/">avaliação gratuita e sem compromisso</a>. Apresentamos o seu imóvel como este: fotografia, vídeo e visita virtual 3D.</p>
+<h2>O que a Usina Vídeos produziu</h2>
+<p>Para este T2, a Usina Vídeos fez a <b>reportagem de fotografia e vídeo</b>, a <b>visita virtual 3D</b> e a <b>página própria do imóvel</b>, com galeria, mapa, vídeo e contactos diretos.</p>
+<figure class="bf"><img src="/cordiallevel/t2senhoradahora/img/sh-38.jpg" alt="Garagem box fechada do T2" width="1800" height="1350" loading="lazy"><figcaption>A garagem box fechada · fotografia Usina Vídeos</figcaption></figure>
+<p><a href="/cordiallevel/t2senhoradahora/">Veja a apresentação completa do imóvel</a>, com as 38 fotografias, vídeo e mapa, ou <a href="https://realsee.ai/bbEEVxbA" target="_blank" rel="noopener">percorra-o na visita virtual 3D</a>.</p>
+<p class="cap">Fotografias tratadas digitalmente para cor e luz.</p>''',
+         dica='Antes da visita, percorra a casa na visita virtual 3D: chega já a saber o que quer ver com calma.',
+         veredito='Fotografia, vídeo, visita 3D e página própria: quem procura casa conhece o imóvel antes de sair de casa.',
+         cta='''<div class="clb"><img src="/cordiallevel/img/logo-cordial-level-claro.png" alt="Cordial Level" width="1156" height="754" loading="lazy">
+<div><b>Quer saber mais sobre o T2 na Senhora da Hora ou marcar uma visita? Fale connosco!</b>
+<p>Casemiro Ramos e Francisco Medeiros, consultores da Cordial Level, acompanham cada processo do primeiro contacto à escritura.</p>
+<div class="clr"><a href="https://wa.me/351935101667?text=Ol%C3%A1%20Casemiro%2C%20vi%20o%20T2%20na%20Senhora%20da%20Hora%20%28ref.%20C0393-01762%29%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Casemiro · 935 101 667</a><a href="https://wa.me/351912706395?text=Ol%C3%A1%20Francisco%2C%20vi%20o%20T2%20na%20Senhora%20da%20Hora%20%28ref.%20C0393-01762%29%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Francisco · 912 706 395</a><a href="mailto:cramos@century21.pt?subject=T2%20Senhora%20da%20Hora%20C0393-01762">cramos@century21.pt</a></div>
+<small>Chamada para a rede móvel nacional · Cordial Level | CENTURY 21 Arquitectos · AMI 11414</small></div></div>''',
+         links=[('Ver a apresentação do imóvel', '/cordiallevel/t2senhoradahora/'), ('Visita virtual 3D', 'https://realsee.ai/bbEEVxbA'), ('Avaliação gratuita', '/cordiallevel/avaliacao/'), ('Ver a Cordial Level', '/cordiallevel/')]),
     dict(slug='cd-jose-regio-naval-taca-de-portugal', cat='cases', date='2026-11-29',
          title='CD José Régio 64–69 Naval: a Taça decidiu-se nos detalhes em Vila do Conde',
          desc='O Naval venceu o CD José Régio por 69–64 na 3.ª eliminatória da Taça de Portugal. A Usina Vídeos fez a cobertura: fotos, reel, stories ao vivo e a crónica com as estatísticas da FPB.',
