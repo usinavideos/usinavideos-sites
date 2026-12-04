@@ -155,6 +155,8 @@ NORTE = {
  'Juvemaia ACDC':'Maia','AAUTAD':'Vila Real','CLIP Teams B':'Porto','UAA Aroso / Sporvap Audi':'Vila Nova de Gaia','NCR Valongo / VALETEL':'Valongo','Macedo Academy':'Macedo de Cavaleiros',
  'CTM Vila Pouca Aguiar':'Vila Pouca de Aguiar','AC Astromil':'Paredes','Galitos QVIAGEM B':'Aveiro','Sangalhos DC - ABTF BETÃO':'Anadia','Ovarense INTERNUTRI':'Ovar',
  'Beira-Mar / Trevo Imobili':'Aveiro','CBP':'Porto',
+ 'GDAS Basket / Forte Store':'Braga','GDAS Basket':'Braga','FAC - Crédito Agrícola':'Vila Nova de Famalicão','CAAS Padaria Ribeiro':'Porto',
+ 'Bolacesto / Fullscreen':'Vila Nova de Gaia','GD Bolacesto':'Vila Nova de Gaia','GRIB':'Paços de Brandão','ATC':'Vermoim','GiCA':'Águeda',
 }
 for k in ('Guifões SC',): pass
 NORTE_F_EXTRA = {'Vitória SC':'Guimarães','UD Oliveirense':'Oliveira de Azeméis','Maia Basket B':'Maia','Guifões SC':'Matosinhos','SC Vasco da Gama':'Porto','Académico FC':'Porto','AD Sanjoanense B':'São João da Madeira','SC Braga':'Braga','Maia Basket':'Maia'}

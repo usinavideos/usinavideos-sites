@@ -315,6 +315,14 @@ SEL_GEO = dict(titulo='Qualificação Mundial 2027 · Grupo I · 4.ª jornada', 
              fonte=('Lusa / RTP', 'https://www.rtp.pt/noticias/mundo/portugal-perde-na-georgia-e-fica-ainda-mais-distante-do-mundial2027-de-basquetebol_d1782397'),
              jogos=[('Geórgia', 92, 'Portugal', 78)])
 
+SEMANA_1DEZ = dict(titulo='Resultados da semana · equipas do Norte', quando='Terça, 1 dez. 2026 · equipa da casa à esquerda',
+             fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11443/'),
+             jogos=[('CDJ Régio', 93, 'SC Muya', 54), ('UAA Aroso / Empizinhos', 63, 'CAAS Padaria Ribeiro', 57), ('NCR Valongo', 81, 'Maia Basket B', 80),
+                    ('BC Valença', 92, 'Mirandela BC', 66), ('ACR Vigorosa', 55, 'GDB Leça', 84), ('BC Limiense', 62, 'Bolacesto', 78),
+                    ('FC Porto B', 87, 'ACR Vale Cambra', 58), ('Naval', 90, 'ASSSCC', 48), ('AD Sanjoanense B', 60, 'GRIB', 102),
+                    ('Gafanha Rascunhos Urbano', 72, 'FC Gaia', 103), ('GDAS Basket', 86, 'AD Sanjoanense', 75),
+                    ('Esgueira Aveiro (F)', 73, 'CAB Madeira (F)', 106), ('Sanjoanense (F)', 59, 'União Sportiva (F)', 88), ('Beira-Mar (F)', 60, 'CBP (F)', 38)])
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -348,6 +356,43 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval',
+), dict(
+    slug='fim-de-semana-5-6-dezembro',
+    data='2026-12-04', data_txt='4 dez. 2026',
+    etiqueta='Agenda do fim de semana · 5 e 6 dez.',
+    titulo='Fim de semana: Régio visita o líder Aroso, Porto joga em Alvalade e há duelo no topo da CN1',
+    resumo='Os jogos das equipas do Norte no fim de semana de 5 e 6 de dezembro, da Liga Betclic à 2.ª Divisão, e os resultados da jornada de terça-feira.',
+    lead=('O fim de semana de 5 e 6 de dezembro traz jogos grandes para as equipas do Norte. '
+          'O FC Porto, líder da Liga Betclic, joga em casa do Sporting, o CD José Régio vai ao campo do UAA Aroso, que ainda não perdeu na 2.ª Divisão, '
+          'e na CN1 o Juvemaia recebe o SC Beira-Mar, num jogo entre os dois primeiros da Série B.'),
+    corpo=[
+        ('Os resultados de terça-feira', [
+            'Na 2.ª Divisão, o CD José Régio venceu o SC Muya por 93-54, em Vila do Conde, dois dias depois da eliminação na Taça. '
+            'O UAA Aroso ganhou ao CAAS por 63-57 e continua só com vitórias, e o NCR Valongo bateu o Maia Basket B por um ponto, 81-80.',
+            'O Naval, que eliminou o Régio da Taça, ganhou ao ASSSCC por 90-48, e o FC Porto B venceu o ACR Vale Cambra por 87-58. '
+            'Na Taça de Portugal, o FC Gaia ganhou na Gafanha por 103-72 e o GDAS Basket eliminou a AD Sanjoanense por 86-75.',
+            'Nas senhoras, a semana foi difícil para o Norte na Liga Betclic: o Esgueira perdeu com o CAB Madeira (73-106) e a Sanjoanense com a União Sportiva (59-88).']),
+        ('Liga Betclic: Porto em Alvalade, Póvoa em casa', [
+            'No sábado, o FC Porto, 1.º com 7 vitórias em 8 jogos, visita o Sporting às 15:00, no Pavilhão João Rocha. '
+            'À mesma hora, o Vitória SC recebe o Queluz em Guimarães, e às 16:00 há dérbi do distrito de Aveiro na Arena de Ovar: Ovarense, 3.ª, contra o Esgueira, que ainda não ganhou.',
+            'O SC Braga recebe o SL Benfica às 18:00, na AMCO Arena, e o CD Póvoa ESC Online fecha o dia às 21:00, em casa, com a UD Oliveirense. '
+            'Póvoa e Oliveirense estão separados por um ponto, na luta pelo 6.º lugar.']),
+        ('Proliga e CN1', [
+            'Na Proliga, o SC Vasco da Gama recebe o líder Sangalhos no sábado às 18:30, no Parque das Camélias, no Porto. '
+            'O Maia Basket joga em casa com a Académica (16:00) e o Basquete Barcelos recebe o Sampaense (18:30).',
+            'Na CN1, o líder da Série A, o CBP–TEB, joga em Braga com o GDAS Basket (sábado, 21:00), e na Série B o Juvemaia recebe o SC Beira-Mar às 18:30, em Nogueira da Maia. '
+            'O Guifões viaja para defrontar o AJCOD (21:30) e o Gondomar recebe o FAC às 16:30.']),
+        ('2.ª Divisão: Aroso contra Régio no domingo', [
+            'O jogo da jornada na Zona Norte é no domingo às 20:30, no Porto: o UAA Aroso, que ganhou os 9 jogos que fez, recebe o CD José Régio, que vem de uma vitória por 93-54. '
+            'No sábado, o BC Valença, que só perdeu um jogo, visita o SC Muya.',
+            'Ainda no domingo, o Maia Basket B recebe o Monção (11:30), o NCR Valongo recebe o Bolacesto (18:30) e o CD Aves joga com o CAAS (20:30).']),
+        ('Nas senhoras', [
+            'Na Liga Betclic Feminina, há dérbi do Norte no domingo às 15:30, em Barcelos: Basquete Barcelos contra Sanjoanense. '
+            'O Esgueira recebe o Francisco Franco às 15:00 e o SC Coimbrões joga em Gaia no sábado, às 16:00.',
+            'Na 1.ª Divisão, o Maia Basket recebe a líder invicta, o CLIP, no sábado às 18:15, e o CD Póvoa recebe o CPN no domingo às 18:45.']),
+    ],
+    proximo='Os resultados do fim de semana saem no domingo à noite no Norte Basket. Horários e locais do calendário da FPB, sujeitos a alteração pelos clubes.',
+    resultados=SEMANA_1DEZ,
 ), dict(
     slug='selecao-ranking-fiba-43',
     data='2026-12-03', data_txt='3 dez. 2026',
