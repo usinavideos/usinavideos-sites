@@ -349,6 +349,24 @@ NOTICIAS = [dict(
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval',
 ), dict(
+    slug='selecao-ranking-fiba-43',
+    data='2026-12-03', data_txt='3 dez. 2026',
+    etiqueta='Seleção Nacional · Ranking FIBA',
+    titulo='Portugal sobe ao 43.º lugar do ranking FIBA, o melhor de sempre',
+    resumo='A Seleção masculina subiu mais um lugar no ranking mundial da FIBA e passou o 44.º posto de 2012. Na Europa, é 23.ª.',
+    lead=('A Seleção Nacional masculina está no 43.º lugar do ranking mundial da FIBA, atualizado a 1 de dezembro. '
+          'É a melhor posição de sempre de Portugal, acima do 44.º lugar do final de 2012.'),
+    corpo=[
+        ('Uma subida de dois anos', [
+            'Os Linces de Mário Gomes estavam em 56.º antes do EuroBasket de 2025 e subiram para 47.º em setembro desse ano. '
+            'Na atualização anterior chegaram ao 44.º lugar, igualando o recorde, e agora passam para 43.º, o 23.º lugar no ranking europeu.',
+            'A subida chega depois da janela de novembro da qualificação para o Mundial 2027, em que Portugal venceu a Ucrânia e perdeu na Geórgia.']),
+        ('E a Seleção feminina', [
+            'A Seleção feminina mantém o 40.º lugar mundial e o 20.º europeu, com 165,6 pontos. '
+            'Este ranking ainda não inclui os jogos da janela de novembro.']),
+    ],
+    proximo='O ranking da FIBA é atualizado periodicamente com os resultados internacionais das seleções. Fonte: FPB.',
+), dict(
     slug='selecao-georgia-mundial-2027',
     data='2026-11-29', data_txt='29 nov. 2026',
     etiqueta='Seleção Nacional · Qualificação Mundial 2027',
@@ -809,7 +827,7 @@ def home():
 <article class="dest">
 <div class="txt"><span class="tag">{e(n['etiqueta'])}</span><h3><a href="noticias/{n['slug']}/" style="text-decoration:none">{e(n['titulo'])}</a></h3><p class="mut">{e(n['lead'])}</p>
 <span class="meta">Freire Neto · {e(n['data_txt'])}</span><a class="lk" href="noticias/{n['slug']}/">Ler a notícia completa</a></div>
-<div class="side">{board(n['resultados'])}</div>
+<div class="side">{board(n['resultados']) if n.get('resultados') else ''}</div>
 </article>
 {mais}
 </div></section>
@@ -917,7 +935,7 @@ def noticia(n):
 {(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: Freire Neto / Usina Vídeos</figcaption></figure>') if n.get('fotos') else ''}
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
-<div class="res">{board(n['resultados'])}</div>
+{('<div class="res">' + board(n['resultados']) + '</div>') if n.get('resultados') else ''}
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
 {('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>') if n.get('fotos') else ''}
