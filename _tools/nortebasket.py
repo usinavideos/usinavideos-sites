@@ -323,6 +323,13 @@ SEMANA_1DEZ = dict(titulo='Resultados da semana · equipas do Norte', quando='Te
                     ('Gafanha Rascunhos Urbano', 72, 'FC Gaia', 103), ('GDAS Basket', 86, 'AD Sanjoanense', 75),
                     ('Esgueira Aveiro (F)', 73, 'CAB Madeira (F)', 106), ('Sanjoanense (F)', 59, 'União Sportiva (F)', 88), ('Beira-Mar (F)', 60, 'CBP (F)', 38)])
 
+SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · atualizado às 19:45 · equipa da casa à esquerda',
+             fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11440/'),
+             jogos=[('Sporting CP', 83, 'FC Porto', 90), ('Ovarense GAVEX', 105, 'Esgueira Aveiro OLI', 71), ('Vitória SC', 79, 'Queluz', 90),
+                    ('Maia Basket', 92, 'Académica', 74), ('AD Sanjoanense', 82, 'Académico FC', 90), ('Club 5Basket Gondomar', 71, 'FAC', 66),
+                    ('SC Conimbricense', 73, 'FC Porto B', 59), ('Campinho', 73, 'Naval', 77),
+                    ('SC Coimbrões (F)', 76, 'GDRAR (F)', 85), ('Boa Viagem (F)', 66, 'SC Coimbrões B (F)', 58)])
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -356,6 +363,30 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
+), dict(
+    slug='sabado-5-dezembro-porto-vence-sporting',
+    data='2026-12-05', data_txt='5 dez. 2026',
+    etiqueta='Resultados · sábado, 5 dez.',
+    titulo='FC Porto ganha ao Sporting em Lisboa e segura a liderança da Liga Betclic',
+    resumo='O FC Porto venceu o Sporting por 90-83 no Pavilhão João Rocha, a Ovarense goleou o Esgueira no dérbi de Aveiro e o Maia Basket ganhou na Proliga.',
+    lead=('O FC Porto venceu o Sporting CP por 90-83, este sábado, no Pavilhão João Rocha, em Lisboa, e somou a 8.ª vitória em 9 jogos na Liga Betclic Masculina. '
+          'No mesmo dia, a Ovarense ganhou o dérbi do distrito de Aveiro ao Esgueira por 105-71 e o Maia Basket bateu a Académica por 92-74 na Proliga.'),
+    corpo=[
+        ('Liga Betclic', [
+            'O FC Porto foi a Lisboa vencer um dos candidatos ao título e continua no topo da classificação. '
+            'Em Ovar, a Ovarense passou a barreira dos 100 pontos frente ao Esgueira, que continua sem vitórias.',
+            'Em Guimarães, o Vitória SC perdeu com o Queluz por 79-90. Os jogos SC Braga × SL Benfica e CD Póvoa × UD Oliveirense, que acabam mais tarde, entram nesta página assim que a FPB publicar os resultados.']),
+        ('Proliga, CN1 e 2.ª Divisão', [
+            'Na Proliga, o Maia Basket ganhou em casa à Académica por 92-74. '
+            'Na CN1, o Académico FC venceu em São João da Madeira a AD Sanjoanense por 90-82 e o Club 5Basket Gondomar ganhou ao FAC por 71-66.',
+            'Na 2.ª Divisão, o FC Porto B perdeu em Coimbra com o SC Conimbricense (59-73). '
+            'Na sexta-feira, o Naval, que eliminou o CD José Régio da Taça, ganhou em Albergaria-a-Velha ao Campinho, que ainda não tinha perdido, por 77-73.']),
+        ('Nas senhoras', [
+            'Na Liga Betclic Feminina, o SC Coimbrões perdeu em Gaia com o GDRAR por 76-85 e continua à procura da primeira vitória.']),
+    ],
+    proximo=('Domingo há mais: Basquete Barcelos × Sanjoanense (Liga Betclic F, 15:30), CD Póvoa × CPN (1.ª Div. F, 18:45) '
+             'e UAA Aroso × CD José Régio (2.ª Div., 20:30). Resultados da FPB.'),
+    resultados=SAB_5DEZ,
 ), dict(
     slug='fim-de-semana-5-6-dezembro',
     data='2026-12-04', data_txt='4 dez. 2026',
