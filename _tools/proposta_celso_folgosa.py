@@ -24,8 +24,8 @@ YT = 'MqBnFBVqqEM'
 # Preços (Freire, 5/12/2026)
 REPORTAGEM_PAGA = 49          # vídeo e foto-reportagem, já pagos (IVA incluído)
 PAGINA, PAGINA_TABELA = 50, 100  # + IVA, preço para clientes / sugerido
-TRAFEGO_SEMANA = 25           # tráfego pago e monetização nas redes, por semana
-GESTAO, GESTAO_TABELA = 50, 100  # divulgação e gestão mensal, 50% para clientes
+TRAFEGO_SEMANA = 25           # investimento em anúncios (pago à Meta), por semana
+GESTAO, GESTAO_TABELA = 50, 100  # divulgação e gestão mensal, 50% para clientes de vídeo-reportagem
 PACOTE = PAGINA
 STAGING_DIV, STAGING_N = 5, 9
 
@@ -47,14 +47,15 @@ ACOES = [
     (IMG + 'ff-12-t.jpg', 'Reels', 'Bónus', 'incluídos',
      ['Reel vertical de 39 s com legendas, para Instagram, Facebook e Shorts',
       'Vídeo no YouTube com thumb, capítulos e os seus contactos, já carregado para aprovar']),
-    (IMG + 'ff-13-t.jpg', 'Tráfego pago nas redes', f'{TRAFEGO_SEMANA}€', 'por semana · opcional',
-     ['Anúncios no Facebook e no Instagram, para famílias na Maia, no Porto e em Matosinhos',
+    (IMG + 'ff-13-t.jpg', 'Anúncios nas redes', f'{TRAFEGO_SEMANA}€', 'por semana · investimento em anúncios',
+     ['Tráfego pago no Facebook e no Instagram, para famílias na Maia, no Porto e em Matosinhos',
       'Retargeting a quem viu o vídeo ou visitou a página',
-      'Para quando quiser acelerar os contactos: semana a semana, sem compromisso']),
-    (IMG + 'ff-14-t.jpg', 'Divulgação e gestão mensal', f'{GESTAO}€ + IVA', f'por mês · tabela {GESTAO_TABELA}€ · 50% para clientes',
-     ['Divulgação da moradia nas redes da Usina e nas suas',
-      'Gestão das publicações e acompanhamento dos contactos e das visualizações',
-      'Relatório simples no fim de cada mês']),
+      'Pago diretamente à Meta, sem margem da Usina: vê cada fatura',
+      'Semana a semana: aumenta, pausa ou para quando quiser']),
+    (IMG + 'ff-14-t.jpg', 'Divulgação e gestão mensal', f'{GESTAO}€ + IVA', f'por mês · tabela {GESTAO_TABELA}€ · 50% para clientes de vídeo-reportagem',
+     ['Montagem e gestão das campanhas de tráfego pago, com ajustes semanais',
+      'Divulgação da moradia nas redes da Usina e nas suas, com os Reels',
+      'Relatório simples no fim de cada mês: visualizações, visitas e contactos']),
 ]
 
 CAPTA = [('Para quem procura moradia', 'Pedido de visita', 'Chega-lhe por WhatsApp com o nome, o telefone e o melhor horário. Sem intermediários.'),
@@ -71,7 +72,7 @@ PEDIR = ['O e-mail e uma fotografia sua para o cartão de contacto da página',
          'Confirmar a garagem: o anúncio diz 2 lugares e o nosso texto dizia 3 carros',
          'Se a piscina e o court de ténis são do condomínio e o valor do condomínio',
          'Se o pedido de visita deve chegar por WhatsApp, por e-mail ou pelos dois',
-         'Se quer ativar o tráfego pago e a gestão mensal, e a partir de quando',
+         'Se quer ativar os anúncios (25 € por semana) e a gestão mensal, e a partir de quando',
          'A aprovação do vídeo no YouTube, para o tornarmos público']
 
 EXTRA_CSS = """
@@ -156,7 +157,7 @@ def build():
   <div class="wrap">
     <div class="opt-head">
       <div><p class="kick">A proposta · T3 Folgosa</p><h2 class="h2 wide">Simples: o site da moradia, e o resto se quiser.</h2>
-        <p class="lead">A reportagem já está paga. O site especial do imóvel junta tudo numa página que capta contactos para si. O tráfego pago e a gestão mensal são opcionais: entram quando fizer sentido.</p></div>
+        <p class="lead">A reportagem já está paga. O site especial do imóvel junta tudo numa página que capta contactos para si. Os anúncios e a gestão mensal são opcionais: entram quando fizer sentido.</p></div>
       <div class="price"><div class="tab">Preço sugerido <s>{PAGINA_TABELA}€</s></div><b>{PAGINA}€ <small>+ IVA</small></b><span class="poup">50% de desconto por ser cliente · Reels de bónus</span>
         <p>Paga depois de aprovar o site. Sem mensalidade obrigatória.</p></div>
     </div>
@@ -165,10 +166,10 @@ def build():
       <tr><td>Vídeo e foto-reportagem</td><td>Já pago ({REPORTAGEM_PAGA}€ com IVA)</td></tr>
       <tr class="hl"><td>Site especial do imóvel <small style="color:var(--cinza)">(sugerido {PAGINA_TABELA}€)</small></td><td>{PAGINA}€ + IVA</td></tr>
       <tr><td>Reels</td><td>Bónus</td></tr>
-      <tr><td>Tráfego pago e monetização nas redes <small style="color:var(--cinza)">(opcional)</small></td><td>{TRAFEGO_SEMANA}€ por semana</td></tr>
-      <tr><td>Divulgação e gestão mensal <small style="color:var(--cinza)">(opcional, tabela {GESTAO_TABELA}€)</small></td><td>{GESTAO}€ + IVA por mês</td></tr>
+      <tr><td>Investimento em anúncios <small style="color:var(--cinza)">(opcional, pago à Meta)</small></td><td>{TRAFEGO_SEMANA}€ por semana</td></tr>
+      <tr><td>Divulgação e gestão mensal <small style="color:var(--cinza)">(opcional, tabela {GESTAO_TABELA}€, 50% para clientes de vídeo-reportagem)</small></td><td>{GESTAO}€ + IVA por mês</td></tr>
 </tbody></table>
-    <p class="note">Valores acrescidos de IVA, exceto a reportagem, já paga com IVA incluído. Os anúncios geram contactos, sem promessas de venda.</p>
+    <p class="note">Valores acrescidos de IVA, exceto a reportagem, já paga com IVA incluído. O investimento em anúncios é pago por si diretamente à Meta, numa conta em seu nome, sem margem da Usina. Os anúncios geram contactos, sem promessas de venda.</p>
     <div class="more"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a></div>
   </div>
 </section>
@@ -206,7 +207,7 @@ def build():
       <div class="step"><h3>Aceita a proposta</h3><p>Por WhatsApp. Envia-nos o que falta da lista abaixo.</p></div>
       <div class="step"><h3>Aprova a página e o vídeo</h3><p>Vê a página privada e o vídeo no YouTube. Ajustamos o que pedir.</p></div>
       <div class="step"><h3>Publicamos</h3><p>Site público, vídeo público e Reels nas redes, com os contactos a chegar a si.</p></div>
-      <div class="step"><h3>Se quiser, aceleramos</h3><p>Tráfego pago semana a semana e gestão mensal, quando fizer sentido para si.</p></div>
+      <div class="step"><h3>Se quiser, aceleramos</h3><p>Anúncios semana a semana, com a nossa gestão mensal, quando fizer sentido para si.</p></div>
     </div>
     <div class="leads"><h3>O que precisamos de si.</h3>
       <ul>{li(PEDIR)}</ul></div>
