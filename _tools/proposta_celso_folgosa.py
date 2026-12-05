@@ -4,7 +4,7 @@
 Mesmo visual e estrutura da proposta do Tiago Branquinha (proposta_tiago_bessa.py / proposta_v2.py).
 Gera /proposta/celso-faria/index.html (noindex).
 Uso: python3 _tools/proposta_celso_folgosa.py && python3 _tools/tracking.py proposta/celso-faria/index.html
-Preços: confirmar com o Freire antes de enviar (PACOTE e STAGING abaixo).
+Preços definidos pelo Freire a 5/12/2026.
 """
 import html, os, sys
 import urllib.parse as up
@@ -21,35 +21,40 @@ HERO = IMG + 'ff-01.jpg'
 PAGINA_URL = '/t3folgosa/'
 YT = 'MqBnFBVqqEM'
 
-# Preços (+ IVA). Referência da proposta do Tiago; o Freire confirma antes de enviar.
-PAGINA_TABELA, REEL_TABELA, CAMPANHA_TABELA, RELATORIO_TABELA = 100, 50, 100, 25
+# Preços (Freire, 5/12/2026)
+REPORTAGEM_PAGA = 49          # vídeo e foto-reportagem, já pagos (IVA incluído)
+PAGINA, PAGINA_TABELA = 50, 100  # + IVA, preço para clientes / sugerido
+TRAFEGO_SEMANA = 25           # tráfego pago e monetização nas redes, por semana
+GESTAO, GESTAO_TABELA = 50, 100  # divulgação e gestão mensal, 50% para clientes
+PACOTE = PAGINA
 STAGING_DIV, STAGING_N = 5, 9
-PACOTE = 200
-TABELA = PAGINA_TABELA + REEL_TABELA + CAMPANHA_TABELA + RELATORIO_TABELA + STAGING_DIV * STAGING_N
 
 FEITO = [('ff-01-t.jpg', 'A fachada', 'Fotografada ao fim da tarde, com sol'),
          ('ff-20-t.jpg', 'A sala', 'Ampla, com lareira e pedra polida'),
          ('ff-55-t.jpg', 'O spa da cave', 'Banho turco, sauna e ginásio')]
 
 ACOES = [
-    (IMG + 'ff-34-t.jpg', 'Página do imóvel', 'Incluída', f'tabela {PAGINA_TABELA}€',
-     ['Página própria em usinavideos.pt/t3folgosa com as 60 fotografias, ficha, mapa e o vídeo',
-      'Comparador antes/depois com as sugestões de decoração, identificadas como simulação',
-      'Pedido de visita que chega ao seu WhatsApp, com nome, telefone e melhor horário',
+    (IMG + 'ff-01-t.jpg', 'Vídeo e foto-reportagem', 'Já pago', f'{REPORTAGEM_PAGA}€ com IVA',
+     ['60 fotografias editadas e vídeo da moradia de 2:40, já entregues',
+      'Limpezas com IA identificadas e matrículas desfocadas',
+      'Bónus: 9 sugestões de decoração virtual da casa vazia']),
+    (IMG + 'ff-34-t.jpg', 'Site especial do imóvel', f'{PAGINA}€ + IVA', f'preço sugerido {PAGINA_TABELA}€ · para clientes',
+     ['Página própria em usinavideos.pt/t3folgosa, com as 60 fotografias, ficha, mapa e o vídeo',
+      'Caça-leads: pedido de visita que chega ao seu WhatsApp, com nome, telefone e melhor horário',
+      'Os seus contactos, os diferenciais da moradia e o antes/depois da decoração virtual',
       'Bloco «Quanto vale a sua casa?» para captar proprietários na Maia',
       'Fica privada, com palavra-passe, até a aprovar']),
-    (IMG + 'ff-10-t.jpg', 'Vídeo e Reel', 'Incluídos', f'tabela {REEL_TABELA}€ · Reel',
-     ['Vídeo completo da moradia (2:40) no YouTube, com capítulos, já carregado para aprovar',
-      'Reel vertical de 39 s com legendas, para Instagram, Facebook e Shorts',
-      'Thumb, título e descrição preparados, com os seus contactos']),
-    (IMG + 'ff-13-t.jpg', 'Campanha de anúncios', 'Incluída', f'tabela {CAMPANHA_TABELA}€ · gestão',
+    (IMG + 'ff-12-t.jpg', 'Reels', 'Bónus', 'incluídos',
+     ['Reel vertical de 39 s com legendas, para Instagram, Facebook e Shorts',
+      'Vídeo no YouTube com thumb, capítulos e os seus contactos, já carregado para aprovar']),
+    (IMG + 'ff-13-t.jpg', 'Tráfego pago nas redes', f'{TRAFEGO_SEMANA}€', 'por semana · opcional',
      ['Anúncios no Facebook e no Instagram, para famílias na Maia, no Porto e em Matosinhos',
       'Retargeting a quem viu o vídeo ou visitou a página',
-      'Montagem, gestão e ajustes semanais pela Usina',
-      'O investimento em anúncios é seu, pago diretamente à Meta, sem margem']),
-    (IMG + 'ff-14-t.jpg', 'Relatório aos 30 dias', 'Incluído', f'tabela {RELATORIO_TABELA}€',
-     ['Visitas à página, visualizações, contactos recebidos e custo por contacto',
-      'O que resultou e o que ajustar, numa página e num PDF']),
+      'Para quando quiser acelerar os contactos: semana a semana, sem compromisso']),
+    (IMG + 'ff-14-t.jpg', 'Divulgação e gestão mensal', f'{GESTAO}€ + IVA', f'por mês · tabela {GESTAO_TABELA}€ · 50% para clientes',
+     ['Divulgação da moradia nas redes da Usina e nas suas',
+      'Gestão das publicações e acompanhamento dos contactos e das visualizações',
+      'Relatório simples no fim de cada mês']),
 ]
 
 CAPTA = [('Para quem procura moradia', 'Pedido de visita', 'Chega-lhe por WhatsApp com o nome, o telefone e o melhor horário. Sem intermediários.'),
@@ -66,7 +71,7 @@ PEDIR = ['O e-mail e uma fotografia sua para o cartão de contacto da página',
          'Confirmar a garagem: o anúncio diz 2 lugares e o nosso texto dizia 3 carros',
          'Se a piscina e o court de ténis são do condomínio e o valor do condomínio',
          'Se o pedido de visita deve chegar por WhatsApp, por e-mail ou pelos dois',
-         'O valor que quer investir em anúncios por semana',
+         'Se quer ativar o tráfego pago e a gestão mensal, e a partir de quando',
          'A aprovação do vídeo no YouTube, para o tornarmos público']
 
 EXTRA_CSS = """
@@ -104,9 +109,9 @@ def build():
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposta para Celso Faria · Moradia T3 em Folgosa · Usina Vídeos</title>
-<meta name="description" content="Proposta da Usina Vídeos para Celso Faria, CENTURY 21 Core: lançamento da moradia T3 em Folgosa, Maia, com página, vídeo, Reel e campanha.">
+<meta name="description" content="Proposta da Usina Vídeos para Celso Faria, CENTURY 21 Core: lançamento da moradia T3 em Folgosa, Maia, com site especial do imóvel, Reels e divulgação.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Proposta para Celso Faria · Usina Vídeos"><meta property="og:description" content="Lançamento da moradia T3 em Folgosa: página, vídeo, Reel, campanha e relatório por {PACOTE}€ + IVA.">
+<meta property="og:title" content="Proposta para Celso Faria · Usina Vídeos"><meta property="og:description" content="Site especial da moradia T3 em Folgosa, com caça-leads, por {PAGINA}€ + IVA. Reels de bónus.">
 <meta property="og:image" content="https://usinavideos.pt{HERO}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#211E1F">
 <link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
@@ -129,9 +134,9 @@ def build():
     <div class="copy">
       <p class="para">Proposta para Celso Faria · CENTURY 21 Core</p>
       <h1 class="wide">A sua moradia em Folgosa, contada pela Usina.</h1>
-      <p class="in">As fotografias, o vídeo e a decoração virtual já estão feitos. Agora lançamos a moradia: página própria, Reel, campanha de anúncios e relatório aos 30 dias, com todos os contactos a chegar diretamente a si. {PACOTE}€ + IVA.</p>
+      <p class="in">As fotografias, o vídeo e a decoração virtual já estão feitos. A reportagem já está paga. Agora damos-lhe um site especial da moradia, que capta contactos e os envia diretamente para si, por {PAGINA}€ + IVA. Os Reels são bónus.</p>
       <div class="acts"><a class="btn btn-y" href="#plano">Ver a proposta</a><a class="btn btn-line" href="{PAGINA_URL}" target="_blank" rel="noopener">Ver a página da moradia</a></div>
-      <p class="sub">A página está privada. A palavra-passe segue por WhatsApp. Sem mensalidade.</p>
+      <p class="sub">A página está privada. A palavra-passe segue por WhatsApp. Sem mensalidade obrigatória.</p>
     </div>
   </div>
 </header>
@@ -150,22 +155,20 @@ def build():
 <section id="plano" class="opt">
   <div class="wrap">
     <div class="opt-head">
-      <div><p class="kick">A proposta · Lançamento T3 Folgosa</p><h2 class="h2 wide">Do material pronto aos contactos.</h2>
-        <p class="lead">Juntamos o que já fizemos numa página que capta contactos, levamos o vídeo e o Reel às redes e gerimos a campanha durante 30 dias. No fim, recebe o relatório com os números.</p></div>
-      <div class="price"><div class="tab">Preço de tabela <s>{TABELA}€</s></div><b>{PACOTE}€ <small>+ IVA</small></b><span class="poup">Poupa {TABELA - PACOTE}€ · decoração virtual incluída</span>
-        <p>Paga depois de aprovar a página. Sem mensalidade nem compromisso.</p></div>
+      <div><p class="kick">A proposta · T3 Folgosa</p><h2 class="h2 wide">Simples: o site da moradia, e o resto se quiser.</h2>
+        <p class="lead">A reportagem já está paga. O site especial do imóvel junta tudo numa página que capta contactos para si. O tráfego pago e a gestão mensal são opcionais: entram quando fizer sentido.</p></div>
+      <div class="price"><div class="tab">Preço sugerido <s>{PAGINA_TABELA}€</s></div><b>{PAGINA}€ <small>+ IVA</small></b><span class="poup">50% de desconto por ser cliente · Reels de bónus</span>
+        <p>Paga depois de aprovar o site. Sem mensalidade obrigatória.</p></div>
     </div>
     <div class="shots">{acoes}</div>
-    <table><thead><tr><th>Incluído</th><th>Preço de tabela</th></tr></thead><tbody>
-      <tr><td>Página do imóvel <small style="color:var(--cinza)">(com pedido de visita e avaliação)</small></td><td>{PAGINA_TABELA}€</td></tr>
-      <tr><td>Reel vertical e preparação do vídeo para o YouTube</td><td>{REEL_TABELA}€</td></tr>
-      <tr><td>Gestão da campanha de anúncios <small style="color:var(--cinza)">(30 dias)</small></td><td>{CAMPANHA_TABELA}€</td></tr>
-      <tr><td>Relatório de resultados aos 30 dias</td><td>{RELATORIO_TABELA}€</td></tr>
-      <tr><td>Decoração virtual <small style="color:var(--cinza)">({STAGING_N} divisões × {STAGING_DIV}€)</small></td><td>{STAGING_DIV * STAGING_N}€</td></tr>
-      <tr><td>Tabela</td><td><s>{TABELA}€</s> + IVA</td></tr>
-      <tr class="hl"><td>Lançamento T3 Folgosa</td><td>{PACOTE}€ + IVA</td></tr>
+    <table><thead><tr><th>Serviço</th><th>Para si</th></tr></thead><tbody>
+      <tr><td>Vídeo e foto-reportagem</td><td>Já pago ({REPORTAGEM_PAGA}€ com IVA)</td></tr>
+      <tr class="hl"><td>Site especial do imóvel <small style="color:var(--cinza)">(sugerido {PAGINA_TABELA}€)</small></td><td>{PAGINA}€ + IVA</td></tr>
+      <tr><td>Reels</td><td>Bónus</td></tr>
+      <tr><td>Tráfego pago e monetização nas redes <small style="color:var(--cinza)">(opcional)</small></td><td>{TRAFEGO_SEMANA}€ por semana</td></tr>
+      <tr><td>Divulgação e gestão mensal <small style="color:var(--cinza)">(opcional, tabela {GESTAO_TABELA}€)</small></td><td>{GESTAO}€ + IVA por mês</td></tr>
 </tbody></table>
-    <p class="note">O investimento em anúncios é pago por si diretamente à Meta, numa conta em seu nome, sem margem da Usina: vê cada fatura e o valor é definido consigo. A fotografia e o vídeo já feitos seguem o que combinámos para a reportagem.</p>
+    <p class="note">Valores acrescidos de IVA, exceto a reportagem, já paga com IVA incluído. Os anúncios geram contactos, sem promessas de venda.</p>
     <div class="more"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a></div>
   </div>
 </section>
@@ -192,18 +195,18 @@ def build():
         <p class="lead">Como Diretor Comercial, pode levar este formato a toda a loja. Em vez de trabalhos avulsos, um pacote mensal com um número fixo de imóveis, páginas, Reels e um vídeo com a equipa.</p>
         <ul><li>X imóveis por mês com fotografia, vídeo e página</li><li>Reels e artes para as redes da loja e dos consultores</li><li>Decoração virtual para os imóveis vazios</li><li>Um podcast ou vídeo mensal com um consultor em cena</li></ul></div>
       <div class="price"><div class="tab">Pacote para a loja</div><b>Sob proposta</b>
-        <p>Desenhamos o pacote com o número de imóveis que a loja trabalha por mês. Falamos disto depois do lançamento, sem compromisso.</p></div>
+        <p>Desenhamos o pacote com o número de imóveis que a loja trabalha por mês. Falamos disto depois desta moradia, sem compromisso.</p></div>
     </div>
     <div class="ideias">{ideias}</div></div>
 </section>
 
 <section class="dark">
-  <div class="wrap"><p class="kick">Como arrancamos</p><h2 class="h2 wide">Do sim à campanha no ar.</h2>
+  <div class="wrap"><p class="kick">Como arrancamos</p><h2 class="h2 wide">Do sim ao site no ar.</h2>
     <div class="steps">
       <div class="step"><h3>Aceita a proposta</h3><p>Por WhatsApp. Envia-nos o que falta da lista abaixo.</p></div>
       <div class="step"><h3>Aprova a página e o vídeo</h3><p>Vê a página privada e o vídeo no YouTube. Ajustamos o que pedir.</p></div>
-      <div class="step"><h3>Lançamos</h3><p>Página pública, vídeo público, Reel nas redes e campanha no ar, com os contactos a chegar a si.</p></div>
-      <div class="step"><h3>Recebe o relatório</h3><p>Aos 30 dias: visitas, contactos, custo por contacto e próximos passos.</p></div>
+      <div class="step"><h3>Publicamos</h3><p>Site público, vídeo público e Reels nas redes, com os contactos a chegar a si.</p></div>
+      <div class="step"><h3>Se quiser, aceleramos</h3><p>Tráfego pago semana a semana e gestão mensal, quando fizer sentido para si.</p></div>
     </div>
     <div class="leads"><h3>O que precisamos de si.</h3>
       <ul>{li(PEDIR)}</ul></div>
@@ -214,7 +217,7 @@ def build():
   <div class="wrap"><h2 class="h2 wide">Lançamos a moradia na próxima semana, Celso?</h2>
     <p class="lead" style="color:var(--carvao)">Responda por WhatsApp. Valores válidos até {VALIDADE}.</p>
     <div class="row"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a><a class="btn btn-line" href="{CAL}" target="_blank" rel="noopener">Marcar uma conversa</a><a class="btn btn-line" href="mailto:freireneto@me.com">freireneto@me.com</a></div>
-    <p class="sub">Resposta no próprio dia. Paga depois de aprovar.</p>
+    <p class="sub">Resposta no próprio dia. Paga depois de aprovar o site.</p>
     <p class="on"><i></i>Freire Neto · +351 912 988 971</p>
     <p class="note" style="color:#4A3A10">A página e a campanha geram contactos, sem promessas de venda nem de angariações. Dados do imóvel segundo o anúncio CENTURY 21 C0554-00003. Cada agência CENTURY 21 é jurídica e financeiramente independente.</p></div>
 </section>
