@@ -82,7 +82,7 @@ FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 28 e 29 nov
 ]
 
 FPB_CN1 = 'https://www.fpb.pt/competicao/11442'
-ATUALIZADO = '29 nov. 2026'
+ATUALIZADO = '5 dez. 2026'
 # Classificação CN1 Masculina 1.ª fase (FPB, após 6 jornadas): (equipa, J, V, D, PM, PS, PTS)
 CLASS = [
     ('Série A', [('CBP–TEB', 7, 6, 1, 612, 475, 13), ('Club 5Basket Gondomar', 7, 5, 2, 570, 503, 12),
@@ -282,12 +282,11 @@ LB_J8 = dict(titulo='Liga Betclic Masculina · 8.ª jornada', quando='28 e 29 no
                     ('Queluz O Nosso Prego', 82, 'SC Braga', 76), ('Esgueira Aveiro OLI', 82, 'CAB Madeira', 86),
                     ('SL Benfica', 88, 'Ovarense GAVEX', 85)])
 
-LB_CLASS = [('FC Porto', 8, 7, 1, 724, 645, 15), ('SL Benfica', 8, 7, 1, 706, 600, 15), ('Ovarense GAVEX', 8, 6, 2, 676, 626, 14),
-            ('Sporting CP', 8, 5, 3, 659, 587, 13), ('SC Braga', 8, 4, 4, 693, 650, 12), ('CD Póvoa ESC Online', 8, 4, 4, 599, 610, 12),
-            ('UD Oliveirense', 7, 4, 3, 637, 625, 11), ('Queluz | O Nosso Prego', 7, 4, 3, 609, 626, 11), ('Vitória SC', 8, 3, 5, 566, 671, 11),
-            ('CAB Madeira', 8, 2, 6, 665, 687, 10), ('Portimonense SC', 8, 1, 7, 616, 697, 9), ('Esgueira Aveiro OLI', 8, 0, 8, 644, 770, 8)]
-LB_PROX = [('Sáb. 5 dez.', '15:00', 'Sporting CP', 'FC Porto', 'fora'), ('Sáb. 5 dez.', '21:00', 'CD Póvoa ESC Online', 'UD Oliveirense', 'casa'),
-           ('Sáb. 12 dez.', '16:00', 'Portimonense SC', 'FC Porto', 'fora'), ('Sáb. 12 dez.', '18:15', 'Queluz | O Nosso Prego', 'CD Póvoa ESC Online', 'fora'),
+LB_CLASS = [('FC Porto', 9, 8, 1, 814, 728, 17), ('SL Benfica', 9, 8, 1, 809, 682, 17), ('Ovarense GAVEX', 9, 7, 2, 781, 697, 16),
+            ('Sporting CP', 9, 5, 4, 742, 677, 14), ('UD Oliveirense', 8, 5, 3, 718, 693, 13), ('Queluz | O Nosso Prego', 8, 5, 3, 699, 705, 13),
+            ('SC Braga', 9, 4, 5, 775, 753, 13), ('CD Póvoa ESC Online', 9, 4, 5, 667, 691, 13), ('Vitória SC', 9, 3, 6, 645, 761, 12),
+            ('CAB Madeira', 9, 3, 6, 756, 747, 12), ('Portimonense SC', 9, 1, 8, 676, 788, 10), ('Esgueira Aveiro OLI', 9, 0, 9, 715, 875, 9)]
+LB_PROX = [('Sáb. 12 dez.', '16:00', 'Portimonense SC', 'FC Porto', 'fora'), ('Sáb. 12 dez.', '18:15', 'Queluz | O Nosso Prego', 'CD Póvoa ESC Online', 'fora'),
            ('Sáb. 19 dez.', '15:00', 'SL Benfica', 'CD Póvoa ESC Online', 'fora'), ('Sáb. 19 dez.', '18:00', 'FC Porto', 'UD Oliveirense', 'casa'),
            ('Ter. 29 dez.', '20:00', 'FC Porto', 'Queluz | O Nosso Prego', 'casa'), ('Ter. 29 dez.', '21:00', 'CD Póvoa ESC Online', 'Esgueira Aveiro OLI', 'casa')]
 
@@ -296,14 +295,14 @@ def liga_betclic():
     dest = ('FC Porto', 'CD Póvoa ESC Online')
     rows = ''.join(f'<tr{" class=\"hl\"" if t in dest else ""}><td class="p">{i}</td><td class="e">{e(t)}</td><td>{j}</td><td>{v}</td><td>{d}</td>'
                    f'<td class="hide">{pm - ps:+d}</td><td class="pts">{pt}</td></tr>' for i, (t, j, v, d, pm, ps, pt) in enumerate(LB_CLASS, 1))
-    tab = ('<div class="scroll"><table class="cls"><caption>Liga Betclic Masculina · após 8 jornadas</caption>'
+    tab = ('<div class="scroll"><table class="cls"><caption>Liga Betclic Masculina · após 9 jornadas</caption>'
            '<thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th class="hide">Dif.</th><th>Pts</th></tr></thead>'
            f'<tbody>{rows}</tbody></table></div>')
     prox = ''.join(f'<li{" class=\"casa\"" if c == "casa" else ""}><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
                    f'<span class="meta" style="display:block">{"Jogo em casa no Norte" if c == "casa" else "Fora"}</span></span></li>' for d, h, a, b, c in LB_PROX)
     return f"""<section id="liga-betclic"><div class="wrap">
 <div class="head"><h2>FC Porto e CD Póvoa na Liga Betclic</h2></div>
-<p class="mut" style="margin-top:8px">O FC Porto lidera a Liga Betclic Masculina, com 7 vitórias em 8 jogos. O CD Póvoa ESC Online é 6.º, com 4 vitórias. Classificação e calendário da FPB, atualizados a {ATUALIZADO}.</p>
+<p class="mut" style="margin-top:8px">O FC Porto lidera a Liga Betclic Masculina, com 8 vitórias em 9 jogos, depois de ganhar ao Sporting em Lisboa. O CD Póvoa ESC Online é 8.º, com 4 vitórias. Classificação e calendário da FPB, atualizados a {ATUALIZADO}.</p>
 <div class="duo" style="margin-top:24px"><div>{tab}</div>
 <div><h3 style="margin-bottom:12px">Próximos jogos</h3><ul class="agenda prox">{prox}</ul>
 <p class="src">Fonte: <a href="https://www.fpb.pt/calendario/11440/">calendário FPB</a> · <a href="https://www.fpb.pt/classificacao/11440/">classificação FPB</a></p>
@@ -323,13 +322,13 @@ SEMANA_1DEZ = dict(titulo='Resultados da semana · equipas do Norte', quando='Te
                     ('Gafanha Rascunhos Urbano', 72, 'FC Gaia', 103), ('GDAS Basket', 86, 'AD Sanjoanense', 75),
                     ('Esgueira Aveiro (F)', 73, 'CAB Madeira (F)', 106), ('Sanjoanense (F)', 59, 'União Sportiva (F)', 88), ('Beira-Mar (F)', 60, 'CBP (F)', 38)])
 
-SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · atualizado às 22:30 · equipa da casa à esquerda',
+SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · resultados finais · equipa da casa à esquerda',
              fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11440/'),
              jogos=[('Sporting CP', 83, 'FC Porto', 90), ('SC Braga', 82, 'SL Benfica', 103), ('Ovarense GAVEX', 105, 'Esgueira Aveiro OLI', 71),
-                    ('Vitória SC', 79, 'Queluz', 90), ('Maia Basket', 92, 'Académica', 77), ('SC Vasco da Gama', 82, 'Sangalhos', 98),
+                    ('CD Póvoa ESC Online', 68, 'UD Oliveirense', 81), ('Vitória SC', 79, 'Queluz', 90), ('Maia Basket', 92, 'Académica', 77), ('SC Vasco da Gama', 82, 'Sangalhos', 98),
                     ('BSA-GALP', 77, 'Galitos HELIFLEX', 81), ('Basquete Barcelos', 78, 'Sampaense', 67), ('Juvemaia', 66, 'SC Beira-Mar', 78),
-                    ('AD Sanjoanense', 82, 'Académico FC', 90), ('Club 5Basket Gondomar', 71, 'FAC', 66), ('Gafanha', 62, 'Olivais FC', 92),
-                    ('SC Muya', 61, 'BC Valença', 76), ('ACR Vale Cambra', 74, 'Febres', 70), ('SC Conimbricense', 73, 'FC Porto B', 59), ('Campinho', 73, 'Naval', 77),
+                    ('AD Sanjoanense', 82, 'Académico FC', 90), ('FIDES', 66, 'FC Gaia', 76), ('Club 5Basket Gondomar', 71, 'FAC', 66), ('Gafanha', 62, 'Olivais FC', 92),
+                    ('SC Muya', 61, 'BC Valença', 76), ('ACR Vale Cambra', 74, 'Febres', 70), ('GDB Leça', 93, 'BC Limiense', 36), ('Esc. Mod. SLBenfica OAZ', 70, 'AD Sanjoanense B', 55), ('SC Conimbricense', 73, 'FC Porto B', 59), ('Campinho', 73, 'Naval', 77),
                     ('SC Coimbrões (F)', 76, 'GDRAR (F)', 85), ('Maia Basket (F)', 31, 'CLIP Teams (F)', 82), ('CPN B (F)', 77, 'GDAS Basket (F)', 30)])
 
 NOTICIAS = [dict(
@@ -370,7 +369,7 @@ NOTICIAS = [dict(
     data='2026-12-05', data_txt='5 dez. 2026',
     etiqueta='Resultados · sábado, 5 dez.',
     titulo='FC Porto ganha ao Sporting em Lisboa e segura a liderança da Liga Betclic',
-    resumo='O FC Porto venceu o Sporting por 90-83 no Pavilhão João Rocha, o Benfica ganhou em Braga e a Ovarense passou os 100 pontos no dérbi com o Esgueira. Estatísticas e destaques da FPB.',
+    resumo='O FC Porto venceu o Sporting por 90-83 no Pavilhão João Rocha, o Benfica ganhou em Braga, a Ovarense passou os 100 pontos e o CD Póvoa perdeu em casa com a Oliveirense. Estatísticas e destaques da FPB.',
     lead=('O FC Porto venceu o Sporting CP por 90-83, este sábado, no Pavilhão João Rocha, em Lisboa, e somou a 8.ª vitória em 9 jogos na Liga Betclic Masculina. '
           'Os dragões ganharam três dos quatro períodos e fizeram 8 roubos de bola, contra nenhum do Sporting.'),
     corpo=[
@@ -388,14 +387,17 @@ NOTICIAS = [dict(
             'No dérbi do distrito de Aveiro, a Ovarense ganhou por 105-71, com um 3.º período de 32-12. '
             'A equipa de Ovar fez 30 assistências e ganhou os ressaltos por 53-33. Leon Ayres marcou 16 pontos, Render Woods fez 10 assistências e Jonathan Silva somou 9 pontos, 6 ressaltos e 5 assistências. '
             'No Esgueira, que continua sem vitórias, Zion Young marcou 24 pontos.',
-            'Em Guimarães, o Vitória SC perdeu com o Queluz por 79-90. O CD Póvoa × UD Oliveirense, que começou às 21:00, entra nesta página assim que a FPB publicar o resultado.']),
+            'Em Guimarães, o Vitória SC perdeu com o Queluz por 79-90.']),
+        ('CD Póvoa 68-81 UD Oliveirense', [
+            'Na Póvoa de Varzim, a UD Oliveirense ganhou por 81-68 e passou o CD Póvoa na classificação. Os visitantes venceram os três primeiros períodos e chegaram a ter 21 pontos de vantagem (45-66) antes de um último período de 23-15 dos poveiros.',
+            'A Oliveirense dominou os ressaltos (53-33) e acertou 90% dos lances livres, contra 43% do CD Póvoa. Prentiss Nixon foi o melhor marcador do jogo, com 18 pontos, e Cândido Sá apanhou 8 ressaltos. No CD Póvoa, Matic Lamut fez 16 pontos e Betinho Gomes 7 ressaltos. Estiveram 573 espectadores no pavilhão.']),
         ('Proliga e CN1', [
             'Na Proliga, o Maia Basket ganhou à Académica por 92-77, o Basquete Barcelos bateu o Sampaense por 78-67 e o Galitos venceu em Santo André o BSA por 81-77. '
             'No Porto, o SC Vasco da Gama perdeu com o líder Sangalhos por 82-98.',
             'Na CN1, o SC Beira-Mar ganhou em Nogueira da Maia ao Juvemaia por 78-66, no jogo entre os dois primeiros da Série B. '
-            'O Académico FC venceu a AD Sanjoanense por 90-82 e o Club 5Basket Gondomar ganhou ao FAC por 71-66.']),
+            'O Académico FC venceu a AD Sanjoanense por 90-82, o FC Gaia ganhou em Valbom ao FIDES por 76-66 e o Club 5Basket Gondomar bateu o FAC por 71-66.']),
         ('2.ª Divisão e senhoras', [
-            'Na 2.ª Divisão, o BC Valença ganhou ao SC Muya por 76-61 e o ACR Vale Cambra venceu o Febres por 74-70. O FC Porto B perdeu em Coimbra (59-73). '
+            'Na 2.ª Divisão, o BC Valença ganhou ao SC Muya por 76-61, o GDB Leça venceu o BC Limiense por 93-36 e o ACR Vale Cambra bateu o Febres por 74-70. O FC Porto B perdeu em Coimbra (59-73). '
             'Na sexta-feira, o Naval, que eliminou o CD José Régio da Taça, ganhou por 77-73 no campo do Campinho, que ainda não tinha perdido.',
             'Nas senhoras, o CLIP ganhou em casa do Maia Basket por 82-31 e continua só com vitórias na 1.ª Divisão. '
             'O SC Coimbrões perdeu com o GDRAR (76-85) na Liga Betclic e o CPN B venceu o GDAS por 77-30 na 2.ª Divisão.']),
