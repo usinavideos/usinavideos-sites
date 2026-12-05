@@ -97,7 +97,7 @@ p = dict(
     loc_txt='Numa zona residencial tranquila de Folgosa, na Maia, rodeada de campos, com restaurantes, espaços verdes e acesso rápido às autoestradas, à cidade da Maia, ao Porto e ao aeroporto.',
     maps='Folgosa, Maia', geo=(41.2501658, -8.5456088),
     legal='Informação sujeita a confirmação; áreas e características segundo a ficha CENTURY 21 (Ref. C0554-00003). Localização no mapa aproximada. Certificado energético B-. As sugestões de decoração são imagens geradas com IA: o mobiliário não está incluído.',
-    video=None, video_file=None, tour=None, masc=False,
+    video='MqBnFBVqqEM', video_img='ff-20', video_h2='A moradia em vídeo, piso a piso', video_top=True, video_file=None, tour=None, masc=False,
 )
 
 
