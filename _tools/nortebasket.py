@@ -323,12 +323,14 @@ SEMANA_1DEZ = dict(titulo='Resultados da semana · equipas do Norte', quando='Te
                     ('Gafanha Rascunhos Urbano', 72, 'FC Gaia', 103), ('GDAS Basket', 86, 'AD Sanjoanense', 75),
                     ('Esgueira Aveiro (F)', 73, 'CAB Madeira (F)', 106), ('Sanjoanense (F)', 59, 'União Sportiva (F)', 88), ('Beira-Mar (F)', 60, 'CBP (F)', 38)])
 
-SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · atualizado às 19:45 · equipa da casa à esquerda',
+SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · atualizado às 22:30 · equipa da casa à esquerda',
              fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11440/'),
-             jogos=[('Sporting CP', 83, 'FC Porto', 90), ('Ovarense GAVEX', 105, 'Esgueira Aveiro OLI', 71), ('Vitória SC', 79, 'Queluz', 90),
-                    ('Maia Basket', 92, 'Académica', 74), ('AD Sanjoanense', 82, 'Académico FC', 90), ('Club 5Basket Gondomar', 71, 'FAC', 66),
-                    ('SC Conimbricense', 73, 'FC Porto B', 59), ('Campinho', 73, 'Naval', 77),
-                    ('SC Coimbrões (F)', 76, 'GDRAR (F)', 85), ('Boa Viagem (F)', 66, 'SC Coimbrões B (F)', 58)])
+             jogos=[('Sporting CP', 83, 'FC Porto', 90), ('SC Braga', 82, 'SL Benfica', 103), ('Ovarense GAVEX', 105, 'Esgueira Aveiro OLI', 71),
+                    ('Vitória SC', 79, 'Queluz', 90), ('Maia Basket', 92, 'Académica', 77), ('SC Vasco da Gama', 82, 'Sangalhos', 98),
+                    ('BSA-GALP', 77, 'Galitos HELIFLEX', 81), ('Basquete Barcelos', 78, 'Sampaense', 67), ('Juvemaia', 66, 'SC Beira-Mar', 78),
+                    ('AD Sanjoanense', 82, 'Académico FC', 90), ('Club 5Basket Gondomar', 71, 'FAC', 66), ('Gafanha', 62, 'Olivais FC', 92),
+                    ('SC Muya', 61, 'BC Valença', 76), ('ACR Vale Cambra', 74, 'Febres', 70), ('SC Conimbricense', 73, 'FC Porto B', 59), ('Campinho', 73, 'Naval', 77),
+                    ('SC Coimbrões (F)', 76, 'GDRAR (F)', 85), ('Maia Basket (F)', 31, 'CLIP Teams (F)', 82), ('CPN B (F)', 77, 'GDAS Basket (F)', 30)])
 
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
@@ -368,24 +370,38 @@ NOTICIAS = [dict(
     data='2026-12-05', data_txt='5 dez. 2026',
     etiqueta='Resultados · sábado, 5 dez.',
     titulo='FC Porto ganha ao Sporting em Lisboa e segura a liderança da Liga Betclic',
-    resumo='O FC Porto venceu o Sporting por 90-83 no Pavilhão João Rocha, a Ovarense goleou o Esgueira no dérbi de Aveiro e o Maia Basket ganhou na Proliga.',
+    resumo='O FC Porto venceu o Sporting por 90-83 no Pavilhão João Rocha, o Benfica ganhou em Braga e a Ovarense passou os 100 pontos no dérbi com o Esgueira. Estatísticas e destaques da FPB.',
     lead=('O FC Porto venceu o Sporting CP por 90-83, este sábado, no Pavilhão João Rocha, em Lisboa, e somou a 8.ª vitória em 9 jogos na Liga Betclic Masculina. '
-          'No mesmo dia, a Ovarense ganhou o dérbi do distrito de Aveiro ao Esgueira por 105-71 e o Maia Basket bateu a Académica por 92-74 na Proliga.'),
+          'Os dragões ganharam três dos quatro períodos e fizeram 8 roubos de bola, contra nenhum do Sporting.'),
     corpo=[
-        ('Liga Betclic', [
-            'O FC Porto foi a Lisboa vencer um dos candidatos ao título e continua no topo da classificação. '
-            'Em Ovar, a Ovarense passou a barreira dos 100 pontos frente ao Esgueira, que continua sem vitórias.',
-            'Em Guimarães, o Vitória SC perdeu com o Queluz por 79-90. Os jogos SC Braga × SL Benfica e CD Póvoa × UD Oliveirense, que acabam mais tarde, entram nesta página assim que a FPB publicar os resultados.']),
-        ('Proliga, CN1 e 2.ª Divisão', [
-            'Na Proliga, o Maia Basket ganhou em casa à Académica por 92-74. '
-            'Na CN1, o Académico FC venceu em São João da Madeira a AD Sanjoanense por 90-82 e o Club 5Basket Gondomar ganhou ao FAC por 71-66.',
-            'Na 2.ª Divisão, o FC Porto B perdeu em Coimbra com o SC Conimbricense (59-73). '
-            'Na sexta-feira, o Naval, que eliminou o CD José Régio da Taça, ganhou em Albergaria-a-Velha ao Campinho, que ainda não tinha perdido, por 77-73.']),
-        ('Nas senhoras', [
-            'Na Liga Betclic Feminina, o SC Coimbrões perdeu em Gaia com o GDRAR por 76-85 e continua à procura da primeira vitória.']),
+        ('Sporting 83-90 FC Porto', [
+            'O FC Porto entrou melhor (14-20 no 1.º período) e foi para o intervalo a ganhar por 41-35. '
+            'O Sporting reagiu no 3.º período (27-23) e aproximou-se para 62-64, mas os portistas fecharam o jogo com um último período de 26-21.',
+            'Miguel Queiroz foi o melhor do FC Porto, com 18 pontos, 5 ressaltos e 4 assistências (25 de valorização). Thomas Bropleh fez 4 assistências e Tanner Omlid 3 roubos de bola. '
+            'No Sporting, Francisco Amarante marcou 22 pontos e Javian Davis fez 17 pontos e 11 ressaltos.',
+            'Os números explicam o resultado: o FC Porto lançou melhor de dois (55% contra 44%) e de três (37% contra 33%), fez mais assistências (19 contra 15) e perdeu menos bolas (8 contra 13). '
+            'O Sporting ganhou nos ressaltos, por 46-35. Estiveram 550 espectadores no pavilhão.']),
+        ('SC Braga 82-103 SL Benfica', [
+            'Na AMCO Arena, o Benfica construiu a vitória logo no 1.º período (20-33) e ganhou por 103-82. '
+            'Abou Gakou fez 22 pontos e 7 ressaltos pelo SC Braga; Aaron Broussard também marcou 22 pelo Benfica e Eugene Crandall IV fez 7 assistências e 6 roubos de bola. O Benfica fez 17 roubos de bola.']),
+        ('Ovarense 105-71 Esgueira', [
+            'No dérbi do distrito de Aveiro, a Ovarense ganhou por 105-71, com um 3.º período de 32-12. '
+            'A equipa de Ovar fez 30 assistências e ganhou os ressaltos por 53-33. Leon Ayres marcou 16 pontos, Render Woods fez 10 assistências e Jonathan Silva somou 9 pontos, 6 ressaltos e 5 assistências. '
+            'No Esgueira, que continua sem vitórias, Zion Young marcou 24 pontos.',
+            'Em Guimarães, o Vitória SC perdeu com o Queluz por 79-90. O CD Póvoa × UD Oliveirense, que começou às 21:00, entra nesta página assim que a FPB publicar o resultado.']),
+        ('Proliga e CN1', [
+            'Na Proliga, o Maia Basket ganhou à Académica por 92-77, o Basquete Barcelos bateu o Sampaense por 78-67 e o Galitos venceu em Santo André o BSA por 81-77. '
+            'No Porto, o SC Vasco da Gama perdeu com o líder Sangalhos por 82-98.',
+            'Na CN1, o SC Beira-Mar ganhou em Nogueira da Maia ao Juvemaia por 78-66, no jogo entre os dois primeiros da Série B. '
+            'O Académico FC venceu a AD Sanjoanense por 90-82 e o Club 5Basket Gondomar ganhou ao FAC por 71-66.']),
+        ('2.ª Divisão e senhoras', [
+            'Na 2.ª Divisão, o BC Valença ganhou ao SC Muya por 76-61 e o ACR Vale Cambra venceu o Febres por 74-70. O FC Porto B perdeu em Coimbra (59-73). '
+            'Na sexta-feira, o Naval, que eliminou o CD José Régio da Taça, ganhou por 77-73 no campo do Campinho, que ainda não tinha perdido.',
+            'Nas senhoras, o CLIP ganhou em casa do Maia Basket por 82-31 e continua só com vitórias na 1.ª Divisão. '
+            'O SC Coimbrões perdeu com o GDRAR (76-85) na Liga Betclic e o CPN B venceu o GDAS por 77-30 na 2.ª Divisão.']),
     ],
-    proximo=('Domingo há mais: Basquete Barcelos × Sanjoanense (Liga Betclic F, 15:30), CD Póvoa × CPN (1.ª Div. F, 18:45) '
-             'e UAA Aroso × CD José Régio (2.ª Div., 20:30). Resultados da FPB.'),
+    proximo=('Domingo: Basquete Barcelos × Sanjoanense (Liga Betclic F, 15:30), CD Póvoa × CPN (1.ª Div. F, 18:45) '
+             'e UAA Aroso × CD José Régio (2.ª Div., 20:30). Estatísticas e resultados: fichas de jogo da FPB.'),
     resultados=SAB_5DEZ,
 ), dict(
     slug='fim-de-semana-5-6-dezembro',
