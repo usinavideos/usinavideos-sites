@@ -365,6 +365,27 @@ NOTICIAS = [dict(
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
 ), dict(
+    slug='natal-solidario-barcelos-braga',
+    data='2026-12-07', data_txt='7 dez. 2026',
+    etiqueta='Basquetebol solidário · Natal',
+    titulo='Natal solidário do basquetebol começa no Norte, com Barcelos e o SC Braga',
+    resumo='O Basquete Barcelos Gil Vicente fez uma «Chuva de Peluches» no jogo com a Sanjoanense e as equipas do SC Braga juntaram-se à recolha do Banco Alimentar.',
+    lead=('A onda solidária de Natal do basquetebol português começou no Norte. '
+          'A FPB destacou as primeiras iniciativas de clubes e associações, com Barcelos e Braga à cabeça, numa lista que vai atualizar até ao Natal.'),
+    corpo=[
+        ('Peluches em Barcelos', [
+            'O Basquete Barcelos Gil Vicente recuperou uma iniciativa da época passada e fez uma «Chuva de Peluches» no pavilhão, no jogo com a Sanjoanense, que também se associou à causa. '
+            'Os peluches vão ser entregues a uma IPSS local.']),
+        ('Braga com o Banco Alimentar', [
+            'As várias equipas de basquetebol do SC Braga juntaram-se numa campanha de apoio à recolha de bens essenciais do Banco Alimentar, na cidade.']),
+        ('O seu clube também tem uma ação de Natal?', [
+            'O Norte Basket quer divulgar as iniciativas solidárias dos clubes do Norte, da formação aos seniores. '
+            'Envie fotos e informação pelo WhatsApp +351 912 988 971 ou para freireneto@me.com.']),
+    ],
+    insta=[('https://www.instagram.com/p/Dgpg8fvDRzW/', 'Federação Portuguesa de Basquetebol (@fpbasquetebol)'),
+           ('https://www.instagram.com/p/DgnDugQiDZT/', 'SC Braga Modalidades (@scbragamodalidades)')],
+    proximo='A FPB vai continuar a atualizar a lista de iniciativas solidárias de clubes e associações até ao Natal. Fonte: FPB.'
+), dict(
     slug='sabado-5-dezembro-porto-vence-sporting',
     data='2026-12-05', data_txt='5 dez. 2026',
     etiqueta='Resultados · sábado, 5 dez.',
@@ -1034,6 +1055,7 @@ def noticia(n):
 {('<h2>Os lances</h2><div class="lances">' + ''.join(f'<figure><video controls playsinline preload="none" poster="{u}.jpg" width="720" height="1280"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)} · Vídeo: Usina Vídeos</figcaption></figure>' for u, t in n['lances']) + '</div>') if n.get('lances') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
 {('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>') if n.get('fotos') else ''}
+{('<h2>Nas redes</h2>' + ''.join(f'<blockquote class="instagram-media" data-instgrm-permalink="{u}" data-instgrm-version="14" style="max-width:540px;width:100%;margin:16px auto"><a href="{u}">Ver no Instagram: {e(t)}</a></blockquote>' for u, t in n['insta']) + '<script async src="https://www.instagram.com/embed.js"></script>') if n.get('insta') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
 {partilha(n['titulo'], url)}
 <div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
