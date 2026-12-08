@@ -39,6 +39,12 @@ EXTRA_CSS = """
 @media (max-width:700px){.ba2{grid-template-columns:1fr}}
 .lvid{position:relative;aspect-ratio:9/16;max-height:560px;background:#000;border-radius:6px;overflow:hidden}.lvid video{width:100%;height:100%;object-fit:cover;display:block}
 .vids.n2{grid-template-columns:repeat(2,minmax(0,320px));justify-content:start}
+.dark .ideias b{color:var(--carvao)}.dark h3{color:#fff}
+.mock{background:#fff;border:2px solid var(--carvao);border-radius:10px;overflow:hidden;max-width:420px;width:100%;justify-self:end}
+.mock .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:var(--carvao);color:#fff;font-size:13px;font-weight:700}.mock .bar i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5}.mock .bar span{margin-left:8px}
+.mock img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.mk{padding:12px 16px;border-top:1px solid #E6E1DA}.mk small{display:block;font-size:12px;color:var(--cinza)}.mk b{font-size:16px}.mk.y{background:#F6E7B9}.mk.s{background:var(--carvao);color:#fff}.mk.s small{color:#ddd}
+@media (max-width:860px){.mock{justify-self:start}}
 .diag{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}.diag div{background:#fff;border-radius:6px;padding:20px}.diag b{display:block;font-size:34px;line-height:1}.diag span{display:block;margin-top:8px;font-size:15px;color:#4A4543}
 @media (max-width:860px){.diag{grid-template-columns:1fr 1fr}}
 """
@@ -80,12 +86,21 @@ PATRO = [('Visibilidade', 'Logótipos que se veem', 'Cartão dos patrocinadores 
          ('Cidade', 'A Figueira volta ao basquetebol', 'Os vídeos levam o pavilhão Joaquim de Carvalho às redes e trazem público aos jogos.'),
          ('Atletas', 'Jogadores com montra', 'Melhores momentos e retratos que os atletas partilham e que valorizam o projeto.')]
 
-OPC = [('Página do Naval Basket', '50€ + IVA', 'Plantel, calendário, resultados, vídeos e patrocinadores numa página própria. Preço sugerido 100€.'),
+OPC = [('Página do Naval Basket', '50€ + IVA', 'Resultados, próximos jogos, vídeos, notícias e opinião numa página própria, atualizada por nós. Veja abaixo.'),
        ('Entrevistas extra', '+20€ cada', 'Mais um jogador ou o treinador depois do jogo, com legendas em português e inglês.'),
        ('Anúncios', '25€ por semana', 'Para encher o pavilhão nos jogos grandes. Pagos por vós diretamente à Meta.'),
-       ('Patrocinador dos vídeos', '50€ / mês', 'Um patrocinador dá o nome aos melhores momentos («apresentado por…»). Pago pelo patrocinador, não pelo clube.'),
        ('Formação', 'Mais tarde', 'Quando avançarem as camadas jovens, com autorização dos pais para imagens de menores.')]
 
+NIVEIS = [('Todos os patrocinadores', 'Incluído', 'Cartão com os logótipos no fim de cada vídeo e um carrossel mensal só para eles.'),
+         ('Patrocinador principal', '50€ / mês', 'Assinatura em todos os vídeos («apresentado por…») e indicação nos Reels, carrosséis e publicações. Um por época.'),
+         ('Patrocinador de rubrica', '25€ / mês', 'Dá o nome a uma rubrica: melhores momentos, jogador do mês, cesto da semana ou análise do treinador.'),
+         ('Quem paga', 'O patrocinador', 'Estes valores são pagos pelos patrocinadores, não pelo clube. Ajudamos a apresentar a ideia a quem vale a pena.')]
+PAG = ['Resultado do último jogo e próximo jogo, com hora e pavilhão',
+       'Melhores momentos, Reels e entrevistas em vídeo',
+       'Notícias de cada jornada e da Taça de Portugal',
+       'Opinião: a análise do treinador e crónicas da época',
+       'Plantel com perfis dos jogadores e classificação',
+       'Patrocinadores com logótipo e ligação para o site de cada um']
 PEDIR = ['Acesso ao Instagram @navalbasket e à página de Facebook (ou adicionar a Usina como colaboradora)',
          'Os logótipos dos patrocinadores em boa qualidade',
          'O plantel com números e posições, e quem é o contacto do clube para cada jogo',
@@ -104,6 +119,7 @@ def build():
     feito = ''.join(f'<div><figure><img src="{IMG}{im}" alt="{e(t)}, CD José Régio × Naval" loading="lazy"></figure><h3>{e(t)}</h3><p>{e(d)}</p></div>' for im, t, d in FEITO)
     diag = ''.join(f'<div><b>{e(n)}</b><span>{e(t)}</span></div>' for n, t in DIAG)
     acoes = ''.join(f'<div class="shot"><img src="{im}" alt="" loading="lazy"><div><h3>{e(n)}</h3><div class="pr">{e(p)}</div><div class="tb">{e(tb)}</div></div><ul>{li(items)}</ul></div>' for im, n, p, tb, items in ACOES)
+    niveis = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in NIVEIS)
     patro = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in PATRO)
     opc = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in OPC)
     prox = ''.join(f'<div class="step"><h3>{e(t)}</h3><p><b>{e(j)}</b><br>{e(l)}</p></div>' for t, j, l in PROX)
@@ -132,7 +148,7 @@ def build():
 <body>
 <nav class="nav" aria-label="Menu">
   <a href="/" aria-label="Usina Vídeos, início"><img src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="#feito">Já filmámos</a><a href="#hoje">Hoje</a><a href="#plano">A proposta</a><a href="#patrocinadores">Patrocinadores</a></div>
+  <div class="links"><a href="#feito">Já filmámos</a><a href="#hoje">Hoje</a><a href="#plano">A proposta</a><a href="#patrocinadores">Patrocinadores</a><a href="#pagina">A página</a></div>
   <a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar a proposta</a>
 </nav>
 
@@ -193,7 +209,25 @@ def build():
 <section id="patrocinadores" class="dark">
   <div class="wrap"><p class="kick">Para os patrocinadores</p><h2 class="h2 wide">Quem apoia o Naval passa a aparecer.</h2>
     <p class="lead">Os cartazes de jogo já mostram cerca de 15 apoios. Com vídeo e relatório mensal, cada patrocinador vê onde aparece e quantas pessoas o viram.</p>
-    <div class="ideias">{patro}</div></div>
+    <div class="ideias">{patro}</div>
+    <h3 style="margin:48px 0 0;font-size:clamp(22px,2.6vw,30px)">Patrocínio dos conteúdos</h3>
+    <p class="lead">Os vídeos e as publicações podem levar a assinatura de um patrocinador. É receita nova para o clube, sem custo para ele.</p>
+    <div class="ideias">{niveis}</div></div>
+</section>
+<section id="pagina">
+  <div class="wrap dep">
+    <div><p class="kick">Opcional · A página do Naval Basket</p><h2 class="h2 wide">Tudo o que acontece, num só endereço.</h2>
+      <p class="lead">Uma página própria, ao estilo de um blog, com os conteúdos que fazemos todos os meses. Serve para os adeptos, para os atletas e para mostrar aos patrocinadores.</p>
+      <ul>{li(PAG)}</ul>
+      <p class="note">Criação por 50€ + IVA (preço sugerido 100€). Enquanto trabalharmos juntos, as atualizações estão incluídas na gestão mensal.</p></div>
+    <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Naval Basket</span></div>
+      <div class="mk"><small>Último jogo · CN2</small><b>Campinho 73-77 Naval</b></div>
+      <div class="mk y"><small>Próximo jogo · Sáb 13 dez · 15h00</small><b>Naval × Atómicos</b></div>
+      <img src="{IMG}taca-naval-43-t.jpg" alt="">
+      <div class="mk"><small>Notícia</small><b>Naval vence em Vila do Conde e segue na Taça</b></div>
+      <div class="mk"><small>Opinião · Jorge Dias</small><b>«O que mudou desde o FC Porto B»</b></div>
+      <div class="mk s"><small>Melhores momentos apresentados por</small><b>O seu patrocinador</b></div></div>
+  </div>
 </section>
 
 <section style="background:#fff">
