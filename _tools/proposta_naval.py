@@ -4,7 +4,7 @@
 Mesmo visual das propostas do Tiago e do Celso (proposta_v2.CSS). Gera /proposta/naval-basket/ (noindex).
 Uso: python3 _tools/proposta_naval.py && python3 _tools/tracking.py proposta/naval-basket/index.html
 Dados: FPB (resultados 2026/27), Instagram @navalbasket e @remo_naval, navalremo.pt (consultados a 8/12/2026).
-Preço definido pelo Freire: 200 €/mês + IVA, tudo incluído.
+Preço definido pelo Freire: 250 €/mês + IVA, tudo incluído (página no Norte Basket incluída). Dezembro 125 €.
 """
 import html, os, sys
 import urllib.parse as up
@@ -19,7 +19,7 @@ WA = 'https://wa.me/351912988971?text=' + up.quote('Olá Freire, vi a proposta p
 IMG = '/cdjregio/img/'
 HERO = IMG + 'taca-naval-24.jpg'
 VID = '/nortebasket/video/'
-PRECO = 200
+PRECO = 250
 TAB_GESTAO, TAB_JOGO = 100, 60
 
 EXTRA_CSS = """
@@ -86,8 +86,7 @@ PATRO = [('Visibilidade', 'Logótipos que se veem', 'Cartão dos patrocinadores 
          ('Cidade', 'A Figueira volta ao basquetebol', 'Os vídeos levam o pavilhão Joaquim de Carvalho às redes e trazem público aos jogos.'),
          ('Atletas', 'Jogadores com montra', 'Melhores momentos e retratos que os atletas partilham e que valorizam o projeto.')]
 
-OPC = [('Página do Naval Basket', '50€ + IVA', 'Resultados, próximos jogos, vídeos, notícias e opinião numa página própria, atualizada por nós. Veja abaixo.'),
-       ('Entrevistas extra', '+20€ cada', 'Mais um jogador ou o treinador depois do jogo, com legendas em português e inglês.'),
+OPC = [('Entrevistas extra', '+20€ cada', 'Mais um jogador ou o treinador depois do jogo, com legendas em português e inglês.'),
        ('Anúncios', '25€ por semana', 'Para encher o pavilhão nos jogos grandes. Pagos por vós diretamente à Meta.'),
        ('Formação', 'Mais tarde', 'Quando avançarem as camadas jovens, com autorização dos pais para imagens de menores.')]
 
@@ -107,7 +106,7 @@ PEDIR = ['Acesso ao Instagram @navalbasket e à página de Facebook (ou adiciona
          'A confirmação até sexta-feira, 12 de dezembro, para filmarmos já o jogo de sábado',
          'Autorização do pavilhão para filmar, quando for preciso']
 
-PROX = [('Sábado, 13 dez · 15h00', 'Naval × Atómicos', 'Arranque: jogo, perfil de jogador e análise com o Jorge Dias, na Escola Secundária Joaquim de Carvalho. Dezembro fica por 100€ + IVA.'),
+PROX = [('Sábado, 13 dez · 15h00', 'Naval × Atómicos', 'Arranque: jogo, perfil de jogador e análise com o Jorge Dias, na Escola Secundária Joaquim de Carvalho. Dezembro fica por 125€ + IVA.'),
         ('Domingo, 17 jan · 17h00', 'Naval × FC Porto B', 'A desforra da única derrota na CN2, em casa.')]
 
 
@@ -127,7 +126,7 @@ def build():
     vids = ''.join(f'<figure><div class="lvid"><video src="{VID}{v}" poster="{VID}{p}" controls preload="none" playsinline></video></div><figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>'
                    for v, p, t, d in [('taca-cdjr-naval-lance1-1080.mp4', 'taca-cdjr-naval-lance1.jpg', 'Lance do jogo', 'Taça de Portugal · edição Usina'),
                                       ('taca-cdjr-naval-lance2-1080.mp4', 'taca-cdjr-naval-lance2.jpg', 'Outro lance', 'Pronto para Reel e YouTube Shorts')])
-    tabela = TAB_GESTAO + 2 * TAB_JOGO + 160
+    tabela = TAB_GESTAO + 2 * TAB_JOGO + 160 + 100
     return f"""<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -159,7 +158,7 @@ def build():
     <div class="copy">
       <p class="para">Proposta para a AD Naval Remo · Basquetebol sénior</p>
       <h1 class="wide">A Naval voltou ao campo. Agora, a Figueira vai ver.</h1>
-      <p class="in">Filmamos 2 jogos por mês, um em casa e um fora, fazemos 1 perfil de jogador e 1 análise com o treinador, transformamos tudo em Reels e vídeos para o YouTube e tratamos do Instagram e do Facebook do Naval Basket. Tudo incluído, deslocações também, por {PRECO}€ + IVA por mês.</p>
+      <p class="in">Filmamos 2 jogos por mês, um em casa e um fora, fazemos 1 perfil de jogador e 1 análise com o treinador, transformamos tudo em Reels e vídeos para o YouTube e tratamos do Instagram, do Facebook e de uma página do Naval Basket. Tudo incluído, deslocações também, por {PRECO}€ + IVA por mês.</p>
       <div class="acts"><a class="btn btn-y" href="#plano">Ver a proposta</a><a class="btn btn-line" href="#feito">Ver o que já filmámos</a></div>
       <p class="sub">Uma equipa nova, 7 vitórias em 8 jogos na CN2 e duas eliminatórias da Taça ganhas. Merece ser vista.</p>
     </div>
@@ -198,10 +197,11 @@ def build():
       <tr><td>1 perfil de jogador e 1 análise com o treinador <small style="color:var(--cinza)">(2 × 80€)</small></td><td>160€ / mês</td></tr>
       <tr><td>Deslocações à Figueira da Foz e aos jogos fora</td><td>à parte</td></tr>
       <tr><td>Reels, canal de YouTube e relatório</td><td>incluídos</td></tr>
-      <tr><td>Dezembro: arranque a 13/12, com 1 jogo, perfil, análise e criação do canal</td><td>100€ + IVA</td></tr>
+      <tr><td>Página do Naval Basket no Norte Basket, criada e atualizada por nós</td><td>100€</td></tr>
+      <tr><td>Dezembro: arranque a 13/12, com 1 jogo, perfil, análise, canal e página</td><td>125€ + IVA</td></tr>
       <tr class="hl"><td>Naval Basket em campo</td><td>{PRECO}€ + IVA / mês, tudo incluído</td></tr>
 </tbody></table>
-    <p class="note">Valores acrescidos de IVA. Os conteúdos aumentam a visibilidade do clube e dos patrocinadores; não prometemos números de seguidores nem resultados comerciais.</p>
+    <p class="note">Para comparar: em Portugal, a gestão de redes sociais custa em média cerca de 250€ por mês só com publicações (Zaask), sem jogos filmados, vídeo nem deslocações. Valores acrescidos de IVA. Os conteúdos aumentam a visibilidade do clube e dos patrocinadores; não prometemos números de seguidores nem resultados comerciais.</p>
     <div class="more"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a></div>
   </div>
 </section>
@@ -216,10 +216,10 @@ def build():
 </section>
 <section id="pagina">
   <div class="wrap dep">
-    <div><p class="kick">Opcional · A página do Naval Basket</p><h2 class="h2 wide">Tudo o que acontece, num só endereço.</h2>
+    <div><p class="kick">Incluída · A página do Naval Basket</p><h2 class="h2 wide">Tudo o que acontece, num só endereço.</h2>
       <p class="lead">Uma página própria, ao estilo de um blog, com os conteúdos que fazemos todos os meses. Serve para os adeptos, para os atletas e para mostrar aos patrocinadores.</p>
       <ul>{li(PAG)}</ul>
-      <p class="note">Criação por 50€ + IVA (preço sugerido 100€). Enquanto trabalharmos juntos, as atualizações estão incluídas na gestão mensal.</p></div>
+      <p class="note">Incluída na proposta. Fica no Norte Basket, o nosso site de basquetebol, onde os jogos do Naval já são notícia, com um endereço próprio para partilhar.</p></div>
     <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Naval Basket</span></div>
       <div class="mk"><small>Último jogo · CN2</small><b>Campinho 73-77 Naval</b></div>
       <div class="mk y"><small>Próximo jogo · Sáb 13 dez · 15h00</small><b>Naval × Atómicos</b></div>
@@ -232,7 +232,7 @@ def build():
 
 <section style="background:#fff">
   <div class="wrap"><p class="kick">Opcionais</p><h2 class="h2 wide">Para quando fizer sentido.</h2>
-    <div class="ideias">{opc}</div></div>
+    <div class="ideias" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">{opc}</div></div>
 </section>
 
 <section id="trabalhos" class="dark">
