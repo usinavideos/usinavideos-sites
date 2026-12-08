@@ -53,15 +53,16 @@ DIAG = [('323', 'seguidores no @navalbasket, com 16 publicações'),
         ('15', 'patrocinadores nos cartazes, sem um espaço próprio')]
 
 ACOES = [
-    (IMG + 'taca-naval-21-t.jpg', '2 jogos filmados por mês', 'Incluídos', 'um em casa e outro fora · deslocações incluídas',
-     ['Câmara no pavilhão, na Figueira e nos jogos fora',
+    (IMG + 'taca-naval-21-t.jpg', '2 jogos filmados por mês', 'Incluídos', 'um em casa, na Figueira, e outro fora, no Norte · deslocações incluídas',
+     ['No jogo em casa gravamos também o perfil e a análise: tudo no mesmo dia',
+      'O jogo fora é escolhido entre os mais perto: Vale de Cambra, Paços de Brandão, Oliveira de Azeméis',
       'Vídeo de melhores momentos de cada jogo, com legendas e marcador',
       'Fotografias para o pós-jogo e para os patrocinadores']),
     (IMG + 'taca-naval-43-t.jpg', 'Reels e YouTube', 'Incluídos', '6 a 8 Reels por mês',
      ['3 a 4 Reels por jogo: cestos, jogador em destaque, ambiente e bancada',
       'Canal de YouTube do Naval Basket, criado e alimentado com os melhores momentos',
       'Partilha no Norte Basket, o site de basquetebol da Usina']),
-    (IMG + 'taca-naval-65-t.jpg', 'Perfil de jogador e análise', 'Incluídos', 'um de cada por mês',
+    (IMG + 'taca-naval-65-t.jpg', 'Perfil de jogador e análise', 'Incluídos', 'gravados no dia do jogo em casa',
      ['1 perfil de jogador por mês: entrevista, jogadas e retrato, em vídeo e carrossel',
       '1 vídeo de análise por mês com o treinador Jorge Dias: o jogo, a equipa, o que vem aí',
       'Conteúdo que os atletas partilham e que mostra o projeto por dentro']),
@@ -82,16 +83,17 @@ PATRO = [('Visibilidade', 'Logótipos que se veem', 'Cartão dos patrocinadores 
 OPC = [('Página do Naval Basket', '50€ + IVA', 'Plantel, calendário, resultados, vídeos e patrocinadores numa página própria. Preço sugerido 100€.'),
        ('Entrevistas extra', '+20€ cada', 'Mais um jogador ou o treinador depois do jogo, com legendas em português e inglês.'),
        ('Anúncios', '25€ por semana', 'Para encher o pavilhão nos jogos grandes. Pagos por vós diretamente à Meta.'),
+       ('Patrocinador dos vídeos', '50€ / mês', 'Um patrocinador dá o nome aos melhores momentos («apresentado por…»). Pago pelo patrocinador, não pelo clube.'),
        ('Formação', 'Mais tarde', 'Quando avançarem as camadas jovens, com autorização dos pais para imagens de menores.')]
 
 PEDIR = ['Acesso ao Instagram @navalbasket e à página de Facebook (ou adicionar a Usina como colaboradora)',
          'Os logótipos dos patrocinadores em boa qualidade',
          'O plantel com números e posições, e quem é o contacto do clube para cada jogo',
-         'A escolha dos 2 jogos por mês que querem filmados (sugerimos já os próximos)',
+         'A confirmação até sexta-feira, 12 de dezembro, para filmarmos já o jogo de sábado',
          'Autorização do pavilhão para filmar, quando for preciso']
 
-PROX = [('Sábado, 13 dez · 15h00', 'Naval × Atómicos', 'Escola Secundária Joaquim de Carvalho, Figueira da Foz'),
-        ('Sábado, 19 dez · 18h30', 'ACR Vale de Cambra × Naval', 'Pavilhão do ACR Vale de Cambra')]
+PROX = [('Sábado, 13 dez · 15h00', 'Naval × Atómicos', 'Arranque: jogo, perfil de jogador e análise com o Jorge Dias, na Escola Secundária Joaquim de Carvalho. Dezembro fica por 100€ + IVA.'),
+        ('Domingo, 17 jan · 17h00', 'Naval × FC Porto B', 'A desforra da única derrota na CN2, em casa.')]
 
 
 def li(xs):
@@ -141,7 +143,7 @@ def build():
     <div class="copy">
       <p class="para">Proposta para a AD Naval Remo · Basquetebol sénior</p>
       <h1 class="wide">A Naval voltou ao campo. Agora, a Figueira vai ver.</h1>
-      <p class="in">Filmamos 2 jogos por mês, fazemos 1 perfil de jogador e 1 análise com o treinador, transformamos tudo em Reels e vídeos para o YouTube e tratamos do Instagram e do Facebook do Naval Basket. Tudo incluído, deslocações também, por {PRECO}€ + IVA por mês.</p>
+      <p class="in">Filmamos 2 jogos por mês, um em casa e um fora, fazemos 1 perfil de jogador e 1 análise com o treinador, transformamos tudo em Reels e vídeos para o YouTube e tratamos do Instagram e do Facebook do Naval Basket. Tudo incluído, deslocações também, por {PRECO}€ + IVA por mês.</p>
       <div class="acts"><a class="btn btn-y" href="#plano">Ver a proposta</a><a class="btn btn-line" href="#feito">Ver o que já filmámos</a></div>
       <p class="sub">Uma equipa nova, 7 vitórias em 8 jogos na CN2 e duas eliminatórias da Taça ganhas. Merece ser vista.</p>
     </div>
@@ -171,7 +173,7 @@ def build():
       <div><p class="kick">A proposta · Naval Basket em campo</p><h2 class="h2 wide">Dois jogos, um jogador e o treinador, todos os meses.</h2>
         <p class="lead">Cada jogo filmado dá melhores momentos, Reels, fotografias e publicações para várias semanas. Todos os meses juntamos um perfil de jogador e uma análise com o treinador, a gestão das redes e o relatório para a direção e os patrocinadores.</p></div>
       <div class="price"><div class="tab">Preço de tabela <s>{tabela}€ + deslocações</s></div><b>{PRECO}€ <small>+ IVA / mês</small></b><span class="poup">Tudo incluído, com deslocações</span>
-        <p>Pagamento mensal, depois de cada mês de trabalho.</p></div>
+        <p>Pagamento no início de cada mês. Compromisso até ao fim da 1.ª fase (abril) e da 2.ª fase, se o Naval se apurar.</p></div>
     </div>
     <div class="shots">{acoes}</div>
     <table><thead><tr><th>Incluído</th><th>Preço de tabela</th></tr></thead><tbody>
@@ -180,6 +182,7 @@ def build():
       <tr><td>1 perfil de jogador e 1 análise com o treinador <small style="color:var(--cinza)">(2 × 80€)</small></td><td>160€ / mês</td></tr>
       <tr><td>Deslocações à Figueira da Foz e aos jogos fora</td><td>à parte</td></tr>
       <tr><td>Reels, canal de YouTube e relatório</td><td>incluídos</td></tr>
+      <tr><td>Dezembro: arranque a 13/12, com 1 jogo, perfil, análise e criação do canal</td><td>100€ + IVA</td></tr>
       <tr class="hl"><td>Naval Basket em campo</td><td>{PRECO}€ + IVA / mês, tudo incluído</td></tr>
 </tbody></table>
     <p class="note">Valores acrescidos de IVA. Os conteúdos aumentam a visibilidade do clube e dos patrocinadores; não prometemos números de seguidores nem resultados comerciais.</p>
@@ -207,14 +210,14 @@ def build():
 <section>
   <div class="wrap"><p class="kick">Como arrancamos</p><h2 class="h2 wide">Os próximos jogos já podem entrar.</h2>
     <div class="steps">{prox}
-      <div class="step"><h3>Depois</h3><p>Escolhemos convosco os 2 jogos de cada mês, em casa e fora.</p></div></div>
+      <div class="step"><h3>Depois</h3><p>A partir de fevereiro, 1 jogo em casa e 1 fora por mês, por exemplo Naval × Sanjoanense B (21/2) e GRIB × Naval (27/2). Datas acertadas convosco.</p></div></div>
     <div class="leads"><h3>O que precisamos do clube.</h3>
       <ul>{li(PEDIR)}</ul></div>
   </div>
 </section>
 
 <section class="cta">
-  <div class="wrap"><h2 class="h2 wide">Começamos já no próximo jogo?</h2>
+  <div class="wrap"><h2 class="h2 wide">Começamos já no sábado, 13 de dezembro?</h2>
     <p class="lead" style="color:var(--carvao)">Responda por WhatsApp ou e-mail. Valores válidos até {VALIDADE}.</p>
     <div class="row"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a><a class="btn btn-line" href="{CAL}" target="_blank" rel="noopener">Marcar uma conversa</a><a class="btn btn-line" href="mailto:freireneto@me.com">freireneto@me.com</a></div>
     <p class="on"><i></i>Freire Neto · Usina Vídeos · +351 912 988 971</p></div>
