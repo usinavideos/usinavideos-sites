@@ -66,7 +66,7 @@ p = dict(
     photos_intro=['ff-20', 'ff-34', 'ff-28'],
     ficha_h2='Quatro pisos, três quartos e um spa em casa',
     ficha_lead=['280 m² úteis e 310 m² de área bruta, com três quartos (um em suite) e três casas de banho. Construção de 2003, certificado energético B-.',
-                'Acabamentos em pedra e madeira, vidros duplos e estores elétricos. A escada para a cave tem cadeira elevatória.'],
+                'Acabamentos em pedra e madeira, vidros duplos e estores elétricos. A escada para a cave tem cadeira elevatória. A casa está em remodelação geral, com pintura completa e frigorífico e placa novos na cozinha.'],
     photos_ficha=['ff-24', 'ff-38', 'ff-47'],
     facts=[('Preço', '499 000 €'), ('Tipologia', 'T3 · 3 WC'), ('Área útil', '280 m²'), ('Área bruta', '310 m²'),
            ('Ano', '2003'), ('Cert. energético', 'B-'), ('Garagem', 'Sim'), ('Condomínio', 'Fechado'), ('Ref.', REF)],

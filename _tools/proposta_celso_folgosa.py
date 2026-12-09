@@ -67,7 +67,8 @@ IDEIAS = [('Para a loja', 'X imóveis por mês', 'Fotografia, vídeo e página p
 
 PEDIR = ['Uma fotografia sua em boa resolução para o cartão de contacto (a do seu perfil CENTURY 21 serve)',
          'Confirmar a garagem: o anúncio diz 2 lugares e o nosso texto dizia 3 carros',
-         'Se a piscina e o court de ténis são do condomínio e o valor do condomínio',
+         'O valor mensal do condomínio (o anúncio confirma piscina e ténis partilhados, mas não diz o valor)',
+         'Quando termina a remodelação (pintura, frigorífico e placa novos), para o dizermos na página',
          'Se o pedido de visita deve chegar por WhatsApp, por e-mail ou pelos dois',
          'Se quer ativar os anúncios (25 € por semana) e a partir de quando',
          'A aprovação do vídeo no YouTube, para o tornarmos público']
