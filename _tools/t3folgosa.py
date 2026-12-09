@@ -41,6 +41,7 @@ STAGING = [  # (antes, depois, nome)
     ('hb-05', 'hs-05', 'Sala'), ('hb-06', 'hs-06', 'Sala, lado da lareira'), ('hb-07', 'hs-07', 'Suite'),
     ('hb-02', 'hs-02', 'Quarto 2'), ('hb-03', 'hs-03', 'Quarto 3'), ('hb-04', 'hs-04', 'Quarto 3, como quarto de criança'),
     ('hb-01', 'hs-01', 'Pátio com pérgola e churrasqueira'),
+    ('hb-08', 'hs-08', 'Lavandaria, na cave'),
 ]
 
 ag = dict(nome='Celso Faria', curto='Celso', num=NUM, tel='+351 934 364 242', mail='celso.ffaria@century21.pt', foto='img/celso.jpg',

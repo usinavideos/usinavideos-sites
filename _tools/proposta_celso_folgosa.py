@@ -27,7 +27,7 @@ PAGINA, PAGINA_TABELA = 50, 100  # + IVA, preço para clientes / sugerido
 TRAFEGO_SEMANA = 25           # investimento em anúncios (pago à Meta), por semana
 GESTAO, GESTAO_TABELA = 50, 100  # divulgação e gestão mensal, 50% para clientes de vídeo-reportagem
 PACOTE = PAGINA
-STAGING_DIV, STAGING_N = 5, 9
+STAGING_DIV, STAGING_N = 5, 8
 
 FEITO = [('ff-01-t.jpg', 'A fachada', 'Fotografada ao fim da tarde, com sol'),
          ('ff-20-t.jpg', 'A sala', 'Ampla, com lareira e pedra polida'),
@@ -37,7 +37,7 @@ ACOES = [
     (IMG + 'ff-01-t.jpg', 'Vídeo e foto-reportagem', 'Já pago', f'{REPORTAGEM_PAGA}€ com IVA',
      ['60 fotografias editadas e vídeo da moradia de 2:40, já entregues',
       'Limpezas com IA identificadas e matrículas desfocadas',
-      'Bónus: 9 sugestões de decoração virtual da casa vazia']),
+      'Bónus: 8 sugestões de decoração virtual da casa vazia']),
     (IMG + 'ff-34-t.jpg', 'Site especial do imóvel', f'{PAGINA}€ + IVA', f'preço sugerido {PAGINA_TABELA}€ · para clientes',
      ['Página própria em usinavideos.pt/t3folgosa, com as 60 fotografias, ficha, mapa e o vídeo',
       'Caça-leads: pedido de visita que chega ao seu WhatsApp, com nome, telefone e melhor horário',
@@ -142,7 +142,7 @@ def build():
     <p class="lead">Fotografámos a moradia a 2 de dezembro, entre as 15h e as 17h. São 60 fotografias tratadas no Lightroom, a piscina e o lavabo limpos com IA (e identificados), as matrículas desfocadas e o vídeo completo da casa.</p>
     <div class="ims st">{feito}</div>
     <div class="ba2"><figure><img src="{IMG}hb-05-t.jpg" alt="Sala vazia, fotografia real" loading="lazy"><figcaption>Real</figcaption></figure><figure><img src="{IMG}hs-05-t.jpg" alt="Sala com sugestão de decoração gerada com IA" loading="lazy"><figcaption>Simulação · imagem gerada com IA · mobiliário não incluído</figcaption></figure></div>
-    <p class="note">A moradia está vazia. As 9 sugestões de decoração (salas, suite, quartos, pátio) ajudam quem visita a imaginar a casa habitada, sempre com a etiqueta de simulação.</p>
+    <p class="note">A moradia está vazia. As 8 sugestões de decoração (salas, suite, quartos, pátio e lavandaria) ajudam quem visita a imaginar a casa habitada, sempre com a etiqueta de simulação.</p>
     <div class="vids">{vid}</div>
   </div>
 </section>
