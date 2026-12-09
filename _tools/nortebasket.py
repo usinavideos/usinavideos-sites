@@ -384,6 +384,25 @@ NOTICIAS = [dict(
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
 ), dict(
+    slug='naval-harrison-montoya-player-story',
+    data='2026-12-09', data_txt='9 dez. 2026',
+    etiqueta='Naval · Entrevistas',
+    titulo='Harrison e Montoya: os americanos do Naval contam como chegaram a Portugal',
+    resumo='Harrison Oriakhi (#13) e Ryan Montoya (#11) falam da primeira época na Europa, da família do Naval e do caminho pelo Showcase da MatchBall em Delaware.',
+    lead=('Harrison Oriakhi, poste de Houston, e Ryan Montoya, base de Dallas, chegaram esta época ao Naval e já são peças importantes da equipa da Figueira da Foz. '
+          'Nos Player Stories produzidos pela Usina Vídeos para a MatchBall, contam como chegaram a Portugal e o que encontraram no clube.'),
+    corpo=[
+        ('Harrison Oriakhi, #13', [
+            'É a primeira época de Harrison fora dos Estados Unidos. «É uma nova oportunidade, posso crescer por mim», diz. O que mais o surpreendeu foi o ambiente: a equipa é «uma família» e os jogadores mais experientes ensinam-no todos os dias, «quer esteja a jogar bem ou mal».',
+            'Treinava em Dallas quando foi ao MatchBall Showcase, em Delaware. Foi aí que fez a ligação com a CYM Portugal e chegou ao Naval. No campo, é a força do Naval perto do cesto: ressaltos, afundanços e jogo de poste.']),
+        ('Ryan Montoya, #11', [
+            'Montoya descreve a experiência como «incrível», da casa aos treinos e à equipa, e diz que recomenda o caminho a outros jogadores. Também ele chegou ao Naval pelo MatchBall Showcase de Delaware.',
+            'É o base que organiza o jogo do Naval: interceções, assistências e contra-ataques, como o que acabou com uma bandeja de Harrison na Taça de Portugal, em Vila do Conde.']),
+    ],
+    videos=[('/nortebasket/video/matchball-player-story-harrison-naval', 'Harrison Oriakhi #13 · MatchBall Player Story · Produção: Usina Vídeos para a MatchBall'),
+            ('/nortebasket/video/matchball-player-story-montoya-naval', 'Ryan Montoya #11 · MatchBall Player Story · Produção: Usina Vídeos para a MatchBall')],
+    proximo='O Naval recebe o Atómicos Farmácia Sanal no domingo, 13 dez., às 15:00, na Figueira da Foz, para a 2.ª Divisão Masculina. É 3.º da Série 2, com 7 vitórias e 1 derrota. Vídeos: MatchBall (@matchballbasketball), com autorização.'
+), dict(
     slug='domingo-6-dezembro-resultados',
     data='2026-12-07', data_txt='7 dez. 2026',
     etiqueta='Resultados · fim de semana 5 a 7 dez.',
@@ -1104,6 +1123,7 @@ def noticia(n):
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 {('<div class="res">' + board(n['resultados']) + '</div>') if n.get('resultados') else ''}
+{('<h2>Os vídeos</h2>' + ''.join(f'<figure style="margin:0 0 24px"><video controls playsinline preload="none" poster="{u}.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;background:#000"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)}</figcaption></figure>' for u, t in n['videos'])) if n.get('videos') else ''}
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Os lances</h2><div class="lances">' + ''.join(f'<figure><video controls playsinline preload="none" poster="{u}.jpg" width="720" height="1280"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)} · Vídeo: Usina Vídeos</figcaption></figure>' for u, t in n['lances']) + '</div>') if n.get('lances') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
@@ -1118,7 +1138,7 @@ def noticia(n):
 </div></article>
 </main>
 """
-    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra, img=(('https://usinavideos.pt' + n['fotos'][0][0] + '.jpg') if n.get('fotos') else None)) + body + rede() + footer()
+    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra, img=(('https://usinavideos.pt' + n['fotos'][0][0] + '.jpg') if n.get('fotos') else (('https://usinavideos.pt' + n['videos'][0][0] + '.jpg') if n.get('videos') else None))) + body + rede() + footer()
 
 
 def galeria_completa():
