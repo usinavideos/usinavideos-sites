@@ -49,13 +49,10 @@ ACOES = [
       'Vídeo no YouTube com thumb, capítulos e os seus contactos, já carregado para aprovar']),
     (IMG + 'ff-13-t.jpg', 'Anúncios nas redes', f'{TRAFEGO_SEMANA}€', 'por semana · investimento em anúncios',
      ['Tráfego pago no Facebook e no Instagram, para famílias na Maia, no Porto e em Matosinhos',
+      'Oferta: montagem e acompanhamento das campanhas pela Usina, sem mensalidade',
       'Retargeting a quem viu o vídeo ou visitou a página',
       'Pago diretamente à Meta, sem margem da Usina: vê cada fatura',
       'Semana a semana: aumenta, pausa ou para quando quiser']),
-    (IMG + 'ff-14-t.jpg', 'Divulgação e gestão mensal', f'{GESTAO}€ + IVA', f'por mês · tabela {GESTAO_TABELA}€ · 50% para clientes de vídeo-reportagem',
-     ['Montagem e gestão das campanhas de tráfego pago, com ajustes semanais',
-      'Divulgação da moradia nas redes da Usina e nas suas, com os Reels',
-      'Relatório simples no fim de cada mês: visualizações, visitas e contactos']),
 ]
 
 CAPTA = [('Para quem procura moradia', 'Pedido de visita', 'Chega-lhe por WhatsApp com o nome, o telefone e o melhor horário. Sem intermediários.'),
@@ -72,7 +69,7 @@ PEDIR = ['O e-mail e uma fotografia sua para o cartão de contacto da página',
          'Confirmar a garagem: o anúncio diz 2 lugares e o nosso texto dizia 3 carros',
          'Se a piscina e o court de ténis são do condomínio e o valor do condomínio',
          'Se o pedido de visita deve chegar por WhatsApp, por e-mail ou pelos dois',
-         'Se quer ativar os anúncios (25 € por semana) e a gestão mensal, e a partir de quando',
+         'Se quer ativar os anúncios (25 € por semana) e a partir de quando',
          'A aprovação do vídeo no YouTube, para o tornarmos público']
 
 EXTRA_CSS = """
@@ -112,7 +109,7 @@ def build():
 <title>Proposta para Celso Faria · Moradia T3 em Folgosa · Usina Vídeos</title>
 <meta name="description" content="Proposta da Usina Vídeos para Celso Faria, CENTURY 21 Core: lançamento da moradia T3 em Folgosa, Maia, com site especial do imóvel, Reels e divulgação.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Proposta para Celso Faria · Usina Vídeos"><meta property="og:description" content="Site especial da moradia T3 em Folgosa, com caça-leads, por {PAGINA}€ + IVA. Reels de bónus.">
+<meta property="og:title" content="Proposta para Celso Faria · Usina Vídeos"><meta property="og:description" content="Proposta especial: site da moradia T3 em Folgosa por {PAGINA}€ + IVA e anúncios a {TRAFEGO_SEMANA}€ por semana. Reels de bónus.">
 <meta property="og:image" content="https://usinavideos.pt{HERO}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#211E1F">
 <link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
@@ -156,18 +153,18 @@ def build():
 <section id="plano" class="opt">
   <div class="wrap">
     <div class="opt-head">
-      <div><p class="kick">A proposta · T3 Folgosa</p><h2 class="h2 wide">Simples: o site da moradia, e o resto se quiser.</h2>
-        <p class="lead">A reportagem já está paga. O site especial do imóvel junta tudo numa página que capta contactos para si. Os anúncios e a gestão mensal são opcionais: entram quando fizer sentido.</p></div>
+      <div><p class="kick">Proposta especial · T3 Folgosa</p><h2 class="h2 wide">Duas coisas, e a moradia aparece.</h2>
+        <p class="lead">A reportagem já está paga. Agora, o site especial do imóvel, que capta contactos para si, e os anúncios no Facebook e no Instagram, semana a semana. A montagem e o acompanhamento das campanhas ficam por nossa conta.</p></div>
       <div class="price"><div class="tab">Preço sugerido <s>{PAGINA_TABELA}€</s></div><b>{PAGINA}€ <small>+ IVA</small></b><span class="poup">50% de desconto por ser cliente · Reels de bónus</span>
-        <p>Paga depois de aprovar o site. Sem mensalidade obrigatória.</p></div>
+        <p>+ anúncios a {TRAFEGO_SEMANA}€ por semana, quando quiser. Paga o site depois de o aprovar. Sem mensalidade.</p></div>
     </div>
     <div class="shots">{acoes}</div>
     <table><thead><tr><th>Serviço</th><th>Para si</th></tr></thead><tbody>
       <tr><td>Vídeo e foto-reportagem</td><td>Já pago ({REPORTAGEM_PAGA}€ com IVA)</td></tr>
       <tr class="hl"><td>Site especial do imóvel <small style="color:var(--cinza)">(sugerido {PAGINA_TABELA}€)</small></td><td>{PAGINA}€ + IVA</td></tr>
       <tr><td>Reels</td><td>Bónus</td></tr>
-      <tr><td>Investimento em anúncios <small style="color:var(--cinza)">(opcional, pago à Meta)</small></td><td>{TRAFEGO_SEMANA}€ por semana</td></tr>
-      <tr><td>Divulgação e gestão mensal <small style="color:var(--cinza)">(opcional, tabela {GESTAO_TABELA}€, 50% para clientes de vídeo-reportagem)</small></td><td>{GESTAO}€ + IVA por mês</td></tr>
+      <tr class="hl"><td>Anúncios no Facebook e no Instagram <small style="color:var(--cinza)">(pago à Meta)</small></td><td>{TRAFEGO_SEMANA}€ por semana</td></tr>
+      <tr><td>Montagem e acompanhamento das campanhas <small style="color:var(--cinza)">(tabela {GESTAO_TABELA}€ por mês)</small></td><td>Oferta</td></tr>
 </tbody></table>
     <p class="note">Valores acrescidos de IVA, exceto a reportagem, já paga com IVA incluído. O investimento em anúncios é pago por si diretamente à Meta, numa conta em seu nome, sem margem da Usina. Os anúncios geram contactos, sem promessas de venda.</p>
     <div class="more"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a></div>
@@ -207,7 +204,7 @@ def build():
       <div class="step"><h3>Aceita a proposta</h3><p>Por WhatsApp. Envia-nos o que falta da lista abaixo.</p></div>
       <div class="step"><h3>Aprova a página e o vídeo</h3><p>Vê a página privada e o vídeo no YouTube. Ajustamos o que pedir.</p></div>
       <div class="step"><h3>Publicamos</h3><p>Site público, vídeo público e Reels nas redes, com os contactos a chegar a si.</p></div>
-      <div class="step"><h3>Se quiser, aceleramos</h3><p>Anúncios semana a semana, com a nossa gestão mensal, quando fizer sentido para si.</p></div>
+      <div class="step"><h3>Ligamos os anúncios</h3><p>25 € por semana no Facebook e no Instagram, com a página como destino. Aumenta, pausa ou para quando quiser.</p></div>
     </div>
     <div class="leads"><h3>O que precisamos de si.</h3>
       <ul>{li(PEDIR)}</ul></div>
