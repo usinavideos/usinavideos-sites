@@ -43,8 +43,8 @@ STAGING = [  # (antes, depois, nome)
     ('hb-01', 'hs-01', 'Pátio com pérgola e churrasqueira'),
 ]
 
-ag = dict(nome='Celso Faria', curto='Celso', num=NUM, tel='+351 934 364 242', mail='',
-          site=FICHA, site_txt='Ver o anúncio no site CENTURY 21',
+ag = dict(nome='Celso Faria', curto='Celso', num=NUM, tel='+351 934 364 242', mail='celso.ffaria@century21.pt',
+          site='https://century21.pt/consultores/celso-ffaria', site_txt='century21.pt/consultores/celso-ffaria',
           role='Diretor Comercial · CENTURY 21 Core',
           assin='Celso Faria · Diretor Comercial · CENTURY 21 Core',
           brand='Celso <b>Faria</b>', base='t3folgosa', sig='Quanto vale a sua casa? Fale comigo.',
@@ -174,9 +174,6 @@ CSS = '''<style id="folgosa">.ba-sec{background:#19191A;color:#F2F0EB}.ba-tabs{d
 
 def build():
     s = m.build(p)
-    # sem e-mail do consultor (não confirmado) nem link de "todos os imóveis"
-    s = re.sub(r'\s*<p class="mail">.*?</p>', '', s, flags=re.S)
-    s = re.sub(r'\s*<a class="allprops".*?</a>', '', s, flags=re.S)
     # a apresentação desta moradia é só fotografia + home staging (sem drone nem vídeo)
     s = s.replace('foi apresentada com fotografia profissional, imagens de drone e vídeo-reportagem',
                   'foi apresentada com fotografia profissional e sugestões de decoração')

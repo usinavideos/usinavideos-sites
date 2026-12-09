@@ -65,7 +65,7 @@ IDEIAS = [('Para a loja', 'X imóveis por mês', 'Fotografia, vídeo e página p
           ('Autoridade', '«Viver na Maia»', 'Vídeos de zona com um consultor em cena: Folgosa, Castêlo, Águas Santas.'),
           ('Equipa', 'Podcast ou vídeo com consultores', 'O Diretor Comercial e a equipa em cena, a explicar o mercado.')]
 
-PEDIR = ['O e-mail e uma fotografia sua para o cartão de contacto da página',
+PEDIR = ['Uma fotografia sua em boa resolução para o cartão de contacto (a do seu perfil CENTURY 21 serve)',
          'Confirmar a garagem: o anúncio diz 2 lugares e o nosso texto dizia 3 carros',
          'Se a piscina e o court de ténis são do condomínio e o valor do condomínio',
          'Se o pedido de visita deve chegar por WhatsApp, por e-mail ou pelos dois',
