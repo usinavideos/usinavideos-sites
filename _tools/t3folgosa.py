@@ -43,7 +43,7 @@ STAGING = [  # (antes, depois, nome)
     ('hb-01', 'hs-01', 'Pátio com pérgola e churrasqueira'),
 ]
 
-ag = dict(nome='Celso Faria', curto='Celso', num=NUM, tel='+351 934 364 242', mail='celso.ffaria@century21.pt',
+ag = dict(nome='Celso Faria', curto='Celso', num=NUM, tel='+351 934 364 242', mail='celso.ffaria@century21.pt', foto='img/celso.jpg',
           site='https://century21.pt/consultores/celso-ffaria', site_txt='century21.pt/consultores/celso-ffaria',
           role='Diretor Comercial · CENTURY 21 Core',
           assin='Celso Faria · Diretor Comercial · CENTURY 21 Core',
