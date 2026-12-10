@@ -135,7 +135,7 @@ def build():
     </div>
   </div>
 </header>
-<div class="trust"><div class="wrap"><span><b>60 fotografias</b> editadas</span><span><b>Vídeo</b> de 2:40 e <b>Reel</b> de 39 s</span><span><b>9 simulações</b> de decoração</span><span><b>Maia e Leça</b> já filmados para a C21 Core</span><span><b>Desde 2002</b> a fazer reportagem</span></div></div>
+<div class="trust"><div class="wrap"><span><b>60 fotografias</b> editadas</span><span><b>Vídeo</b> de 2:40 e <b>Reel</b> de 39 s</span><span><b>{STAGING_N} simulações</b> de decoração</span><span><b>Maia e Leça</b> já filmados para a C21 Core</span><span><b>Desde 2002</b> a fazer reportagem</span></div></div>
 
 <section id="feito">
   <div class="wrap"><p class="kick">O que já está feito</p><h2 class="h2 wide">Uma tarde de sol, quatro pisos e um condomínio inteiro.</h2>
