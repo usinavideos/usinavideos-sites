@@ -82,28 +82,28 @@ FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 28 e 29 nov
 ]
 
 FPB_CN1 = 'https://www.fpb.pt/competicao/11442'
-ATUALIZADO = '8 dez. 2026'
-# Classificação CN1 Masculina 1.ª fase (FPB, após 6 jornadas): (equipa, J, V, D, PM, PS, PTS)
+ATUALIZADO = '10 dez. 2026'
+# Classificação CN1 Masculina 1.ª fase (FPB, 10 dez. 2026, após 8 jornadas): (equipa, J, V, D, PM, PS, PTS)
 CLASS = [
-    ('Série A', [('CBP–TEB', 7, 6, 1, 612, 475, 13), ('Club 5Basket Gondomar', 7, 5, 2, 570, 503, 12),
-                 ('Guifões SC', 7, 4, 3, 591, 533, 11), ('SC Vasco da Gama B', 7, 4, 3, 533, 550, 11),
-                 ('GDAS Basket / Forte Store', 7, 4, 3, 546, 464, 11), ('FAC – Crédito Agrícola', 7, 3, 4, 464, 479, 10),
-                 ('CB Viana NORTALUGA', 7, 2, 5, 468, 455, 9), ('AJCOD', 7, 0, 7, 335, 660, 7)]),
-    ('Série B', [('Juvemaia Mecprec', 7, 6, 1, 525, 515, 13), ('SC Beira-Mar', 7, 5, 2, 564, 488, 12),
-                 ('FC Gaia', 7, 5, 2, 557, 460, 12), ('Olivais FC', 6, 4, 2, 513, 469, 10),
-                 ('Académico FC', 7, 3, 4, 580, 555, 10), ('AD Sanjoanense', 6, 3, 3, 451, 472, 9),
-                 ('FIDES', 7, 1, 6, 526, 622, 8), ('Gafanha Rascunhos Urbano', 7, 0, 7, 480, 615, 7)]),
+    ('Série A', [('CBP–TEB', 8, 7, 1, 690, 540, 15), ('Club 5Basket Gondomar', 8, 6, 2, 641, 569, 14),
+                 ('SC Vasco da Gama B', 8, 5, 3, 604, 616, 13), ('GDAS Basket / Forte Store', 8, 4, 4, 611, 542, 12),
+                 ('Guifões SC', 7, 4, 3, 591, 533, 11), ('FAC – Crédito Agrícola', 8, 3, 5, 530, 550, 11),
+                 ('CB Viana NORTALUGA', 8, 2, 6, 534, 526, 10), ('AJCOD', 7, 0, 7, 335, 660, 7)]),
+    ('Série B', [('SC Beira-Mar', 8, 6, 2, 642, 554, 14), ('Juvemaia Mecprec', 8, 6, 2, 591, 593, 14),
+                 ('FC Gaia', 8, 6, 2, 633, 526, 14), ('Olivais FC', 7, 5, 2, 605, 531, 12),
+                 ('Académico FC', 8, 4, 4, 670, 637, 12), ('AD Sanjoanense', 7, 3, 4, 533, 562, 10),
+                 ('FIDES', 8, 1, 7, 592, 698, 9), ('Gafanha Rascunhos Urbano', 8, 0, 8, 542, 707, 8)]),
 ]
 # Próxima ronda (calendário FPB): (dia, hora, casa, fora, série, pavilhão, localidade)
 PROX_CN1 = [
-    ('Sáb. 5 dez.', '15:00', 'AD Sanjoanense', 'Académico FC', 'Série B', 'Pav. Municipal Paulo Pinto', 'São João da Madeira'),
-    ('Sáb. 5 dez.', '16:30', 'Club 5Basket Gondomar', 'FAC – Crédito Agrícola', 'Série A', 'Pav. Municipal São Pedro da Cova', 'São Pedro da Cova'),
-    ('Sáb. 5 dez.', '18:30', 'Juvemaia Mecprec', 'SC Beira-Mar', 'Série B', 'Pav. Municipal Nogueira da Maia', 'Nogueira da Maia'),
-    ('Sáb. 5 dez.', '18:30', 'Gafanha Rascunhos Urbano', 'Olivais FC', 'Série B', 'Pav. Desportivo da Gafanha Nazaré', 'Gafanha da Nazaré'),
-    ('Sáb. 5 dez.', '20:45', 'FIDES', 'FC Gaia', 'Série B', 'Escola Secundária de Valbom', 'Valbom'),
-    ('Sáb. 5 dez.', '21:00', 'GDAS Basket / Forte Store', 'CBP–TEB', 'Série A', 'Pav. Esc. André Soares', 'Braga'),
-    ('Sáb. 5 dez.', '21:30', 'AJCOD', 'Guifões SC', 'Série A', 'Escola Secundária da Lagoa', 'Lagoa'),
-    ('Dom. 6 dez.', '11:45', 'SC Vasco da Gama B', 'CB Viana NORTALUGA', 'Série A', 'Parque das Camélias', 'Porto'),
+    ('Sáb. 12 dez.', '16:30', 'CBP–TEB', 'AJCOD', 'Série A', 'Pav. Centro Escolar', 'Penafiel'),
+    ('Sáb. 12 dez.', '18:00', 'Guifões SC', 'SC Vasco da Gama B', 'Série A', 'Pav. Eng.º António Maia', 'Guifões'),
+    ('Sáb. 12 dez.', '18:00', 'FC Gaia', 'Juvemaia Mecprec', 'Série B', 'Pav. FC Gaia', 'Vila Nova de Gaia'),
+    ('Sáb. 12 dez.', '18:30', 'SC Beira-Mar', 'AD Sanjoanense', 'Série B', 'Pav. Aristides Hall, Universidade de Aveiro', 'Aveiro'),
+    ('Sáb. 12 dez.', '18:30', 'Olivais FC', 'FIDES', 'Série B', 'Pav. Eng.º Augusto Correia', 'Coimbra'),
+    ('Sáb. 12 dez.', '21:00', 'FAC – Crédito Agrícola', 'GDAS Basket / Forte Store', 'Série A', 'Pav. Municipal de Famalicão', 'Vila Nova de Famalicão'),
+    ('Sáb. 12 dez.', '21:30', 'CB Viana NORTALUGA', 'Club 5Basket Gondomar', 'Série A', 'Pav. Municipal Santa Maria Maior', 'Viana do Castelo'),
+    ('Sáb. 12 dez.', '21:30', 'Académico FC', 'Gafanha Rascunhos Urbano', 'Série B', 'Pav. Mário Navega', 'Porto'),
 ]
 # Melhores marcadores das equipas do Norte e de Aveiro (FPB, estatística de atletas, totais após 6 jogos):
 # (atleta, equipa, J, PTS, RT, AS)
@@ -113,10 +113,10 @@ MARC = [('Paul Johnson', 'Gafanha Rascunhos Urbano', 7, 175, 34, 19),
         ('Gustavo Nunes', 'Guifões SC', 7, 123, 88, 10),
         ('Pedro Oliveira', 'Guifões SC', 7, 123, 23, 22)]
 # Destaques: (número, título, texto)
-DEST = [('13', 'CBP–TEB sozinho no topo da Série A', 'Ganhou o duelo de líderes em São Pedro da Cova, 98-88 ao Gondomar, e soma 6 vitórias em 7 jogos.'),
+DEST = [('7–1', 'CBP–TEB sozinho no topo da Série A', 'Ganhou em Braga ao GDAS, 78-65, e soma 7 vitórias em 8 jogos. Sábado recebe o AJCOD, em Penafiel.'),
         ('25,0', 'Paul Johnson é o melhor marcador da CN1', 'O atleta do Gafanha Rascunhos Urbano soma 175 pontos em 7 jogos.'),
         ('88', 'Os ressaltos de Gustavo Nunes', 'O atleta do Guifões SC leva 88 ressaltos em 7 jogos. Sábado, a equipa ganhou em Braga, 81-78.'),
-        ('6–1', 'Juvemaia continua a liderar a Série B', 'Venceu em São João da Madeira, 88-83, e recebe o 2.º, o SC Beira-Mar, no sábado.')]
+        ('6–2', 'Três equipas empatadas no topo da Série B', 'SC Beira-Mar, Juvemaia e FC Gaia somam 6 vitórias em 8 jogos. Sábado há FC Gaia × Juvemaia, às 18:00, em Gaia.')]
 
 # Coberturas do Norte Basket (fotos da Usina; menores só com autorização)
 COBS = [dict(titulo='CD José Régio 64–69 Naval · Taça', quando='Domingo, 29 nov. 2026 · 14:45 · Pavilhão de Desportos de Vila do Conde',
@@ -143,25 +143,54 @@ COBS = [dict(titulo='CD José Régio 64–69 Naval · Taça', quando='Domingo, 2
              link='https://usinavideos.pt/cdjregio/', story='/web-stories/nb-cdjr-naval-2026-11-29/', galeria='galerias/cdjregio-naval-taca-2026/')]
 
 # Agenda: (dia, hora, casa, fora, competição, local)
-AGENDA = [  # outras competições, jogos em casa no Norte (calendário FPB)
-    ('Sáb. 12 dez.', '15:00', 'CDJ Régio', 'CD Aves', '2.ª Divisão Masculina', 'Pav. de Desportos de Vila do Conde'),
+AGENDA = [  # jogos em casa das equipas do Norte, 12 a 23 dez. (calendário FPB, 10 dez. 2026); Aveiro só na Liga Betclic
+    ('Sáb. 12 dez.', '15:00', 'CDJ Régio', 'CD Aves', '2.ª Divisão Masculina', 'Pav. de Desportos de Vila do Conde, Vila do Conde'),
+    ('Sáb. 12 dez.', '16:00', 'UD Oliveirense', 'Sporting CP', 'Liga Betclic Masculina', 'Simoldes Arena, Oliveira de Azeméis'),
     ('Sáb. 12 dez.', '16:00', 'Sanjoanense HELIOTEXTIL', 'Sporting CP', 'Liga Betclic Feminina', 'Pav. Mun. Paulo Pinto, São João da Madeira'),
     ('Sáb. 12 dez.', '16:30', 'Académico FC', 'Gafanha Reis & Ana', '1.ª Divisão Feminina', 'Pav. Mário Navega, Porto'),
     ('Sáb. 12 dez.', '16:30', 'CBP - TEB', 'AJCOD', 'CN1 Masculina', 'Pav. Centro Escolar, Penafiel'),
-    ('Sáb. 12 dez.', '17:30', 'BC Valença', 'UAA Aroso / Empizinhos', '2.ª Divisão Masculina', 'Pav. Municipal de Valença'),
+    ('Sáb. 12 dez.', '17:30', 'BC Valença', 'UAA Aroso / Empizinhos', '2.ª Divisão Masculina', 'Pav. Municipal de Valença, Valença'),
     ('Sáb. 12 dez.', '18:00', 'Guifões SC', 'SC Vasco da Gama B', 'CN1 Masculina', 'Pav. Eng.º António Maia, Guifões'),
     ('Sáb. 12 dez.', '18:00', 'FC Gaia', 'Juvemaia Mecprec', 'CN1 Masculina', 'Pav. FC Gaia, Vila Nova de Gaia'),
-    ('Sáb. 12 dez.', '21:00', 'Maia Basket', 'SC Braga', '1.ª Divisão Feminina', 'Pav. Mun. Nogueira da Maia'),
-    ('Sáb. 12 dez.', '21:00', 'FAC - Crédito Agrícola', 'GDAS Basket / Forte Store', 'CN1 Masculina', 'Pav. Mun. de Famalicão'),
-    ('Sáb. 12 dez.', '21:15', 'Monção BC', 'NCR Valongo', '2.ª Divisão Masculina', 'EB 2/3 de Monção'),
+    ('Sáb. 12 dez.', '21:00', 'Esgueira Aveiro OLI', 'SC Braga', 'Liga Betclic Masculina', 'Pav. OLI, Esgueira'),
+    ('Sáb. 12 dez.', '21:00', 'Maia Basket', 'SC Braga', '1.ª Divisão Feminina', 'Pav. Mun. Nogueira da Maia, Nogueira da Maia'),
+    ('Sáb. 12 dez.', '21:00', 'FAC - Crédito Agrícola', 'GDAS Basket / Forte Store', 'CN1 Masculina', 'Pav. Mun. de Famalicão, Vila Nova de Famalicão'),
+    ('Sáb. 12 dez.', '21:00', 'BC Limiense', 'Mirandela BC', '2.ª Divisão Masculina', 'Pav. Mun. Ponte de Lima, Ponte de Lima'),
+    ('Sáb. 12 dez.', '21:00', 'ACR Vigorosa', 'SC Muya', '2.ª Divisão Masculina', 'Pav. EB 2/3 Prof. Napoleão de Sousa Marques, Trofa'),
+    ('Sáb. 12 dez.', '21:15', 'Monção BC', 'NCR Valongo', '2.ª Divisão Masculina', 'EB 2/3 de Monção, Monção'),
     ('Sáb. 12 dez.', '21:30', 'CB Viana NORTALUGA', 'Club 5Basket Gondomar', 'CN1 Masculina', 'Pav. Mun. Santa Maria Maior, Viana do Castelo'),
     ('Sáb. 12 dez.', '21:30', 'Académico FC', 'Gafanha Rascunhos Urbano', 'CN1 Masculina', 'Pav. Mário Navega, Porto'),
     ('Dom. 13 dez.', '16:00', 'SC Vasco da Gama', 'SL Benfica B', 'Proliga', 'Parque das Camélias, Porto'),
-    ('Dom. 13 dez.', '18:30', 'CLIP Teams', 'CPN ANTARTE', '1.ª Divisão Feminina', 'Colégio Luso Internacional do Porto'),
-    ('Dom. 13 dez.', '18:30', 'CAAS Padaria Ribeiro', 'Maia Basket B', '2.ª Divisão Masculina', 'Pav. Salesianos do Porto'),
+    ('Dom. 13 dez.', '18:30', 'CLIP Teams', 'CPN ANTARTE', '1.ª Divisão Feminina', 'Colégio Luso Internacional do Porto, Porto'),
+    ('Dom. 13 dez.', '18:30', 'CAAS Padaria Ribeiro', 'Maia Basket B', '2.ª Divisão Masculina', 'Pav. Salesianos do Porto, Porto'),
     ('Dom. 13 dez.', '18:30', 'Bolacesto / Fullscreen', 'GDB Leça', '2.ª Divisão Masculina', 'Pav. Mun. Fernando Gomes, Vila Nova de Gaia'),
+    ('Ter. 15 dez.', '20:15', 'UD Oliveirense', 'Queluz | O Nosso Prego', 'Liga Betclic Masculina', 'Simoldes Arena, Oliveira de Azeméis'),
+    ('Sáb. 19 dez.', '15:00', 'SC Braga', 'CAB Madeira', 'Liga Betclic Masculina', 'AMCO Arena, Braga'),
+    ('Sáb. 19 dez.', '16:00', 'Ovarense GAVEX', 'Portimonense SC', 'Liga Betclic Masculina', 'Arena de Ovar, Ovar'),
+    ('Sáb. 19 dez.', '16:00', 'Maia Basket', 'Galitos Barreiro ACEDE', 'Proliga', 'Pav. Mun. Nortecoope, Maia'),
+    ('Sáb. 19 dez.', '17:00', 'Vitória SC', 'Esgueira Aveiro OLI', 'Liga Betclic Masculina', 'Pav. Unidade Vimaranense, Guimarães'),
     ('Sáb. 19 dez.', '18:00', 'FC Porto', 'UD Oliveirense', 'Liga Betclic Masculina', 'Dragão Arena, Porto'),
+    ('Sáb. 19 dez.', '18:00', 'Guifões SC', 'CBP - TEB', 'CN1 Masculina', 'Pav. Eng.º António Maia, Guifões'),
+    ('Sáb. 19 dez.', '18:30', 'Juvemaia Mecprec', 'Olivais FC', 'CN1 Masculina', 'Pav. Mun. Nogueira da Maia, Nogueira da Maia'),
+    ('Sáb. 19 dez.', '18:30', 'Basquete Barcelos SANCAR', 'BSA-GALP', 'Proliga', 'Esc. Sec. de Barcelos, Barcelos'),
+    ('Sáb. 19 dez.', '18:30', 'SC Vasco da Gama', 'ILLIABUM CLUBE/MARGRES', 'Proliga', 'Parque das Camélias, Porto'),
+    ('Sáb. 19 dez.', '18:30', 'SC Muya', 'BC Limiense', '2.ª Divisão Masculina', 'Pav. EB Entre Ambos-os-Rios, Entre Ambos-os-Rios'),
+    ('Sáb. 19 dez.', '20:30', 'UAA Aroso / Empizinhos', 'ACR Vigorosa', '2.ª Divisão Masculina', 'EB 2/3 Manoel de Oliveira, Porto'),
+    ('Sáb. 19 dez.', '20:45', 'FIDES', 'Académico FC', 'CN1 Masculina', 'Esc. Sec. de Valbom, Valbom'),
+    ('Sáb. 19 dez.', '21:00', 'GDAS Basket / Forte Store', 'CB Viana NORTALUGA', 'CN1 Masculina', 'Pav. Esc. André Soares, Braga'),
+    ('Sáb. 19 dez.', '21:00', 'GDB Leça', 'NCR Valongo', '2.ª Divisão Masculina', 'Pav. Mun. de Leça da Palmeira, Leça da Palmeira'),
+    ('Sáb. 19 dez.', '21:00', 'CD Aves', 'BC Valença', '2.ª Divisão Masculina', 'Pav. do CD Aves, Vila das Aves'),
+    ('Sáb. 19 dez.', '21:15', 'Monção BC', 'CAAS Padaria Ribeiro', '2.ª Divisão Masculina', 'EB 2/3 de Monção, Monção'),
+    ('Sáb. 19 dez.', '21:30', 'Académico FC', 'SC Coimbrões B', '1.ª Divisão Feminina', 'Pav. Mário Navega, Porto'),
+    ('Dom. 20 dez.', '11:00', 'CPN ANTARTE', 'Boa Viagem Angra Açores', '1.ª Divisão Feminina', 'Pav. Mun. de Ermesinde, Ermesinde'),
+    ('Dom. 20 dez.', '15:00', 'SC Braga', 'CLIP Teams', '1.ª Divisão Feminina', 'AMCO Arena, Braga'),
+    ('Dom. 20 dez.', '15:00', 'FC Porto B', 'Febres Sport Club', '2.ª Divisão Masculina', 'EB 2/3 do Viso, Porto'),
+    ('Dom. 20 dez.', '15:00', 'Mirandela BC', 'Bolacesto / Fullscreen', '2.ª Divisão Masculina', 'Esc. Sec. de Mirandela, Mirandela'),
     ('Dom. 20 dez.', '15:30', 'CD Póvoa', 'Galitos FFONSECA', '1.ª Divisão Feminina', 'Pav. do CD Póvoa, Póvoa de Varzim'),
+    ('Dom. 20 dez.', '16:00', 'Sanjoanense HELIOTEXTIL', 'GDRAR REMAX Évora', 'Liga Betclic Feminina', 'Pav. Mun. Paulo Pinto, São João da Madeira'),
+    ('Dom. 20 dez.', '16:30', 'Club 5Basket Gondomar', 'SC Vasco da Gama B', 'CN1 Masculina', 'Pav. Mun. São Pedro da Cova, São Pedro da Cova'),
+    ('Dom. 20 dez.', '20:30', 'Maia Basket B', 'CDJ Régio', '2.ª Divisão Masculina', 'Pav. Mun. Nortecoope, Maia'),
+    ('Qua. 23 dez.', '21:15', 'SC Coimbrões', 'Esgueira Aveiro ECOVALOR', 'Liga Betclic Feminina', 'Pav. Mun. de Coimbrões, Vila Nova de Gaia'),
 ]
 
 # Vídeos já publicados pela Usina (canal Dicas do Freire): (id, título, legenda)
@@ -297,7 +326,8 @@ LB_CLASS = [('FC Porto', 9, 8, 1, 814, 728, 17), ('SL Benfica', 9, 8, 1, 809, 68
             ('CAB Madeira', 9, 3, 6, 756, 747, 12), ('Portimonense SC', 9, 1, 8, 676, 788, 10), ('Esgueira Aveiro OLI', 9, 0, 9, 715, 875, 9)]
 LB_PROX = [('Sáb. 12 dez.', '16:00', 'Portimonense SC', 'FC Porto', 'fora'), ('Sáb. 12 dez.', '18:15', 'Queluz | O Nosso Prego', 'CD Póvoa ESC Online', 'fora'),
            ('Sáb. 19 dez.', '15:00', 'SL Benfica', 'CD Póvoa ESC Online', 'fora'), ('Sáb. 19 dez.', '18:00', 'FC Porto', 'UD Oliveirense', 'casa'),
-           ('Ter. 29 dez.', '20:00', 'FC Porto', 'Queluz | O Nosso Prego', 'casa'), ('Ter. 29 dez.', '21:00', 'CD Póvoa ESC Online', 'Esgueira Aveiro OLI', 'casa')]
+           ('Ter. 29 dez.', '20:00', 'FC Porto', 'Queluz | O Nosso Prego', 'casa'), ('Ter. 29 dez.', '21:00', 'CD Póvoa ESC Online', 'Esgueira Aveiro OLI', 'casa'),
+           ('Sáb. 9 jan.', '15:00', 'SL Benfica', 'FC Porto', 'fora'), ('Sáb. 9 jan.', '16:00', 'CAB Madeira', 'CD Póvoa ESC Online', 'fora')]
 
 
 def liga_betclic():
@@ -350,6 +380,12 @@ SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quan
                     ('SC Muya', 61, 'BC Valença', 76), ('ACR Vale Cambra', 74, 'Febres', 70), ('GDB Leça', 93, 'BC Limiense', 36), ('Esc. Mod. SLBenfica OAZ', 70, 'AD Sanjoanense B', 55), ('SC Conimbricense', 73, 'FC Porto B', 59), ('Campinho', 73, 'Naval', 77),
                     ('SC Coimbrões (F)', 76, 'GDRAR (F)', 85), ('Maia Basket (F)', 31, 'CLIP Teams (F)', 82), ('CPN B (F)', 77, 'GDAS Basket (F)', 30)])
 
+MEIO_10DEZ = dict(titulo='Resultados de meio da semana · equipas do Norte', quando='8 e 9 dez. 2026 · resultados finais',
+             fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11445/'),
+             jogos=[('Sporting CP (F)', 74, 'Basquete Barcelos (F)', 70), ('SC Coimbrões (F)', 70, 'SL Benfica (F)', 85),
+                    ('Mirandela BC', 69, 'SC Muya', 56), ('Campinho', 76, 'Esc. Mod. SLBenfica OAZ', 56),
+                    ('Maia Basket B (F)', 53, 'CTM Vila Pouca Aguiar (F)', 48), ('SC Maria da Fonte (F)', 59, 'Marítimo/CAB (F)', 65)])
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -383,6 +419,53 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
+), dict(
+    slug='fim-de-semana-12-13-dezembro',
+    data='2026-12-10', data_txt='10 dez. 2026',
+    etiqueta='Agenda do fim de semana · 11 a 13 dez.',
+    titulo='Fim de semana: Valença recebe o líder Aroso, FC Porto vai a Portimão e CLIP × CPN no topo feminino',
+    resumo='Os jogos das equipas do Norte de sexta a domingo, da Liga Betclic à 2.ª Divisão, com as posições na classificação da FPB e os resultados de meio da semana.',
+    lead=('O fim de semana de 11 a 13 de dezembro tem três jogos de topo no Norte. '
+          'Na 2.ª Divisão, o BC Valença, 2.º, recebe o UAA Aroso, que ganhou os dez jogos que fez; na 1.ª Divisão Feminina, o CLIP, 1.º e invicto, recebe o CPN, 3.º; '
+          'e na CN1, FC Gaia e Juvemaia, empatados no topo da Série B, defrontam-se em Gaia. O FC Porto, líder da Liga Betclic, joga em Portimão.'),
+    corpo=[
+        ('Os resultados de meio da semana', [
+            'Na Liga Betclic Feminina, o Basquete Barcelos perdeu no Pavilhão João Rocha com o Sporting por 74-70, e o SC Coimbrões recebeu o SL Benfica e perdeu por 70-85. '
+            'O CAB Madeira perdeu pela primeira vez, em casa do Quinta dos Lombos (79-75), e partilha agora o 1.º lugar com o Benfica, ambos com 9 vitórias em 10 jogos.',
+            'Na 2.ª Divisão, o Mirandela venceu o SC Muya por 69-56 e o Campinho, líder da Série 2, ganhou à Escola de Basquetebol do Benfica de Oliveira de Azeméis por 76-56. '
+            'Nas senhoras, o Maia Basket B bateu o CTM Vila Pouca de Aguiar por 53-48 e o SC Maria da Fonte perdeu com o Marítimo por 59-65.']),
+        ('Liga Betclic: Porto em Portimão, Póvoa em Queluz', [
+            'O FC Porto, 1.º com 8 vitórias em 9 jogos, visita o Portimonense, 11.º, no sábado às 16:00. O Benfica, também com 8-1, recebe o Vitória SC, 9.º, às 17:00.',
+            'O CD Póvoa ESC Online, 8.º (4-5), joga às 18:15 em Queluz, com o 6.º classificado. Às 16:00, há duelo direto entre a UD Oliveirense, 5.ª, e o Sporting, 4.º, na Simoldes Arena; '
+            'a Ovarense, 3.ª, joga às 15:00 no Funchal com o CAB Madeira, e o SC Braga, 7.º, fecha o dia às 21:00 em Esgueira, com o último classificado. Na terça-feira, 15, a Oliveirense recebe o Queluz às 20:15.']),
+        ('Proliga e CN1: três empatados na Série B', [
+            'Na Proliga, o Maia Basket, 6.º, joga em Queluz no sábado às 15:00, e o Basquete Barcelos, 10.º, visita o Galitos, 3.º, às 18:30, em Aveiro. '
+            'No domingo às 16:00, no Parque das Camélias, o SC Vasco da Gama, 14.º, recebe o SL Benfica B, último, num jogo entre equipas do fundo da tabela.',
+            'Na CN1, o SC Beira-Mar, o Juvemaia e o FC Gaia têm 6 vitórias em 8 jogos na Série B. Sábado às 18:00, o FC Gaia recebe o Juvemaia, e às 18:30 o Beira-Mar joga em Aveiro com a AD Sanjoanense, 6.ª. '
+            'O Académico, 5.º, recebe a Gafanha às 21:30.',
+            'Na Série A, o líder CBP–TEB (7-1) recebe o AJCOD, que ainda não ganhou, às 16:30, em Penafiel. O Guifões, 5.º, recebe o SC Vasco da Gama B, 3.º, às 18:00; '
+            'o FAC, 6.º, recebe o GDAS, 4.º, às 21:00, em Famalicão; e o CB Viana, 7.º, recebe o 2.º, o Gondomar, às 21:30.']),
+        ('2.ª Divisão: Valença contra o invicto Aroso', [
+            'O jogo da jornada na Série 1 da Zona Norte é no sábado às 17:30, em Valença: o BC Valença, 2.º com 9 vitórias e 1 derrota, recebe o UAA Aroso / Empizinhos, 1.º com 10-0.',
+            'O CDJ Régio, 4.º (7-3), recebe o CD Aves, 9.º, às 15:00, no Pavilhão de Desportos de Vila do Conde. À noite, às 21:15, o Monção, 6.º (7-2), recebe o NCR Valongo, 3.º (8-2).',
+            'No domingo às 18:30 há dois jogos no Grande Porto: CAAS, 5.º, contra Maia Basket B, 7.º, nos Salesianos do Porto, e Bolacesto, 11.º, contra GDB Leça, 8.º, em Gaia. '
+            'Na Série 2, o GRIB, 3.º, recebe a Escola do Benfica de Oliveira de Azeméis no sábado às 20:30, e o FC Porto B, 6.º, joga com o CD Gumirães no domingo às 15:00.']),
+        ('Nas senhoras: CLIP × CPN e Maia × SC Braga', [
+            'Na 1.ª Divisão Feminina, a Zona Norte tem os dois jogos grandes do fim de semana. Sábado às 21:00, em Nogueira da Maia, o Maia Basket, 4.º (6-3), recebe o SC Braga, 2.º (8-1). '
+            'Domingo às 18:30, o CLIP Teams, 1.º com 9 vitórias em 9 jogos, recebe o CPN, 3.º (7-2), no Colégio Luso Internacional do Porto.',
+            'O CD Póvoa, 6.º (3-6), joga no sábado às 20:30 em Angra do Heroísmo, com o Boa Viagem, 8.º. O Académico recebe a Gafanha às 16:30, no Pavilhão Mário Navega.',
+            'Na Liga Betclic Feminina, a Sanjoanense, 9.ª, recebe o Sporting, 3.º, no sábado às 16:00. No domingo, o Basquete Barcelos, 7.º, joga nos Açores com o União Sportiva, 5.º (11:30), '
+            'o Esgueira, 6.º, visita o GDESSA (15:00) e o SC Coimbrões, 12.º, joga em Carcavelos com o Quinta dos Lombos, 4.º (15:30).',
+            'Na 2.ª Divisão Feminina, a Série 3 abre na sexta às 21:45, no Parque das Camélias: SC Vasco da Gama, 2.º com 7-0, contra o Galitos B, 3.º (6-1). '
+            'Também na sexta, a Juvemaia, 1.ª da Série 2 com 7-0, joga em Vila Real com a AAUTAD, 2.ª, às 21:30.']),
+        ('Os jogos no Grande Porto e em Vila do Conde', [
+            'Sábado: ATC × CDE Francisco Franco B (14:15, Vermoim), CDJ Régio × CD Aves (15:00, Vila do Conde), GD Bolacesto × Marítimo (16:00, Gaia), Académico × Gafanha (F, 16:30, Porto), '
+            'FC Gaia × Juvemaia e Guifões × SC Vasco da Gama B (18:00), Maia Basket × SC Braga (F, 21:00, Nogueira da Maia) e Académico × Gafanha (CN1, 21:30, Porto).',
+            'Domingo: NCR Valongo × UAA Aroso (F, 11:00, Ermesinde), SC Vasco da Gama × SL Benfica B (16:00, Porto), CLIP Teams × CPN, CAAS × Maia Basket B e Bolacesto × GDB Leça (18:30).',
+            'O seu clube joga em casa e quer o jogo filmado, com fotografia e resumo no próprio fim de semana? Fale com o Norte Basket pelo WhatsApp +351 912 988 971 ou para freireneto@me.com.']),
+    ],
+    proximo='Os resultados do fim de semana saem no domingo à noite no Norte Basket. Horários, locais e classificações da FPB, a 10 de dezembro, sujeitos a alteração pelos clubes.',
+    resultados=MEIO_10DEZ,
 ), dict(
     slug='naval-harrison-montoya-player-story',
     data='2026-12-09', data_txt='9 dez. 2026',
@@ -1044,13 +1127,13 @@ def home():
 <div style="display:flex;flex-direction:column;gap:40px">{board(CN1_J7)}{board(N2)}</div>
 <div><h3 style="text-transform:uppercase;margin-bottom:12px">Próximos jogos · CN1</h3><ul class="agenda">{prox}</ul>
 <h3 style="text-transform:uppercase;margin:32px 0 12px">Próximos jogos · Liga Betclic, Proliga e outras</h3><ul class="agenda">{agenda}</ul>
-<p class="src">Fonte: <a href="https://www.fpb.pt/competicoes/">calendários da FPB</a>, jogos em casa no Grande Porto, Póvoa e Vila do Conde</p></div>
+<p class="src">Fonte: <a href="https://www.fpb.pt/competicoes/">calendários da FPB</a>, jogos em casa das equipas do Norte, do Minho ao Grande Porto, e de Aveiro na Liga Betclic</p></div>
 </div>
 <div class="grid2" style="margin-top:56px">{classif(*CLASS[0])}{classif(*CLASS[1])}</div>
 <h3 style="text-transform:uppercase;margin:56px 0 4px">Outros resultados do fim de semana</h3>
 <p class="mut" style="margin-bottom:24px">Equipas do Norte e de Aveiro nas outras competições nacionais. Os jogos de domingo que ainda decorrem entram quando a FPB fechar a ficha.</p>
 <div class="grid2">{fimsemana}</div>
-<p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 7 jornadas</p>
+<p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 8 jornadas</p>
 </div></section>
 
 <section id="numeros"><div class="wrap">
