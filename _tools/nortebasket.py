@@ -195,6 +195,7 @@ AGENDA = [  # jogos em casa das equipas do Norte, 12 a 23 dez. (calendário FPB,
 
 # Vídeos já publicados pela Usina (canal Dicas do Freire): (id, título, legenda)
 VIDEOS = [
+    ('jUo3oM6uT3s', 'CDJ Régio 70–56 CD Aves', 'Melhores momentos · 12 dez. 2026'),
     ('W928uxPDX6U', 'CDJ Régio 78–74 Beira-Mar', 'Afundanços e o 3.º lugar · fev. 2026'),
     ('YHqB45YwLjc', 'CDJ Régio 75–73 Benfica OA', 'Apuramento para a 2.ª fase · jan. 2026'),
     ('wd4Ms8ICggc', 'CDJ Régio × GDB Leça', 'Melhores momentos · nov. 2025'),
@@ -1173,7 +1174,7 @@ def home():
 </div></section>
 
 <section id="videos"><div class="wrap">
-<div class="head"><h2>Vídeos e highlights</h2><p class="mut">Lances e resumos produzidos pela Usina Vídeos. Publicados no canal <a class="lk" href="https://www.youtube.com/@DicasdoFreire">Dicas do Freire</a>.</p></div>
+<div class="head"><h2>Vídeos e highlights</h2><p class="mut">Lances e resumos produzidos pela Usina Vídeos. Publicados no YouTube do Norte Basket e no canal <a class="lk" href="https://www.youtube.com/@DicasdoFreire">Dicas do Freire</a>.</p></div>
 <div class="vids">{vids}</div>
 </div></section>
 
