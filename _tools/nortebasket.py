@@ -371,6 +371,20 @@ DOM_6DEZ = dict(titulo='Resultados de domingo e os que faltavam · equipas do No
                     ('Club 5Basket JBL (F)', 87, 'GD Bolacesto (F)', 65), ('Francisco Franco B (F)', 55, 'Vitória SC (F)', 61), ('CB Viana (F)', 76, 'ATC (F)', 23),
                     ('SC Maria da Fonte (F)', 61, 'SC Braga B (F)', 41), ('Juvemaia ACDC (F)', 74, 'GDBL Paradela (F)', 38), ('Galitos B (F)', 72, 'Ovarense (F)', 52)])
 
+RA_1212 = dict(titulo='2.ª Divisão Masculina · em direto', quando='12 dez. 2026 · Vila do Conde · 2.º período (5:17 por jogar)',
+               fonte=('placar do pavilhão', 'https://usinavideos.pt/nortebasket/'),
+               jogos=[('CDJ Régio', 23, 'CD Aves', 17)])
+
+GAL_RA = [('/nortebasket/img/fotos/regio-aves-20261212/06', 'Passe do CDJ Régio no meio da defesa do CD Aves'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/02', 'A bola no aro e a luta pelo ressalto entre o CDJ Régio e o CD Aves'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/03', 'Bandeja do CD Aves sobre a defesa do CDJ Régio'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/04', 'Lance livre no 2.º período, com Ucuahamba (23), do CD Aves, e o n.º 44 do Régio à espera do ressalto'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/01', 'Lançamento do CD Aves, com G. Barbosa (9) e Ucuahamba (23) junto ao garrafão'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/07', 'Finalização do CD Aves com a marcação do CDJ Régio'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/08', 'O n.º 16 do CDJ Régio acompanha o lance'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/05', 'O banco do CDJ Régio segue o jogo, com o treinador de pé'),
+    ('/nortebasket/img/fotos/regio-aves-20261212/09', 'O placar a meio do 2.º período: CDJ Régio 23, CD Aves 17')]
+
 SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · resultados finais · equipa da casa à esquerda',
              fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11440/'),
              jogos=[('Sporting CP', 83, 'FC Porto', 90), ('SC Braga', 82, 'SL Benfica', 103), ('Ovarense GAVEX', 105, 'Esgueira Aveiro OLI', 71),
@@ -419,6 +433,22 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
+), dict(
+    slug='cdj-regio-cd-aves-12-dezembro',
+    data='2026-12-12', data_txt='12 dez. 2026',
+    etiqueta='Em direto · 2.ª Divisão Masculina',
+    titulo='Em direto: CDJ Régio na frente do CD Aves em Vila do Conde',
+    resumo='O CDJ Régio vence o CD Aves por 23-17 a meio do 2.º período, no Pavilhão de Desportos de Vila do Conde. Mendes lidera com 8 pontos.',
+    lead=('O CDJ Régio recebe o CD Aves no Pavilhão de Desportos de Vila do Conde, para a 2.ª Divisão Masculina, e está na frente: 23-17 a 5:17 do intervalo. '
+          'O Norte Basket está no pavilhão e atualiza esta página com os números, as fotos e os vídeos do jogo.'),
+    corpo=[
+        ('O jogo até agora', [
+            'O Régio, 4.º classificado da série, controla o marcador no 2.º período. Mendes é o melhor marcador do jogo, com 8 pontos; Almeida e Sousa somam 5 cada e Monteiro 3. '
+            'No CD Aves, Ucuahamba lidera com 5 pontos, e Costa e Pinto têm 3 cada. Números do placar do pavilhão, a confirmar na ficha oficial da FPB.']),
+    ],
+    fotos=GAL_RA,
+    resultados=RA_1212,
+    proximo='Página em atualização durante o jogo. O resultado final, as estatísticas e os vídeos entram aqui no fim. Fotos: © Freire Neto / Usina Vídeos.'
 ), dict(
     slug='fim-de-semana-12-13-dezembro',
     data='2026-12-10', data_txt='10 dez. 2026',
@@ -1210,7 +1240,7 @@ def noticia(n):
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Os lances</h2><div class="lances">' + ''.join(f'<figure><video controls playsinline preload="none" poster="{u}.jpg" width="720" height="1280"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)} · Vídeo: Usina Vídeos</figcaption></figure>' for u, t in n['lances']) + '</div>') if n.get('lances') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
-{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>') if n.get('fotos') else ''}
+{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + (f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>' if n.get('galeria') else '<p class="src">Fotos: © Freire Neto / Usina Vídeos</p>')) if n.get('fotos') else ''}
 {('<h2>Nas redes</h2>' + ''.join(f'<blockquote class="instagram-media" data-instgrm-permalink="{u}" data-instgrm-version="14" style="max-width:540px;width:100%;margin:16px auto"><a href="{u}">Ver no Instagram: {e(t)}</a></blockquote>' for u, t in n['insta']) + '<script async src="https://www.instagram.com/embed.js"></script>') if n.get('insta') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
 {partilha(n['titulo'], url)}
