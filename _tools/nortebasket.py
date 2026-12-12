@@ -455,12 +455,12 @@ NOTICIAS = [dict(
         ('Como foi o jogo', [
             ('O Régio entrou forte e ganhou o 1.º período por 20-13. No 2.º, o CD Aves respondeu com um parcial de 13-10 e foi para o intervalo a perder só por quatro, 30-26. '
              'Foi o período mais difícil da equipa da casa no ataque, com o n.º 44, Monteiro, carregado de faltas.', D_RA + '12'),
-            ('No regresso do intervalo, o Régio disparou: 20-9 no 3.º período e 50-35 à entrada para os últimos dez minutos. '
+            ('No regresso do intervalo, o Régio disparou: um afundanço de Rodrigo Almeida (n.º 5) deu o tom e a equipa da casa fez 20-9 no 3.º período, para 50-35 à entrada para os últimos dez minutos. '
              'O CD Aves ganhou o 4.º período por 21-20, mas a vantagem nunca esteve em perigo: a 5:44 do fim, o placar marcava 57-45.', D_RA + '11'),
             ('O último cesto da primeira parte foi do CD Aves, mas a segunda parte foi da equipa da casa, que acelerou o jogo e somou 40 pontos depois do intervalo.', D_RA + '14')]),
         ('Os destaques', [
             ('Diego Sousa (n.º 11) foi o melhor marcador do jogo, com 18 pontos. Diogo Mendes (n.º 21) comandou o ataque do Régio e fez 14, e Afonso Gonçalves, o «Pikachu» (n.º 6), juntou 10, com mais um triplo para a conta. '
-             'Almeida e Monteiro fizeram 9 cada, Azevedo 8 e Lima 2.', D_RA + '10'),
+             'Rodrigo Almeida e Monteiro fizeram 9 cada, Azevedo 8 e Lima 2.', D_RA + '10'),
             ('No CD Aves, Pinto e Ucuahamba marcaram 11 pontos cada. Faria e Fernandes fizeram 8, Freitas e Martinho 6, e Ribeiro, Miranda e Chengules 2 cada.', D_RA + '15'),
             'Pontos individuais do placar do pavilhão; as restantes estatísticas entram quando a FPB publicar a ficha completa do jogo.']),
         ('Classificação', [
