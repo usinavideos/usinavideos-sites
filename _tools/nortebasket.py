@@ -371,19 +371,29 @@ DOM_6DEZ = dict(titulo='Resultados de domingo e os que faltavam · equipas do No
                     ('Club 5Basket JBL (F)', 87, 'GD Bolacesto (F)', 65), ('Francisco Franco B (F)', 55, 'Vitória SC (F)', 61), ('CB Viana (F)', 76, 'ATC (F)', 23),
                     ('SC Maria da Fonte (F)', 61, 'SC Braga B (F)', 41), ('Juvemaia ACDC (F)', 74, 'GDBL Paradela (F)', 38), ('Galitos B (F)', 72, 'Ovarense (F)', 52)])
 
-RA_1212 = dict(titulo='2.ª Divisão Masculina · em direto', quando='12 dez. 2026 · Vila do Conde · 2.º período (5:17 por jogar)',
-               fonte=('placar do pavilhão', 'https://usinavideos.pt/nortebasket/'),
-               jogos=[('CDJ Régio', 23, 'CD Aves', 17)])
+RA_1212 = dict(titulo='2.ª Divisão Masculina · 1.ª fase, Série A · 11.ª jornada', quando='12 dez. 2026 · Vila do Conde · resultado final · períodos 20-13, 10-13, 20-9, 20-21',
+               fonte=('ficha de jogo FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=415739'),
+               jogos=[('CDJ Régio', 70, 'CD Aves', 56)])
 
-GAL_RA = [('/nortebasket/img/fotos/regio-aves-20261212/06', 'Passe do CDJ Régio no meio da defesa do CD Aves'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/02', 'A bola no aro e a luta pelo ressalto entre o CDJ Régio e o CD Aves'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/03', 'Bandeja do CD Aves sobre a defesa do CDJ Régio'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/04', 'Lance livre no 2.º período, com Ucuahamba (23), do CD Aves, e o n.º 44 do Régio à espera do ressalto'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/01', 'Lançamento do CD Aves, com G. Barbosa (9) e Ucuahamba (23) junto ao garrafão'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/07', 'Finalização do CD Aves com a marcação do CDJ Régio'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/08', 'O n.º 16 do CDJ Régio acompanha o lance'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/05', 'O banco do CDJ Régio segue o jogo, com o treinador de pé'),
-    ('/nortebasket/img/fotos/regio-aves-20261212/09', 'O placar a meio do 2.º período: CDJ Régio 23, CD Aves 17')]
+D_RA = '/nortebasket/img/fotos/regio-aves-20261212/'
+GAL_RA = [(D_RA + '10', 'Diogo Mendes (21) conduz o ataque do CDJ Régio, com Afonso Gonçalves (6) em primeiro plano'),
+    (D_RA + '12', 'Faria (10), do CD Aves, tenta passar por Afonso Gonçalves (6), do CDJ Régio'),
+    (D_RA + '11', 'Lançamento do CD Aves junto ao cesto, com Mendes (21) e a defesa do Régio a fechar'),
+    (D_RA + '14', 'Faria (10) arranca para o cesto pelo CD Aves'),
+    (D_RA + '13', 'Lançamento exterior do CD Aves perante a defesa do CDJ Régio'),
+    (D_RA + '15', 'Faria (10) conduz a bola diante da defesa do CDJ Régio'),
+    (D_RA + '16', 'Desconto de tempo do CDJ Régio'),
+    (D_RA + '06', 'Passe do CDJ Régio no meio da defesa do CD Aves'),
+    (D_RA + '02', 'A bola no aro e a luta pelo ressalto entre o CDJ Régio e o CD Aves'),
+    (D_RA + '03', 'Bandeja do CD Aves sobre a defesa do CDJ Régio'),
+    (D_RA + '04', 'Lance livre no 2.º período, com Ucuahamba (23), do CD Aves, e o n.º 44 do Régio à espera do ressalto'),
+    (D_RA + '01', 'Lançamento do CD Aves, com G. Barbosa (9) e Ucuahamba (23) junto ao garrafão'),
+    (D_RA + '07', 'Finalização do CD Aves com a marcação do CDJ Régio'),
+    (D_RA + '08', 'O n.º 16 do CDJ Régio acompanha o lance'),
+    (D_RA + '05', 'O banco do CDJ Régio segue o jogo, com o treinador de pé'),
+    (D_RA + '09', 'O placar a meio do 2.º período: CDJ Régio 23, CD Aves 17'),
+    (D_RA + '17', 'O placar no 4.º período: CDJ Régio 57, CD Aves 45'),
+    (D_RA + '18', 'O placar final no Pavilhão de Desportos de Vila do Conde: CDJ Régio 70, CD Aves 56')]
 
 SAB_5DEZ = dict(titulo='Resultados de sexta e sábado · equipas do Norte', quando='4 e 5 dez. 2026 · resultados finais · equipa da casa à esquerda',
              fonte=('resultados FPB', 'https://www.fpb.pt/resultados/11440/'),
@@ -436,19 +446,33 @@ NOTICIAS = [dict(
 ), dict(
     slug='cdj-regio-cd-aves-12-dezembro',
     data='2026-12-12', data_txt='12 dez. 2026',
-    etiqueta='Em direto · 2.ª Divisão Masculina',
-    titulo='Em direto: CDJ Régio na frente do CD Aves em Vila do Conde',
-    resumo='O CDJ Régio vence o CD Aves por 23-17 a meio do 2.º período, no Pavilhão de Desportos de Vila do Conde. Mendes lidera com 8 pontos.',
-    lead=('O CDJ Régio recebe o CD Aves no Pavilhão de Desportos de Vila do Conde, para a 2.ª Divisão Masculina, e está na frente: 23-17 a 5:17 do intervalo. '
-          'O Norte Basket está no pavilhão e atualiza esta página com os números, as fotos e os vídeos do jogo.'),
+    etiqueta='2.ª Divisão Masculina · Série A',
+    titulo='CDJ Régio vence o CD Aves por 70‑56 com velocidade e 18 pontos de Sousa',
+    resumo='O CDJ Régio ganhou ao CD Aves por 70-56 em Vila do Conde, decidiu no 3.º período (20-9) e teve Sousa, Mendes e Gonçalves acima dos 10 pontos.',
+    lead=('O CDJ Régio venceu o CD Aves por 70-56, este sábado, no Pavilhão de Desportos de Vila do Conde, na 11.ª jornada da Série A da 2.ª Divisão Masculina. '
+          'A equipa de Vila do Conde valeu-se do conjunto e da velocidade dos seus bases e extremos, e fez a diferença no 3.º período, ganho por 20-9.'),
     corpo=[
-        ('O jogo até agora', [
-            'O Régio, 4.º classificado da série, controla o marcador no 2.º período. Mendes é o melhor marcador do jogo, com 8 pontos; Almeida e Sousa somam 5 cada e Monteiro 3. '
-            'No CD Aves, Ucuahamba lidera com 5 pontos, e Costa e Pinto têm 3 cada. Números do placar do pavilhão, a confirmar na ficha oficial da FPB.']),
+        ('Como foi o jogo', [
+            ('O Régio entrou forte e ganhou o 1.º período por 20-13. No 2.º, o CD Aves respondeu com um parcial de 13-10 e foi para o intervalo a perder só por quatro, 30-26. '
+             'Foi o período mais difícil da equipa da casa no ataque, com o n.º 44, Monteiro, carregado de faltas.', D_RA + '12'),
+            ('No regresso do intervalo, o Régio disparou: 20-9 no 3.º período e 50-35 à entrada para os últimos dez minutos. '
+             'O CD Aves ganhou o 4.º período por 21-20, mas a vantagem nunca esteve em perigo: a 5:44 do fim, o placar marcava 57-45.', D_RA + '11'),
+            ('O último cesto da primeira parte foi do CD Aves, mas a segunda parte foi da equipa da casa, que acelerou o jogo e somou 40 pontos depois do intervalo.', D_RA + '14')]),
+        ('Os destaques', [
+            ('Diego Sousa (n.º 11) foi o melhor marcador do jogo, com 18 pontos. Diogo Mendes (n.º 21) comandou o ataque do Régio e fez 14, e Afonso Gonçalves, o «Pikachu» (n.º 6), juntou 10, com mais um triplo para a conta. '
+             'Almeida e Monteiro fizeram 9 cada, Azevedo 8 e Lima 2.', D_RA + '10'),
+            ('No CD Aves, Pinto e Ucuahamba marcaram 11 pontos cada. Faria e Fernandes fizeram 8, Freitas e Martinho 6, e Ribeiro, Miranda e Chengules 2 cada.', D_RA + '15'),
+            'Pontos individuais do placar do pavilhão; as restantes estatísticas entram quando a FPB publicar a ficha completa do jogo.']),
+        ('Classificação', [
+            'Antes desta jornada, o CDJ Régio era 3.º da Série A, com 8 vitórias e 3 derrotas, atrás do UAA Aroso / Empizinhos (10-0) e do BC Valença (9-1). '
+            'O CD Aves era 9.º, com 4 vitórias e 6 derrotas. Classificação: FPB.']),
     ],
     fotos=GAL_RA,
     resultados=RA_1212,
-    proximo='Página em atualização durante o jogo. O resultado final, as estatísticas e os vídeos entram aqui no fim. Fotos: © Freire Neto / Usina Vídeos.'
+    galeria=None,
+    proximo=('O CDJ Régio joga no domingo, 20 de dezembro, às 20:30, no Pavilhão Nortecoope, na Maia, com o Maia Basket B, e recebe o Monção BC a 9 de janeiro (21:00). '
+             'O CD Aves recebe o BC Valença no sábado, 19 de dezembro, às 21:00, e visita a ACR Vigorosa, na Trofa, a 9 de janeiro (21:00). '
+             'Fonte: ficha de jogo e calendário da FPB. Fotos: © Freire Neto / Usina Vídeos.'),
 ), dict(
     slug='fim-de-semana-12-13-dezembro',
     data='2026-12-10', data_txt='10 dez. 2026',
@@ -1220,7 +1244,7 @@ def noticia(n):
         if isinstance(p, str):
             return f'<p>{e(p)}</p>'
         txt, k = p
-        u = f'/cdjregio/img/taca-naval-{k}'; a = caps.get(u, '')
+        u = k if str(k).startswith('/') else f'/cdjregio/img/taca-naval-{k}'; a = caps.get(u, '') or dict(n.get('fotos') or []).get(u, '')
         return (f'<p>{e(txt)}</p><figure class="inl" data-lb-group><a href="{u}.jpg" data-lb data-cap="{e(a)}">'
                 f'<img src="{u}.jpg" alt="{e(a)}" loading="lazy" width="1800" height="1200"></a>'
                 f'<figcaption>{e(a)} · Foto: Freire Neto / Usina Vídeos</figcaption></figure>')
