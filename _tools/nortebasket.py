@@ -377,34 +377,34 @@ RA_1212 = dict(titulo='2.ª Divisão Masculina · 1.ª fase, Série A · 11.ª j
 
 D_RA = '/nortebasket/img/fotos/regio-aves-20261212/'
 GAL_RA = [(D_RA + '10', 'Diogo Mendes (21) conduz o ataque do CDJ Régio, com Afonso Gonçalves (6) em primeiro plano'),
-    (D_RA + '12', 'Faria (10), do CD Aves, tenta passar por Afonso Gonçalves (6), do CDJ Régio'),
-    (D_RA + '11', 'Lançamento do CD Aves junto ao cesto, com Mendes (21) e a defesa do Régio a fechar'),
-    (D_RA + '14', 'Faria (10) arranca para o cesto pelo CD Aves'),
-    (D_RA + '13', 'Lançamento exterior do CD Aves perante a defesa do CDJ Régio'),
-    (D_RA + '15', 'Faria (10) conduz a bola diante da defesa do CDJ Régio'),
-    (D_RA + '16', 'Desconto de tempo do CDJ Régio'),
-    (D_RA + '19', 'Fim de jogo: a equipa do CDJ Régio agradece o apoio das bancadas'),
-    (D_RA + '20', 'A roda final do CDJ Régio depois da vitória'),
     (D_RA + '29', 'Rodrigo Almeida (5) sobe para contestar o lançamento de Afonso Pinto (5), do CD Aves'),
     (D_RA + '24', 'Bandeja do CDJ Régio em contra-ataque'),
+    (D_RA + '12', 'Faria (10), do CD Aves, tenta passar por Afonso Gonçalves (6), do CDJ Régio'),
+    (D_RA + '11', 'Lançamento do CD Aves junto ao cesto, com Mendes (21) e a defesa do Régio a fechar'),
+    (D_RA + '23', 'A bola entra no cesto, com Ucuahamba (23) e Afonso Gonçalves (6) na luta pelo ressalto'),
+    (D_RA + '14', 'Faria (10) arranca para o cesto pelo CD Aves'),
+    (D_RA + '13', 'Lançamento exterior do CD Aves perante a defesa do CDJ Régio'),
+    (D_RA + '32', 'Lançamento exterior do CD Aves, com Afonso Pinto (5) e Rúben Fernandes (44) em campo'),
     (D_RA + '25', 'O CDJ Régio lança o contra-ataque, com Sousa (11) a acompanhar'),
     (D_RA + '31', 'Azevedo (2) e Mendes (21) sobem o campo'),
     (D_RA + '22', 'Faria (10), do CD Aves, ataca Afonso Gonçalves (6)'),
-    (D_RA + '23', 'A bola entra no cesto, com Ucuahamba (23) e Afonso Gonçalves (6) na luta pelo ressalto'),
-    (D_RA + '30', 'Lançamento do CD Aves e a luta pelo ressalto, com Sousa (11) e Azevedo (2) do Régio'),
-    (D_RA + '32', 'Lançamento exterior do CD Aves, com Afonso Pinto (5) e Rúben Fernandes (44) em campo'),
-    (D_RA + '28', 'Lance livre do CD Aves, com Gerson (20) e o n.º 44 do Régio no ressalto'),
     (D_RA + '21', 'Um jogador do CD Aves protege a bola perante a defesa do CDJ Régio'),
-    (D_RA + '26', 'O treinador do CDJ Régio dá indicações durante o jogo'),
-    (D_RA + '27', 'O treinador do CDJ Régio dá indicações a Sousa (11)'),
+    (D_RA + '15', 'Faria (10) conduz a bola diante da defesa do CDJ Régio'),
+    (D_RA + '30', 'Lançamento do CD Aves e a luta pelo ressalto, com Sousa (11) e Azevedo (2) do Régio'),
+    (D_RA + '28', 'Lance livre do CD Aves, com Gerson (20) e o n.º 44 do Régio no ressalto'),
     (D_RA + '06', 'Passe do CDJ Régio no meio da defesa do CD Aves'),
     (D_RA + '02', 'A bola no aro e a luta pelo ressalto entre o CDJ Régio e o CD Aves'),
     (D_RA + '03', 'Bandeja do CD Aves sobre a defesa do CDJ Régio'),
     (D_RA + '04', 'Lance livre no 2.º período, com Ucuahamba (23), do CD Aves, e o n.º 44 do Régio à espera do ressalto'),
     (D_RA + '01', 'Lançamento do CD Aves, com G. Barbosa (9) e Ucuahamba (23) junto ao garrafão'),
     (D_RA + '07', 'Finalização do CD Aves com a marcação do CDJ Régio'),
-    (D_RA + '08', 'O n.º 16 do CDJ Régio acompanha o lance'),
+    (D_RA + '19', 'Fim de jogo: a equipa do CDJ Régio agradece o apoio das bancadas'),
+    (D_RA + '20', 'A roda final do CDJ Régio depois da vitória'),
+    (D_RA + '16', 'Desconto de tempo do CDJ Régio'),
+    (D_RA + '26', 'O treinador do CDJ Régio dá indicações durante o jogo'),
+    (D_RA + '27', 'O treinador do CDJ Régio dá indicações a Sousa (11)'),
     (D_RA + '05', 'O banco do CDJ Régio segue o jogo, com o treinador de pé'),
+    (D_RA + '08', 'O n.º 16 do CDJ Régio acompanha o lance'),
     (D_RA + '09', 'O placar a meio do 2.º período: CDJ Régio 23, CD Aves 17'),
     (D_RA + '17', 'O placar no 4.º período: CDJ Régio 57, CD Aves 45'),
     (D_RA + '18', 'O placar final no Pavilhão de Desportos de Vila do Conde: CDJ Régio 70, CD Aves 56')]
@@ -482,6 +482,8 @@ NOTICIAS = [dict(
             'O CD Aves era 9.º, com 4 vitórias e 6 derrotas. Classificação: FPB.']),
     ],
     fotos=GAL_RA,
+    reel='/nortebasket/video/regio-aves-reel',
+    videos=[('/nortebasket/video/regio-aves-melhores-momentos', 'Melhores momentos: os 16 lances do jogo · Vídeo Freire Neto / Usina Vídeos')],
     resultados=RA_1212,
     galeria=None,
     proximo=('O CDJ Régio joga no domingo, 20 de dezembro, às 20:30, no Pavilhão Nortecoope, na Maia, com o Maia Basket B, e recebe o Monção BC a 9 de janeiro (21:00). '
@@ -1284,7 +1286,8 @@ def noticia(n):
 {partilha(n['titulo'], url)}
 <div class="cta"><h2>O seu clube quer uma cobertura assim?</h2>
 <p class="mut">Resultados, fotografias, lances em vídeo e diretos, feitos pela Usina Vídeos.</p>
-<div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+<div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div>
+<p class="mut" style="margin-top:12px">WhatsApp <a class="lk" href="{wa('a cobertura do meu clube')}">+351 912 988 971</a> · E-mail <a class="lk" href="mailto:freireneto@me.com?subject=Cobertura%20Norte%20Basket">freireneto@me.com</a></p></div>
 {leia_tambem(n['slug'])}
 </div></article>
 </main>
