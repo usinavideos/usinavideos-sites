@@ -4,18 +4,21 @@
 Mesmo visual das propostas do Tiago e do Celso (proposta_v2.CSS). Gera /proposta/naval-basket/ (noindex).
 Uso: python3 _tools/proposta_naval.py && python3 _tools/tracking.py proposta/naval-basket/index.html
 Dados: FPB (resultados 2026/27), Instagram @navalbasket e @remo_naval, navalremo.pt (consultados a 8/12/2026).
-Preço definido pelo Freire: 250 €/mês + IVA, tudo incluído (página no Norte Basket incluída). Dezembro 125 €.
+Preço definido pelo Freire: 250 €/mês + IVA, tudo incluído (página no Norte Basket incluída).
+13/12/2026: atualizada com o modelo MatchBall × Usina (proposta do João Silva): Plano 1 conteúdos 250 € + IVA;
+Plano 2 = Plano 1 + ativação comercial com a MatchBall e 40% dos novos patrocínios (60% para o clube). Arranque a 17/01/2027.
 """
 import html, os, sys
 import urllib.parse as up
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from proposta import CAL, VALIDADE
+from proposta import CAL
+VALIDADE = '15 de janeiro de 2027'
 from proposta_v2 import CSS, PROVAS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLUG = 'naval-basket'
 e = lambda s: html.escape(str(s), quote=True)
-WA = 'https://wa.me/351912988971?text=' + up.quote('Olá Freire, vi a proposta para o Naval Basket e queremos avançar.')
+WA = 'https://wa.me/351912988971?text=' + up.quote('Olá Freire, vi a proposta MatchBall × Usina Vídeos para o Naval Basket e queremos avançar.')
 IMG = '/cdjregio/img/'
 HERO = IMG + 'taca-naval-24.jpg'
 VID = '/nortebasket/video/'
@@ -45,6 +48,7 @@ EXTRA_CSS = """
 .mock img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
 .mk{padding:12px 16px;border-top:1px solid #E6E1DA}.mk small{display:block;font-size:12px;color:var(--cinza)}.mk b{font-size:16px}.mk.y{background:#F6E7B9}.mk.s{background:var(--carvao);color:#fff}.mk.s small{color:#ddd}
 @media (max-width:860px){.mock{justify-self:start}}
+.mbx div{background:#fff}
 .diag{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}.diag div{background:#fff;border-radius:6px;padding:20px}.diag b{display:block;font-size:34px;line-height:1}.diag span{display:block;margin-top:8px;font-size:15px;color:#4A4543}
 @media (max-width:860px){.diag{grid-template-columns:1fr 1fr}}
 """
@@ -93,7 +97,11 @@ OPC = [('Entrevistas extra', '+20€ cada', 'Mais um jogador ou o treinador depo
 NIVEIS = [('Todos os patrocinadores', 'Incluído', 'Cartão com os logótipos no fim de cada vídeo e um carrossel mensal só para eles.'),
          ('Patrocinador principal', '50€ / mês', 'Assinatura em todos os vídeos («apresentado por…») e indicação nos Reels, carrosséis e publicações. Um por época.'),
          ('Patrocinador de rubrica', '25€ / mês', 'Dá o nome a uma rubrica: melhores momentos, jogador do mês, cesto da semana ou análise do treinador.'),
-         ('Quem paga', 'O patrocinador', 'Estes valores são pagos pelos patrocinadores, não pelo clube. Ajudamos a apresentar a ideia a quem vale a pena.')]
+         ('Quem paga', 'O patrocinador', 'Estes valores são pagos pelos patrocinadores, não pelo clube. No Plano 2, os novos patrocínios angariados por nós dividem-se 60% para o clube e 40% para a MatchBall e a Usina.')]
+MB = [('MatchBall', 'Abre portas e angaria', 'Identifica patrocinadores e parceiros, prepara propostas e apresentações de patrocínio e fala com as empresas.'),
+      ('Usina Vídeos', 'Produz e comunica', 'Filma os jogos, faz os Reels, o YouTube, a página e a gestão das redes, e cria os conteúdos para cada patrocinador.'),
+      ('Patrocínios atuais', '100% para o clube', 'Os patrocínios que o Naval já tem, ou que consiga por outras vias, ficam inteiros para o clube.'),
+      ('Novos patrocínios', '60% clube · 40% nós', 'Só os patrocínios angariados pelo nosso trabalho pagam comissão. Exemplo: 10 000 € novos = 6 000 € para o clube e 4 000 € para a MatchBall e a Usina.')]
 PAG = ['Resultado do último jogo e próximo jogo, com hora e pavilhão',
        'Melhores momentos, Reels e entrevistas em vídeo',
        'Notícias de cada jornada e da Taça de Portugal',
@@ -103,11 +111,12 @@ PAG = ['Resultado do último jogo e próximo jogo, com hora e pavilhão',
 PEDIR = ['Acesso ao Instagram @navalbasket e à página de Facebook (ou adicionar a Usina como colaboradora)',
          'Os logótipos dos patrocinadores em boa qualidade',
          'O plantel com números e posições, e quem é o contacto do clube para cada jogo',
-         'A confirmação até sexta-feira, 12 de dezembro, para filmarmos já o jogo de sábado',
+         'A confirmação até sexta-feira, 15 de janeiro, para filmarmos já o jogo de domingo, 17',
+         'No Plano 2: a lista dos patrocinadores atuais, para distinguir os novos',
          'Autorização do pavilhão para filmar, quando for preciso']
 
-PROX = [('Sábado, 13 dez · 15h00', 'Naval × Atómicos', 'Arranque: jogo, perfil de jogador e análise com o Jorge Dias, na Escola Secundária Joaquim de Carvalho. Dezembro fica por 125€ + IVA.'),
-        ('Domingo, 17 jan · 17h00', 'Naval × FC Porto B', 'A desforra da única derrota na CN2, em casa.')]
+PROX = [('Domingo, 17 jan · 17h00', 'Naval × FC Porto B', 'Arranque: a desforra da única derrota na CN2, em casa. Jogo, perfil de jogador e análise com o Jorge Dias, na Escola Secundária Joaquim de Carvalho.'),
+        ('Janeiro', 'Ativação comercial (Plano 2)', 'A MatchBall faz a lista de empresas a contactar e prepara a apresentação de patrocínio do Naval.')]
 
 
 def li(xs):
@@ -118,6 +127,7 @@ def build():
     feito = ''.join(f'<div><figure><img src="{IMG}{im}" alt="{e(t)}, CD José Régio × Naval" loading="lazy"></figure><h3>{e(t)}</h3><p>{e(d)}</p></div>' for im, t, d in FEITO)
     diag = ''.join(f'<div><b>{e(n)}</b><span>{e(t)}</span></div>' for n, t in DIAG)
     acoes = ''.join(f'<div class="shot"><img src="{im}" alt="" loading="lazy"><div><h3>{e(n)}</h3><div class="pr">{e(p)}</div><div class="tb">{e(tb)}</div></div><ul>{li(items)}</ul></div>' for im, n, p, tb, items in ACOES)
+    mb = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in MB)
     niveis = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in NIVEIS)
     patro = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in PATRO)
     opc = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in OPC)
@@ -132,10 +142,10 @@ def build():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Proposta para o Naval Basket · Usina Vídeos</title>
-<meta name="description" content="Proposta da Usina Vídeos para o basquetebol da AD Naval Remo: 2 jogos filmados por mês, Reels, YouTube e gestão das redes por {PRECO}€ + IVA por mês.">
+<title>Proposta MatchBall × Usina Vídeos para o Naval Basket</title>
+<meta name="description" content="Proposta da MatchBall e da Usina Vídeos para o basquetebol da AD Naval Remo: conteúdos, gestão das redes e angariação de novos patrocinadores, a partir de {PRECO}€ + IVA por mês.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Proposta para o Naval Basket · Usina Vídeos"><meta property="og:description" content="2 jogos filmados por mês, perfil de jogador, análise com o treinador, Reels, YouTube e gestão das redes: {PRECO}€ + IVA por mês, tudo incluído.">
+<meta property="og:title" content="Proposta MatchBall × Usina Vídeos para o Naval Basket"><meta property="og:description" content="2 jogos filmados por mês, perfil de jogador, análise com o treinador, Reels, YouTube e gestão das redes: {PRECO}€ + IVA por mês, tudo incluído.">
 <meta property="og:image" content="https://usinavideos.pt{HERO}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#211E1F">
 <link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
@@ -147,7 +157,7 @@ def build():
 <body>
 <nav class="nav" aria-label="Menu">
   <a href="/" aria-label="Usina Vídeos, início"><img src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="#feito">Já filmámos</a><a href="#hoje">Hoje</a><a href="#plano">A proposta</a><a href="#patrocinadores">Patrocinadores</a><a href="#pagina">A página</a></div>
+  <div class="links"><a href="#feito">Já filmámos</a><a href="#hoje">Hoje</a><a href="#plano">Plano 1</a><a href="#matchball">Plano 2</a><a href="#patrocinadores">Patrocinadores</a><a href="#pagina">A página</a></div>
   <a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar a proposta</a>
 </nav>
 
@@ -156,11 +166,11 @@ def build():
     <img src="{HERO}" alt="Jogadores do Naval celebram a vitória na Taça de Portugal em Vila do Conde, fotografados pela Usina Vídeos" fetchpriority="high">
     <div class="ui" aria-hidden="true"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span><span class="loc">Vila do Conde · Taça de Portugal · fotografia Usina</span></div>
     <div class="copy">
-      <p class="para">Proposta para a AD Naval Remo · Basquetebol sénior</p>
+      <p class="para">MatchBall × Usina Vídeos · Proposta para a AD Naval Remo · Basquetebol sénior</p>
       <h1 class="wide">A Naval voltou ao campo. Agora, a Figueira vai ver.</h1>
       <p class="in">Filmamos 2 jogos por mês, um em casa e um fora, fazemos 1 perfil de jogador e 1 análise com o treinador, transformamos tudo em Reels e vídeos para o YouTube e tratamos do Instagram, do Facebook e de uma página do Naval Basket. Tudo incluído, deslocações também, por {PRECO}€ + IVA por mês.</p>
       <div class="acts"><a class="btn btn-y" href="#plano">Ver a proposta</a><a class="btn btn-line" href="#feito">Ver o que já filmámos</a></div>
-      <p class="sub">Uma equipa nova, 7 vitórias em 8 jogos na CN2 e duas eliminatórias da Taça ganhas. Merece ser vista.</p>
+      <p class="sub">Uma equipa nova, 7 vitórias em 8 jogos na CN2 e duas eliminatórias da Taça ganhas. Merece ser vista. Com a MatchBall, ajudamos também a angariar novos patrocinadores.</p>
     </div>
   </div>
 </header>
@@ -185,10 +195,10 @@ def build():
 <section id="plano" class="opt">
   <div class="wrap">
     <div class="opt-head">
-      <div><p class="kick">A proposta · Naval Basket em campo</p><h2 class="h2 wide">Dois jogos, um jogador e o treinador, todos os meses.</h2>
+      <div><p class="kick">Plano 1 · Conteúdos e redes · Naval Basket em campo</p><h2 class="h2 wide">Dois jogos, um jogador e o treinador, todos os meses.</h2>
         <p class="lead">Cada jogo filmado dá melhores momentos, Reels, fotografias e publicações para várias semanas. Todos os meses juntamos um perfil de jogador e uma análise com o treinador, a gestão das redes e o relatório para a direção e os patrocinadores.</p></div>
       <div class="price"><div class="tab">Preço de tabela <s>{tabela}€ + deslocações</s></div><b>{PRECO}€ <small>+ IVA / mês</small></b><span class="poup">Tudo incluído, com deslocações</span>
-        <p>Pagamento no início de cada mês. Compromisso até ao fim da 1.ª fase (abril) e da 2.ª fase, se o Naval se apurar.</p></div>
+        <p>Pagamento no início de cada mês, a partir de janeiro. Compromisso até ao fim da 1.ª fase (abril) e da 2.ª fase, se o Naval se apurar.</p></div>
     </div>
     <div class="shots">{acoes}</div>
     <table><thead><tr><th>Incluído</th><th>Preço de tabela</th></tr></thead><tbody>
@@ -198,11 +208,20 @@ def build():
       <tr><td>Deslocações à Figueira da Foz e aos jogos fora</td><td>à parte</td></tr>
       <tr><td>Reels, canal de YouTube e relatório</td><td>incluídos</td></tr>
       <tr><td>Página do Naval Basket no Norte Basket, criada e atualizada por nós</td><td>100€</td></tr>
-      <tr><td>Dezembro: arranque a 13/12, com 1 jogo, perfil, análise, canal e página</td><td>125€ + IVA</td></tr>
       <tr class="hl"><td>Naval Basket em campo</td><td>{PRECO}€ + IVA / mês, tudo incluído</td></tr>
 </tbody></table>
     <p class="note">Para comparar: em Portugal, a gestão de redes sociais custa em média cerca de 250€ por mês só com publicações (Zaask), sem jogos filmados, vídeo nem deslocações. Valores acrescidos de IVA. Os conteúdos aumentam a visibilidade do clube e dos patrocinadores; não prometemos números de seguidores nem resultados comerciais.</p>
     <div class="more"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a></div>
+  </div>
+</section>
+
+<section id="matchball" style="background:var(--estudio)">
+  <div class="wrap"><p class="kick">Plano 2 · Marketing, gestão digital e ativação de marca</p><h2 class="h2 wide">Tudo do Plano 1, e novos patrocinadores.</h2>
+    <p class="lead">Com a MatchBall, juntamos uma componente comercial: identificar empresas, preparar propostas de patrocínio, falar com elas e criar conteúdos para valorizar cada marca. O clube paga o mesmo valor mensal e só há comissão sobre os patrocínios novos que trouxermos.</p>
+    <div class="price" style="max-width:520px;margin:28px 0"><div class="tab">Plano 2</div><b>{PRECO}€ <small>+ IVA / mês</small></b><span class="poup">+ 40% dos novos patrocínios angariados</span>
+      <p>Os patrocínios que o clube já tem continuam 100% do clube.</p></div>
+    <div class="ideias mbx">{mb}</div>
+    <p class="note">Exemplo ilustrativo: não prometemos valores de patrocínio. As condições de atribuição dos patrocínios e de pagamento da comissão ficam formalizadas por escrito entre o clube, a MatchBall e a Usina Vídeos. Valores sem IVA.</p>
   </div>
 </section>
 
@@ -222,7 +241,7 @@ def build():
       <p class="note">Incluída na proposta. Fica no Norte Basket, o nosso site de basquetebol, onde os jogos do Naval já são notícia, com um endereço próprio para partilhar.</p></div>
     <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Naval Basket</span></div>
       <div class="mk"><small>Último jogo · CN2</small><b>Campinho 73-77 Naval</b></div>
-      <div class="mk y"><small>Próximo jogo · Sáb 13 dez · 15h00</small><b>Naval × Atómicos</b></div>
+      <div class="mk y"><small>Próximo jogo · Dom 17 jan · 17h00</small><b>Naval × FC Porto B</b></div>
       <img src="{IMG}taca-naval-43-t.jpg" alt="">
       <div class="mk"><small>Notícia</small><b>Naval vence em Vila do Conde e segue na Taça</b></div>
       <div class="mk"><small>Opinião · Jorge Dias</small><b>«O que mudou desde o FC Porto B»</b></div>
@@ -251,13 +270,13 @@ def build():
 </section>
 
 <section class="cta">
-  <div class="wrap"><h2 class="h2 wide">Começamos já no sábado, 13 de dezembro?</h2>
+  <div class="wrap"><h2 class="h2 wide">Começamos no domingo, 17 de janeiro?</h2>
     <p class="lead" style="color:var(--carvao)">Responda por WhatsApp ou e-mail. Valores válidos até {VALIDADE}.</p>
     <div class="row"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Aceitar por WhatsApp</a><a class="btn btn-line" href="{CAL}" target="_blank" rel="noopener">Marcar uma conversa</a><a class="btn btn-line" href="mailto:freireneto@me.com">freireneto@me.com</a></div>
-    <p class="on"><i></i>Freire Neto · Usina Vídeos · +351 912 988 971</p></div>
+    <p class="on"><i></i>Freire Neto · Usina Vídeos · +351 912 988 971 · com João Silva · MatchBall</p></div>
 </section>
 
-<footer><div class="wrap"><a href="/"><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"></a><span>A sua exigência, a nossa assinatura. · © Usina Vídeos</span></div></footer>
+<footer><div class="wrap"><a href="/"><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"></a><span>MatchBall × Usina Vídeos · A sua exigência, a nossa assinatura. · © Usina Vídeos</span></div></footer>
 <script>
 (function(){{var t=document.getElementById('tc'),f=0,r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(t&&!r)setInterval(function(){{f++;var s=Math.floor(f/25),p=function(n){{return('0'+n).slice(-2)}};t.textContent='00:'+p(Math.floor(s/60))+':'+p(s%60)+':'+p(f%25)}},40);}})();
 </script>
