@@ -425,3 +425,55 @@ PAGES.insert(4, dict(
     cta_h2='Tem um clube ou um evento para comunicar?',
     cta_p='Diga-nos a modalidade, a data e o que quer alcançar. Respondemos no mesmo dia, de segunda a sábado.',
 ))
+
+# Stands e concessionários com o Motores e Ação (sugestão do Freire, 13/12/2026).
+PAGES.insert(2, dict(
+    slug='video-stands-concessionarios',
+    nome='Stands e concessionários',
+    title='Vídeo, reviews e diretos para stands e concessionários · Motores e Ação · Usina Vídeos',
+    desc='Reviews e apresentações de carros, lançamentos em direto, podcast gravado na loja e divulgação mensal de ofertas de novos, seminovos e usados, com o Motores e Ação. Peça orçamento.',
+    h1='Vídeo, reviews e diretos para stands e concessionários',
+    resposta=('Com o Motores e Ação, jornalismo automóvel desde 2002, fazemos test drives com review e oferta, apresentações de carros, '
+              'lançamentos em direto a partir do stand, a gravação do podcast Resenha Automotiva na sua loja e um '
+              'serviço mensal de divulgação das suas ofertas de carros novos, seminovos e usados.'),
+    wa_msg='Olá Freire, tenho um stand e gostaria de conhecer os serviços do Motores e Ação.',
+    inclui=[('Test drive com review e oferta', 'O jornalista conduz o carro, conta como anda e fecha com a oferta e o contacto do stand.'),
+            ('Reviews e apresentações', 'Cada modelo apresentado por um jornalista automóvel: o que tem, para quem é e quanto custa.'),
+            ('Ofertas em vídeo', 'Carros novos, seminovos e usados mostrados em vídeo curto, com preço e contacto do stand.'),
+            ('Lançamentos em direto', 'Transmissão ao vivo de lançamentos e eventos no stand, no YouTube, no Facebook e no Instagram.'),
+            ('Podcast na sua loja', 'Gravação da Resenha Automotiva em direto a partir do seu stand, com a sua equipa como convidada.'),
+            ('Divulgação mensal', 'Plano mensal de ofertas, reviews e apresentações no Motores e Ação e nas redes do stand.'),
+            ('Divulgação nas nossas transmissões e meios', 'A sua marca, a sua loja e as suas ofertas nos diretos, no Instagram, no Facebook, no site e no canal de YouTube do Motores e Ação.'),
+            ('Fotografia', 'Fotografias de cada carro para os portais e o site, entregues em 48 horas.')],
+    passos=[('Conversa', 'Que carros quer destacar e que ofertas tem este mês.'),
+            ('Gravação', 'Reviews, ofertas e fotografias no stand, num só dia.'),
+            ('Publicação', 'No Motores e Ação, no YouTube e nas redes, com o contacto do stand.'),
+            ('Mês seguinte', 'Novas ofertas, um direto ou o podcast, e o relatório do mês.')],
+    mostra=('Motores e Ação', 'wide', [
+        ('/img/banner-motoreseacao-1200x300.jpg', 'Motores e Ação · desde 2002', 'Lançamentos, testes e ofertas, com site, canal de YouTube e diretos.'),
+        ('/img/servicos/marca-mea.jpg', 'A marca', 'Assinatura de jornalismo automóvel nos vídeos do seu stand.')]),
+    exemplos=[('https://motoreseacao.com', '/img/mea-toro.jpg', 'Motores e Ação', 'Ensaios, notícias e ofertas no portal de jornalismo automóvel.'),
+              ('https://www.youtube.com/@motoreseacao', '/img/servicos/marca-mea.jpg', 'Canal Motores e Ação no YouTube', 'Reviews, comparativos e diretos.'),
+              ('https://www.youtube.com/@motoreseacao', '/img/servicos/direto-cordial-sextou.jpg', 'Diretos com grafismos', 'Transmissões com convidados, nomes e oráculos.')],
+    testemunhos=[], faltam=['Um stand ou concessionário em Portugal'],
+    faq=[('Que serviços têm para stands?',
+          'Test drives com review e oferta, reviews e apresentações de carros, vídeos de ofertas, lançamentos em direto, o podcast Resenha Automotiva gravado na loja e um plano mensal de divulgação.'),
+         ('Divulgam carros usados e seminovos?',
+          'Sim. Novos, seminovos e usados, com vídeo curto, fotografias, preço e o contacto do stand.'),
+         ('Onde é publicado?',
+          'No Motores e Ação, no canal de YouTube e nas redes do Motores e Ação e do seu stand.'),
+         ('A review é imparcial?',
+          'A review é feita por um jornalista automóvel e diz o que o carro tem e para quem é. Conteúdo pago é identificado como tal.'),
+         ('Podemos aparecer nas transmissões do Motores e Ação?',
+          'Sim. A marca, a loja e as ofertas do stand podem ser divulgadas nos diretos, no Instagram, no Facebook, no site e no canal de YouTube do Motores e Ação, identificadas como publicidade.'),
+         ('Fazem diretos de lançamentos?',
+          'Sim. Transmitimos o lançamento ou o evento a partir do stand, com convidados e grafismos.'),
+         ('Quanto custa o serviço mensal?',
+          'Depende do número de carros, de vídeos e de diretos por mês. Peça orçamento: respondemos no mesmo dia.')],
+    rel=[('/servicos/podcasts-diretos/', 'Podcasts e diretos'), ('/servicos/video-empresas-comercio/', 'Vídeo para empresas'), ('/servicos/campanhas-anuncios/', 'Campanhas e anúncios')],
+    cta_h2='Quer o seu stand no Motores e Ação?',
+    cta_p='Diga-nos que carros e ofertas quer mostrar. Respondemos no mesmo dia, de segunda a sábado.',
+))
+for _p in PAGES:
+    if _p['slug'] == 'podcasts-diretos':
+        _p['inclui'].append(('Gravação em loja', 'O podcast ou o direto feito a partir do seu stand, loja ou espaço, com a sua equipa.'))

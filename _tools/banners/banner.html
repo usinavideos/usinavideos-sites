@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:A;font-weight:400;src:url(archivo-latin-400-normal.woff2)}
+@font-face{font-family:A;font-weight:700;src:url(archivo-latin-700-normal.woff2)}
+@font-face{font-family:A;font-weight:800;src:url(archivo-latin-800-normal.woff2)}
+@font-face{font-family:A;font-weight:900;src:url(archivo-latin-900-normal.woff2)}
+*{box-sizing:border-box}html,body{margin:0}
+#b{position:relative;overflow:hidden;background:#211E1F;color:#F4F4F1;font-family:A,sans-serif;display:flex}
+.ph{position:relative;background-size:cover;background-position:center}
+.ph{flex:none}
+.vis{position:absolute;inset:8%;pointer-events:none}
+.vis i{position:absolute;width:22px;height:22px;border:3px solid #F4F4F1}
+.vis i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.vis i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.vis i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.vis i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.rec{text-shadow:0 1px 6px rgba(0,0,0,.6);position:absolute;top:0;left:32px;font:800 15px A;letter-spacing:.1em;display:flex;align-items:center;gap:7px;padding-top:2px}
+.rec b{width:11px;height:11px;border-radius:50%;background:#D0252F;display:block}
+.tx{display:flex;flex-direction:column;justify-content:center;gap:var(--g,14px);padding:var(--p,36px)}
+.logo{height:var(--lh,30px);display:block;align-self:flex-start}
+.k{font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#E5AE29;font-size:var(--ks,14px)}
+h1{margin:0;font-weight:900;font-stretch:112%;line-height:.98;font-size:var(--hs,46px);letter-spacing:-.01em;text-wrap:balance}
+p{margin:0;font-size:var(--ps,18px);line-height:1.35;color:#DAD6D2;text-wrap:pretty}
+.cta{align-self:flex-start;background:#E5AE29;color:#211E1F;font-weight:900;font-size:var(--cs,18px);padding:var(--cp,12px 20px);border-radius:999px;white-space:nowrap}
+.mea{display:flex;align-items:center;gap:8px;font-size:var(--ms,12px);color:#A9A3A0;font-weight:700}
+.mea img{height:var(--mh,26px)}
+</style></head><body><div id="b"></div><script>
+const q=new URLSearchParams(location.search);const W=+q.get('w'),H=+q.get('h'),C=q.get('c');
+const T={prod:{k:'A produtora do Motores e Ação',h:'Vídeo, fotografia e sites no Grande Porto.',p:'Imóveis, stands, empresas e desporto. Fotos em 48 h, vídeos em 72 h.',cta:'usinavideos.pt →',img:'../../img/foz-drone.jpg'},
+ stand:{k:'Para stands e concessionários',h:'O seu stand em vídeo.',p:'Test drives com review e oferta, diretos e divulgação mensal no Motores e Ação.',cta:'Pedir proposta →',img:'../../img/mea-toro.jpg'}}[C];
+const b=document.getElementById('b');b.style.width=W+'px';const K=Math.max(1,W/420);document.head.insertAdjacentHTML('beforeend',`<style>.vis i{width:${22*K}px;height:${22*K}px;border-width:${3*K}px}.rec{font-size:${15*K}px;left:${32*K}px;gap:${7*K}px}.rec b{width:${11*K}px;height:${11*K}px}</style>`);b.style.height=H+'px';
+const F={'1200x300':{v:0,ph:.42,p:30,g:9,lh:24,ks:13,hs:42,ps:17,cs:16,cp:'10px 18px',pp:1},
+ '970x250':{v:0,ph:.40,p:24,g:7,lh:20,ks:11,hs:34,ps:14,cs:14,cp:'8px 15px',pp:1},
+ '300x250':{v:1,ph:.36,p:16,g:6,lh:16,ks:9,hs:22,ps:0,cs:12,cp:'7px 12px'},
+ '300x600':{v:1,ph:.40,p:22,g:10,lh:20,ks:10,hs:32,ps:14,cs:14,cp:'9px 15px',pp:1,mea:1,mh:20,ms:10},
+ '1080x1350':{v:1,ph:.40,p:68,g:26,lh:54,ks:24,hs:90,ps:32,cs:32,cp:'20px 34px',pp:1,mea:1,mh:46,ms:22},
+ '1080x1920':{v:1,ph:.48,p:76,g:30,lh:60,ks:27,hs:104,ps:36,cs:36,cp:'22px 38px',pp:1,mea:1,mh:52,ms:24}}[W+'x'+H];
+const SH=W>600?{prod:'Vídeo e fotografia no Porto',stand:'O seu stand em vídeo'}[C]:{prod:'Vídeo e fotografia',stand:'O seu stand em vídeo'}[C];
+const logo=hh=>`<img class="logo" src="../../img/logo/usina-horizontal-claro.svg" style="height:${hh}px">`;
+const mea='<div class="mea"><img src="mea.png">Motores e Ação · desde 2002</div>';
+const ph=(w,h,rec)=>`<div class="ph" style="background-image:url(${T.img});width:${w};height:${h}"><div class="vis">${rec?'<i></i><i></i><i></i><i></i><span class="rec"><b></b>REC</span>':''}</div></div>`;
+if(!F){ // 728x90 e 320x100
+  const big=W>600;
+  b.style.flexDirection='row';
+  b.innerHTML=(big?ph(Math.round(W*.24)+'px','100%',0):'')+`<div class="tx" style="flex:1;--p:0 ${big?20:12}px;flex-direction:row;align-items:center;justify-content:space-between;gap:10px"><div style="display:flex;flex-direction:column;gap:5px">${logo(big?20:15)}<h1 style="--hs:${big?24:17}px;white-space:nowrap">${SH}</h1></div><span class="cta" style="align-self:center;--cs:${big?15:12}px;--cp:${big?'9px 15px':'7px 10px'}">${big?T.cta:'Saber mais →'}</span></div>`;
+} else {
+  const st=`--p:${F.p}px;--g:${F.g}px;--ks:${F.ks}px;--hs:${F.hs}px;--ps:${F.ps}px;--cs:${F.cs}px;--cp:${F.cp};--mh:${F.mh||20}px;--ms:${F.ms||11}px`;
+  const tx=`<div class="tx" style="flex:1;${st}">${logo(F.lh)}<span class="k">${T.k}</span><h1>${T.h}</h1>${F.pp?`<p>${T.p}</p>`:''}<span class="cta">${T.cta}</span>${F.mea?mea:''}</div>`;
+  if(F.v){b.style.flexDirection='column';b.innerHTML=ph('100%',Math.round(H*F.ph)+'px',W>=300&&H>=600||W>=1000)+tx;}
+  else{b.style.flexDirection='row';b.innerHTML=tx+ph(Math.round(W*F.ph)+'px','100%',1);}
+}
+</script></body></html>
