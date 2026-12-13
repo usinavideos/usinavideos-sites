@@ -484,6 +484,7 @@ NOTICIAS = [dict(
             'O CD Aves era 9.º, com 4 vitórias e 6 derrotas. Classificação: FPB.']),
     ],
     fotos=GAL_RA,
+    ficha='<h2>Ficha do jogo</h2>\n<table class="box"><tbody>\n<tr><th scope="row">Competição</th><td>Campeonato Nacional da 2.ª Divisão Masculina · 1.ª fase, Série A · 11.ª jornada</td></tr>\n<tr><th scope="row">Data e hora</th><td>Sábado, 12 de dezembro de 2026 · 15:00</td></tr>\n<tr><th scope="row">Local</th><td>Pavilhão de Desportos de Vila do Conde</td></tr>\n<tr><th scope="row">Resultado</th><td><b>CDJ Régio 70-56 CD Aves</b></td></tr>\n<tr><th scope="row">Por períodos</th><td>20-13 · 10-13 · 20-9 · 20-21 (intervalo 30-26)</td></tr>\n<tr><th scope="row">Árbitros</th><td>Diogo Sousa (principal) e Tiago Faro (auxiliar)</td></tr>\n<tr><th scope="row">Mesa</th><td>Catarina Almeida (marcadora), António Almeida (cronometrista), Joaquim Serrão (24 segundos)</td></tr>\n</tbody></table>\n<h2>Pontos por jogador</h2>\n<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">\n<table class="box"><caption style="text-align:left;font-weight:700;padding:6px 0">CDJ Régio · 70</caption><thead><tr><th>N.º</th><th>Jogador</th><th>Pts</th></tr></thead><tbody>\n<tr><td>11</td><td>Diego Sousa</td><td><b>18</b></td></tr><tr><td>21</td><td>Diogo Mendes</td><td>14</td></tr><tr><td>6</td><td>Afonso Gonçalves</td><td>10</td></tr><tr><td>5</td><td>Almeida</td><td>9</td></tr><tr><td>44</td><td>Monteiro</td><td>9</td></tr><tr><td>2</td><td>Vasco Azevedo</td><td>8</td></tr><tr><td>16</td><td>Pedro Lima</td><td>2</td></tr></tbody></table>\n<table class="box"><caption style="text-align:left;font-weight:700;padding:6px 0">CD Aves · 56</caption><thead><tr><th>N.º</th><th>Jogador</th><th>Pts</th></tr></thead><tbody>\n<tr><td>5</td><td>Pinto</td><td><b>11</b></td></tr><tr><td>23</td><td>Ucuahamba</td><td><b>11</b></td></tr><tr><td>10</td><td>Faria</td><td>8</td></tr><tr><td>44</td><td>Fernandes</td><td>8</td></tr><tr><td>7</td><td>Freitas</td><td>6</td></tr><tr><td>13</td><td>Martinho</td><td>6</td></tr><tr><td>9</td><td>Ribeiro</td><td>2</td></tr><tr><td>17</td><td>Miranda</td><td>2</td></tr><tr><td>20</td><td>Chengules</td><td>2</td></tr></tbody></table></div>\n<p class="src">Ficha: FPB. Pontos: placar do pavilhão. As estatísticas individuais completas entram quando a FPB as publicar.</p>\n',
     reel='/nortebasket/video/regio-aves-reel',
     videos=[('/nortebasket/video/regio-aves-melhores-momentos', 'Melhores momentos: os 16 lances do jogo · Vídeo Freire Neto / Usina Vídeos')],
     resultados=RA_1212,
@@ -1032,9 +1033,23 @@ def head(titulo, desc, url, extra='', img=None):
 """
 
 
+CONTACTO_NB = '''<section class="nbct" id="contacto-nb" aria-labelledby="nbct-t"><div class="wrap"><img src="/img/equipa/freire-neto-quadrado.jpg" alt="Freire Neto" width="96" height="96" loading="lazy">
+<div><h2 id="nbct-t">Quer uma cobertura assim para o seu clube ou atleta?</h2>
+<p>Fale diretamente com <b>Freire Neto</b>, da Usina Vídeos: fotografia de jogo, lances em vídeo, highlights de atleta, diretos e redes sociais do clube.</p>
+<p class="nbl"><a class="wa" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20vi%20o%20Norte%20Basket%20e%20quero%20saber%20mais%20sobre%20a%20cobertura%20do%20meu%20clube.">WhatsApp +351 912 988 971</a><a href="mailto:freireneto@me.com?subject=Cobertura%20Norte%20Basket">freireneto@me.com</a><a href="tel:+351912988971">Ligar</a></p>
+<p class="mut">Resposta no próprio dia · sem compromisso · preços + IVA</p></div></div></section>
+<nav class="nbbar" aria-label="Contactos"><a class="wa" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20vi%20o%20Norte%20Basket%20e%20quero%20saber%20mais%20sobre%20a%20cobertura%20do%20meu%20clube." aria-label="Fale comigo: WhatsApp Freire Neto"><img src="/img/equipa/freire-neto-quadrado.jpg" alt="" width="30" height="30">WhatsApp</a><a href="mailto:freireneto@me.com?subject=Cobertura%20Norte%20Basket">E-mail</a></nav>
+<style id="nbctcss">.nbct{padding:40px 0;border-top:1px solid rgba(255,255,255,.12)}.nbct .wrap{display:flex;gap:20px;align-items:flex-start}.nbct img{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #E8772E;flex:none}.nbct h2{margin:0 0 8px}.nbct p{margin:0 0 10px}.nbl{display:flex;flex-wrap:wrap;gap:10px}.nbl a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid currentColor;text-decoration:none;font-weight:700}.nbl a.wa{background:#1E9E4A;border-color:#1E9E4A;color:#fff}
+.nbbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(11,31,58,.97);border-top:2px solid #E8772E}
+.nbbar a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;background:#fff;color:#0B1F3A;text-decoration:none;font-weight:700;font-size:15px}.nbbar a.wa{background:#1E9E4A;color:#fff}.nbbar img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+body{padding-bottom:80px}@media(min-width:900px){.nbbar{left:auto;right:18px;bottom:18px;grid-template-columns:auto auto;border:2px solid #E8772E;border-radius:22px}.nbbar a{padding:0 18px}body{padding-bottom:0}}
+@media(max-width:600px){.nbct .wrap{flex-direction:column}}@media print{.nbbar{display:none}}</style>
+'''
+
+
 def footer():
     links = ' · '.join(f'<a href="{e(u)}">{e(n)}</a>' for u, _, n, _, _ in SITES)
-    return ('<footer><div class="wrap"><span>© 2026 Norte Basket · Cobertura completa do basquetebol do Norte</span>'
+    return (CONTACTO_NB + '<footer><div class="wrap"><span>© 2026 Norte Basket · Cobertura completa do basquetebol do Norte</span>'
             '<span>Produção: <a href="https://usinavideos.pt/">Usina Vídeos</a></span></div>'
             f'<div class="wrap fnet"><span>Da mesma casa: {links}</span></div></footer>\n' + LBJS + '\n</body>\n</html>\n')
 
@@ -1279,6 +1294,7 @@ def noticia(n):
 {corpo}
 {('<div class="res">' + board(n['resultados']) + '</div>') if n.get('resultados') else ''}
 {('<h2>Os vídeos</h2>' + ''.join(f'<figure style="margin:0 0 24px"><video controls playsinline preload="none" poster="{u}.jpg" width="1280" height="720" style="width:100%;height:auto;border-radius:8px;background:#000"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)}</figcaption></figure>' for u, t in n['videos'])) if n.get('videos') else ''}
+{n.get('ficha','')}
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Os lances</h2><div class="lances">' + ''.join(f'<figure><video controls playsinline preload="none" poster="{u}.jpg" width="720" height="1280"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)} · Vídeo: Usina Vídeos</figcaption></figure>' for u, t in n['lances']) + '</div>') if n.get('lances') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
