@@ -67,6 +67,14 @@ EXTRA = """
 .cta-end .acts{display:flex;flex-wrap:wrap;gap:12px}
 .cta-end .btn-dark{background:var(--carvao);color:#F4F4F1;border-color:var(--carvao)}
 footer .wrap>div{display:flex;flex-wrap:wrap;gap:8px 18px}footer .wrap>div a{margin-right:0}
+.mostra{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;align-items:start;margin:0}
+.mostra figure{margin:0}.mostra img{width:100%;display:block;border-radius:14px;border:1px solid var(--linha);background:#fff}
+.mostra.phone img{border-radius:26px;border:8px solid var(--carvao);aspect-ratio:390/760;object-fit:cover;object-position:top}
+.mostra.wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.mostra figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--cinza)}.mostra figcaption b{display:block;color:var(--carvao);font-size:17px}
+.mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/9;background:var(--estudio);margin-top:26px}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){.mapa{aspect-ratio:4/5}}
 .rel{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .rel a{display:inline-block;padding:10px 16px;border:1px solid var(--carvao);border-radius:999px;color:var(--carvao);text-decoration:none;font-weight:600}
 """
@@ -86,7 +94,7 @@ PAGES = [dict(
             ('Vídeo-reportagem', 'A casa contada piso a piso, em horizontal para o YouTube e os portais.'),
             ('Reel vertical', 'Versão curta para Instagram, Facebook, TikTok e Shorts.'),
             ('Drone', 'Planos aéreos da envolvente, quando o local e as regras de voo o permitem.'),
-            ('Página do imóvel', 'Um endereço próprio com fotos, vídeo, ficha e botões de contacto para o consultor.'),
+            ('Página especial do imóvel', 'Um endereço próprio com fotos, vídeo, localização, serviços próximos e os contactos do consultor.'),
             ('Decoração virtual', 'Sugestões para casas vazias, sempre identificadas como simulação.')],
     passos=[('Pedido', 'Fala connosco por WhatsApp ou pela agenda online. Respondemos no mesmo dia.'),
             ('Marcação', 'Combinamos o dia e a hora com melhor luz e o que preparar no imóvel.'),
@@ -164,6 +172,17 @@ def page(p, css):
                if tst else '<!-- testemunhos: aguardam textos reais e autorizados -->')
     faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in p['faq'])
     rel = ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in p['rel'])
+    mostra = ''
+    if p.get('mostra'):
+        mh, mk, items = p['mostra']
+        figs = ''.join(f'<figure><img src="{i}" alt="{e(t)}" loading="lazy"><figcaption><b>{e(t)}</b>{e(d)}</figcaption></figure>' for i, t, d in items)
+        mapa = ''
+        if p.get('mapa'):
+            q, leg = p['mapa']
+            from urllib.parse import quote
+            mapa = f'<div class="mapa"><iframe src="https://www.google.com/maps?q={quote(q)}&amp;z=13&amp;output=embed" title="{e(leg)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="mais" style="font-size:15px;color:var(--cinza);margin:10px 0 0">{e(leg)}</p>'
+        mostra = f'<section class="sv alt"><div class="wrap"><h2>{e(mh)}</h2><div class="mostra {mk}">{figs}</div>{mapa}</div></section>'
+
     return f'''<!doctype html>
 <html lang="pt-PT">
 <head>
@@ -173,7 +192,7 @@ def page(p, css):
 <meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}">
-<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}{poster}"><meta property="og:locale" content="pt_PT">
+<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{poster if poster.startswith("http") else SITE + poster}"><meta property="og:locale" content="pt_PT">
 <link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
 <meta name="theme-color" content="#211E1F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -196,7 +215,8 @@ def page(p, css):
 </div></header>
 <main>
 <section class="sv"><div class="wrap"><h2>O que inclui</h2><ul class="inc">{inc}</ul></div></section>
-<section class="sv alt"><div class="wrap"><h2>Como funciona</h2><ol class="steps">{steps}</ol></div></section>
+{mostra}
+<section class="sv{' alt' if not mostra else ''}"><div class="wrap"><h2>Como funciona</h2><ol class="steps">{steps}</ol></div></section>
 <section class="sv"><div class="wrap"><h2>Trabalhos reais</h2>
   {ytb}
   <div class="ex">{ex}</div></div></section>
@@ -220,10 +240,14 @@ def page(p, css):
 
 RESUMO = {
     'video-fotografia-imoveis-porto': 'Fotografia, vídeo, drone e página própria para cada imóvel.',
+    'pagina-especial-imovel': 'Uma página só para o seu imóvel, com vídeo, mapa e os seus contactos.',
     'video-empresas-comercio': 'Institucionais, reportagens e fotografia para lojas, stands e restauração.',
-    'desporto-highlights-basquetebol': 'Jogos, highlights e perfis de atletas para clubes e jogadores.',
-    'redes-sociais': 'Reels, carrosséis e gestão de Instagram, Facebook, YouTube e TikTok.',
-    'sites-landing-pages': 'Sites, landing pages e páginas por imóvel com contacto direto.',
+    'desporto-highlights-basquetebol': 'Perfis, entrevistas, highlights, fotos, reportagens e blogue para equipas.',
+    'marketing-clubes-eventos-desportivos': 'Plano, patrocinadores, imprensa e cobertura de clubes e eventos.',
+    'redes-sociais': 'Criação de páginas, canais e perfis, Reels, carrosséis e gestão das redes.',
+    'sites-landing-pages': 'Sites para empreendimentos, projetos, propostas e ideias.',
+    'identidade-visual-marca': 'Logótipo, cores, ilustrações, manual de uso e aplicações da marca.',
+    'podcasts-diretos': 'Podcasts, entrevistas e transmissões ao vivo, com cortes para as redes.',
     'campanhas-anuncios': 'Anúncios no Facebook e no Instagram, com os contactos direto para si.',
 }
 

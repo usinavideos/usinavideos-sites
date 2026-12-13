@@ -44,6 +44,13 @@ EXTRA2 = """
 .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
 .nums div{border-top:3px solid var(--carvao);padding-top:14px}.nums b{display:block;font-size:clamp(30px,3.4vw,44px);line-height:1}
 .nums span{display:block;margin-top:8px;font-size:16px;line-height:1.4}
+.faqg .gimg{width:100%;max-width:560px;aspect-ratio:16/7;object-fit:cover;border-radius:14px;display:block;margin:14px 0 4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block}
+.gal figcaption{font-size:14px;color:var(--cinza);margin-top:6px}
+.mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/9;background:var(--estudio)}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){.mapa{aspect-ratio:4/5}}
 .txt p{font-size:18px;line-height:1.65;max-width:68ch;margin:0 0 16px}
 """
 
@@ -75,7 +82,8 @@ def shell(*, slug, title, desc, crumb, h1, ans, body, ld, og_img='/img/foz-drone
 </div></header>
 <main>{body}</main>'''
     base = re.sub(r'<header class="sv-hero">.*</main>', lambda m: hero, base, flags=re.S)
-    base = re.sub(r'<script>\(function\(\)\{var b=document.querySelector\(\'\.yt.*?</script>\n', '', base, flags=re.S)
+    if 'data-yt=' not in body:
+        base = re.sub(r'<script>\(function\(\)\{var b=document.querySelector\(\'\.yt.*?</script>\n', '', base, flags=re.S)
     return base
 
 
@@ -109,14 +117,16 @@ def org_ld():
 def faq_page():
     gerais = {q for q, _ in FAQ_GERAL}
     grupos = [('gerais', 'Perguntas gerais', None, FAQ_GERAL)]
+    IMG = {'gerais': '/img/foz-drone.jpg'}
     for p in sv.PAGES:
         grupos.append((p['slug'], p['nome'], f"/servicos/{p['slug']}/", [(q, a) for q, a in p['faq'] if q not in gerais]))
+        IMG[p['slug']] = (p.get('mostra') or (0, 0, [[p['exemplos'][0][1]]]))[2][0][0] if p['slug'] in ('identidade-visual-marca', 'podcasts-diretos') else p['exemplos'][0][1]
     toc = ''.join(f'<li><a href="#{g}">{e(n)}</a></li>' for g, n, _, _ in grupos)
     secs = ''
     todas = []
     for g, n, href, faqs in grupos:
         mais = f'<p class="mais"><a href="{href}">Ver a página de {e(n[0].lower() + n[1:])} ›</a></p>' if href else ''
-        secs += f'<div class="faqg" id="{g}"><h2>{e(n)}</h2>{mais}' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faqs) + '</div>'
+        secs += f'<div class="faqg" id="{g}"><h2>{e(n)}</h2>{mais}<img class="gimg" src="{IMG[g]}" alt="{e(n)}" loading="lazy">' + ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in faqs) + '</div>'
         todas += [(q if not href else f'{q} ({n})', a) for q, a in faqs]
     body = f'''<section class="sv"><div class="wrap"><ul class="toc">{toc}</ul></div></section>
 <section class="sv alt faq" style="padding-top:40px"><div class="wrap">{secs}</div></section>
@@ -137,6 +147,14 @@ def sobre_page():
 <p>Tratamos cada trabalho como uma reportagem. Primeiro percebemos o que torna o imóvel, a empresa ou o atleta diferente. Depois captamos isso com rigor e contamo-lo com clareza, em vídeo, fotografia e texto.</p>
 <p>Freire Neto é jornalista credenciado desde 1997 e fundou em 2002 o Motores e Ação, um meio de jornalismo automóvel com site, canal de YouTube e emissões em direto. Essa experiência de redação e de reportagem é a base de tudo o que a Usina faz: textos claros, imagens que mostram o essencial e prazos cumpridos.</p>
 </div></section>
+<section class="sv"><div class="wrap"><h2>Trabalho recente</h2>
+<div class="yt"><button type="button" data-yt="MqBnFBVqqEM" aria-label="Ver o vídeo: moradia T3 em Folgosa, Maia"><img src="/img/blog/folgosa-fachada.jpg" alt="Moradia T3 em Folgosa, Maia" loading="lazy"><span></span></button></div>
+<div class="gal">
+  <figure><img src="/img/blog/folgosa-sala.jpg" alt="Sala de moradia em Folgosa" loading="lazy"><figcaption>Fotografia de imóveis · Folgosa, Maia</figcaption></figure>
+  <figure><img src="/img/foz-drone.jpg" alt="Drone na Foz do Douro" loading="lazy"><figcaption>Drone · Foz do Douro, Porto</figcaption></figure>
+  <figure><img src="/cdjregio/img/taca-naval-39.jpg" alt="Jogo de basquetebol do CD José Régio" loading="lazy"><figcaption>Desporto · CD José Régio, Vila do Conde</figcaption></figure>
+  <figure><img src="/img/mea-toro.jpg" alt="Ensaio do Motores e Ação" loading="lazy"><figcaption>Jornalismo automóvel · Motores e Ação</figcaption></figure>
+</div></div></section>
 <section class="sv alt"><div class="wrap"><h2>Quem somos</h2><div class="people2">
   <div class="p"><img src="/img/equipa/freire-neto-quadrado.jpg" alt="Freire Neto" loading="lazy"><div><h3>Freire Neto</h3><p>Direção, reportagem e imagem. Jornalista desde 1997, fundador do Motores e Ação.</p></div></div>
   <div class="p"><span class="ini" aria-hidden="true">SF</span><div><h3>Sandra Freire</h3><p>Edição, produção e administração. 20 anos de televisão e produtoras.</p></div></div>
@@ -176,14 +194,17 @@ def contacto_page():
   <div class="card"><h3>Onde estamos</h3><p>Vila do Conde, Porto</p><small>Vamos ter consigo: não há atendimento ao público em loja.</small></div>
   <div class="card"><h3>Zonas</h3><p>Grande Porto e Norte</p><small>{', '.join(CIDADES)}. Outras zonas por orçamento.</small></div>
 </div></div></section>
-<section class="sv"><div class="wrap"><h2>Para um orçamento rápido, diga-nos</h2><ul class="chk">
+<section class="sv"><div class="wrap"><h2>Onde trabalhamos</h2>
+<div class="mapa"><iframe src="https://www.google.com/maps?q=Vila%20do%20Conde%2C%20Portugal&amp;z=10&amp;output=embed" title="Mapa: Vila do Conde e o Grande Porto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<p style="font-size:15px;color:var(--cinza);margin:10px 0 0">Estamos em Vila do Conde e vamos ter consigo em todo o Grande Porto e no Norte.</p></div></section>
+<section class="sv alt"><div class="wrap"><h2>Para um orçamento rápido, diga-nos</h2><ul class="chk">
   <li>Que serviço procura (fotografia, vídeo, drone, redes, site ou campanha).</li>
   <li>A zona ou o concelho onde é o trabalho.</li>
   <li>No caso de um imóvel: tipologia, área e se tem exterior ou jardim.</li>
   <li>A data que tem em mente.</li>
   <li>Onde vai usar os conteúdos (portais, redes, site, anúncios).</li>
 </ul></div></section>
-<section class="sv alt"><div class="wrap"><h2>Redes</h2><ul class="rel">
+<section class="sv"><div class="wrap"><h2>Redes</h2><ul class="rel">
   <li><a href="https://www.instagram.com/usina.videos/">Instagram @usina.videos</a></li><li><a href="https://www.facebook.com/profile.php?id=61596609981238">Facebook</a></li>
   <li><a href="https://www.youtube.com/@DicasdoFreire/">YouTube Dicas do Freire</a></li><li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li>
 </ul></div></section>'''
