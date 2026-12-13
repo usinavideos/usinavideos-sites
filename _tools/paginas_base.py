@@ -300,11 +300,11 @@ def main():
         d = os.path.join(ROOT, slug)
         os.makedirs(d, exist_ok=True)
         h = fn()
-        if slug == 'contacto':
+        if slug == 'contacto' and not sv.SO_PT:
             h = h.replace(f'<link rel="canonical" href="{SITE}/contacto/">', f'<link rel="canonical" href="{SITE}/contacto/"><link rel="alternate" hreflang="pt-PT" href="{SITE}/contacto/"><link rel="alternate" hreflang="en" href="{SITE}/en/contact/"><link rel="alternate" hreflang="es" href="{SITE}/es/contacto/"><link rel="alternate" hreflang="x-default" href="{SITE}/contacto/">')
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(h)
         print(slug + '/')
-    for lang in ('en', 'es'):
+    for lang in (() if sv.SO_PT else ('en', 'es')):
         d = os.path.join(ROOT, CT[lang]['slug'])
         os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(contacto_i18n(lang))

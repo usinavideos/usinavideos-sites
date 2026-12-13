@@ -137,6 +137,9 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'servicos_dad
 
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'servicos_i18n.py'), encoding='utf-8').read())
+SO_PT = '--so-pt' in sys.argv  # publicar só em português (traduções ainda em revisão)
+if SO_PT:
+    TR = {'en': {}, 'es': {}}
 
 
 def path(slug, lang='pt'):
@@ -181,6 +184,8 @@ def loc(p, lang):
 
 
 def hreflang(slug_or_none, lang):
+    if SO_PT:
+        return ''
     if slug_or_none is None:  # índice
         alts = {'pt': SITE + '/servicos/', 'en': SITE + UI['en']['svc_path'], 'es': SITE + UI['es']['svc_path']}
     else:
@@ -380,7 +385,7 @@ def write(rel, html_):
 
 def main():
     css = home_css()
-    for lang in ('pt', 'en', 'es'):
+    for lang in (('pt',) if SO_PT else ('pt', 'en', 'es')):
         for p in PAGES:
             if lang == 'pt' or p['slug'] in TR[lang]:
                 write(path(p['slug'], lang), page(loc(p, lang), css))

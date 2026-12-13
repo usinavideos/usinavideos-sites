@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sites para empreendimentos, projetos, propostas e ideias no Porto · Usina Vídeos</title>
+<meta name="description" content="Sites e landing pages para empreendimentos, projetos, propostas e ideias, com vídeo, fotografias e contactos diretos. Em português, inglês, espanhol e francês. Peça orçamento.">
+<link rel="canonical" href="https://usinavideos.pt/servicos/sites-landing-pages/">
+<meta property="og:title" content="Sites para empreendimentos, projetos, propostas e ideias no Porto · Usina Vídeos"><meta property="og:description" content="Sites e landing pages para empreendimentos, projetos, propostas e ideias, com vídeo, fotografias e contactos diretos. Em português, inglês, espanhol e francês. Peça orçamento.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://usinavideos.pt/servicos/sites-landing-pages/"><meta property="og:image" content="https://usinavideos.pt/img/coral-fachada.jpg"><meta property="og:locale" content="pt_PT">
+<link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
+<meta name="theme-color" content="#211E1F">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carvao:#211E1F;   /* logo charcoal */
+  --estudio:#F4F4F1;  /* studio wall */
+  --cinza:#77716E;
+  --linha:#D9D6D2;
+  --amarelo:#E5AE29;  /* logo yellow */
+  --rec:#D0252F;      /* logo red, used only for REC */
+  --verde:#3EB15C;    /* logo green, used only for "online" */
+  --wide:125; --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--estudio);color:var(--carvao);font-family:Archivo,system-ui,sans-serif;font-variation-settings:"wdth" 100;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px}
+.wide{font-stretch:125%;font-variation-settings:"wdth" 125;font-weight:800;letter-spacing:-.02em;line-height:.98}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:4px;font-weight:700;text-decoration:none;font-size:16px;line-height:1}
+.btn-y{background:var(--amarelo);color:var(--carvao)}
+.btn-y:hover{background:#F0BD3A}
+.btn-line{border:1.5px solid currentColor}
+
+/* NAV */
+.nav{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;gap:20px;padding:14px var(--pad);color:#fff;transition:background .3s,color .3s}
+.nav.solid{background:var(--estudio);color:var(--carvao);box-shadow:0 1px 0 var(--linha)}
+.nav .logo img{height:30px;width:auto}
+.nav .logo .dark{display:none}.nav.solid .logo .light{display:none}.nav.solid .logo .dark{display:block}
+.nav .links{display:flex;gap:22px;margin-left:auto}
+.nav .links a{text-decoration:none;font-weight:600;font-size:15px}
+.nav .links a:hover{color:var(--amarelo)}
+.nav .lang{display:flex;gap:8px;font-size:13px;font-weight:600;opacity:.8}
+.nav .lang a{text-decoration:none}
+.nav .btn{padding:11px 18px;font-size:14px}
+@media (max-width:900px){.nav .links,.nav .lang{display:none}}
+
+/* HERO — the viewfinder */
+.vf{height:230vh;position:relative;background:var(--carvao)}
+.vf-stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.vf-frame{position:absolute;inset:calc(var(--i,1)*12vh) calc(var(--i,1)*9vw);border-radius:calc(var(--i,1)*6px);overflow:hidden;background:#000}
+.vf-frame video,.vf-frame img{width:100%;height:100%;object-fit:cover}
+.vf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(33,30,31,.35),rgba(33,30,31,0) 30%,rgba(33,30,31,0) 55%,rgba(33,30,31,.75))}
+.vf-ui{position:absolute;inset:calc(var(--i,1)*12vh + 18px + (1 - var(--i,1))*64px) calc(var(--i,1)*9vw + 18px) calc(var(--i,1)*12vh + 18px);pointer-events:none;color:#fff;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.vf-ui .c{position:absolute;width:28px;height:28px;border:2px solid rgba(255,255,255,.85)}
+.vf-ui .tl{top:0;left:0;border-right:0;border-bottom:0}.vf-ui .tr{top:0;right:0;border-left:0;border-bottom:0}
+.vf-ui .bl{bottom:0;left:0;border-right:0;border-top:0}.vf-ui .br{bottom:0;right:0;border-left:0;border-top:0}
+.vf-rec{position:absolute;top:6px;left:44px;display:flex;align-items:center;gap:8px}
+.vf-rec i{width:10px;height:10px;border-radius:50%;background:var(--rec);animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.vf-tc{position:absolute;top:6px;right:44px}
+.vf-place{position:absolute;bottom:6px;right:44px;opacity:.9}
+.vf-copy{position:absolute;left:calc(var(--i,1)*9vw + var(--pad));right:calc(var(--i,1)*9vw + var(--pad));bottom:calc(10vh + var(--i,1)*4vh);color:#fff;max-width:1240px;margin:0 auto}
+.vf-copy h1{font-size:clamp(40px,6.6vw,104px);margin:0;max-width:15ch}
+.vf-copy p{font-size:clamp(17px,1.6vw,21px);max-width:52ch;margin:22px 0 28px;opacity:.92}
+.vf-copy .acts{display:flex;gap:12px;flex-wrap:wrap}
+.vf-copy .btn-line{color:#fff}
+@media (max-width:700px){.vf{height:180vh}.vf-frame,.vf-ui{inset:calc(var(--i,1)*9vh) calc(var(--i,1)*5vw)}.vf-ui{inset:calc(var(--i,1)*9vh + 12px) calc(var(--i,1)*5vw + 12px)}.vf-place{display:none}}
+
+/* trust strip */
+.trust{background:var(--carvao);color:#CFCAC6;padding:26px 0 30px}
+.trust .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline}
+.trust span{font-size:15px}
+.trust b{color:#fff;font-weight:700;font-size:18px;font-stretch:112%}
+
+section{padding:clamp(72px,10vw,128px) 0}
+.h2{font-size:clamp(34px,5vw,64px);margin:0 0 28px;max-width:18ch}
+.lead{font-size:19px;max-width:58ch;color:#4A4543;margin:0}
+
+/* about */
+.about .grid{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.about .people{display:grid;gap:22px;margin-top:8px}
+.person{display:grid;grid-template-columns:84px 1fr;gap:18px;align-items:center}
+.person img,.person .ini{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--amarelo);display:grid;place-items:center;font-weight:800;font-size:26px}
+.person h3{margin:0;font-size:19px}.person p{margin:2px 0 0;color:var(--cinza);font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);margin-top:56px;border:1px solid var(--linha)}
+.facts div{background:var(--estudio);padding:22px}
+.facts b{display:block;font-size:clamp(28px,3vw,40px);font-stretch:125%;font-weight:800;line-height:1}
+.facts span{font-size:15px;color:var(--cinza)}
+@media (max-width:800px){.about .grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+
+/* services: a shot list */
+.svc{background:#fff}
+.shots{margin-top:40px;border-top:2px solid var(--carvao)}
+.shot{display:grid;grid-template-columns:minmax(200px,1fr) 1.6fr 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.shot h3{margin:0;font-size:clamp(22px,2.4vw,30px)}
+.shot p{margin:0;color:#4A4543}
+.shot .fmt{font-size:14px;color:var(--cinza)}
+a.shot{color:inherit;text-decoration:none}a.shot h3:after{content:" ›";color:var(--amarelo)}a.shot:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+@media (max-width:800px){.shot{grid-template-columns:1fr;gap:6px}}
+.svc .note{margin-top:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.svc .note p{margin:0;max-width:60ch}
+
+/* work */
+.work .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:22px;margin-top:44px}
+.case{grid-column:span 6;text-decoration:none;display:block}
+.case.big{grid-column:span 12}
+.case.third{grid-column:span 4}
+.case figure{margin:0;overflow:hidden;border-radius:4px;background:#ddd;aspect-ratio:16/10}
+.case.big figure{aspect-ratio:21/9}
+.case img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.case:hover img{transform:scale(1.03)}
+.case h3{margin:16px 0 4px;font-size:22px}
+.case p{margin:0;color:#4A4543;font-size:16px;max-width:60ch}
+.case .who{font-size:13px;color:var(--cinza);margin-top:6px}
+@media (max-width:800px){.case,.case.third,.case.big{grid-column:span 12}.case.big figure{aspect-ratio:16/10}}
+
+/* digital + sport */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px)}
+.duo ul{list-style:none;padding:0;margin:24px 0 0}
+.duo li{padding:16px 0;border-top:1px solid var(--linha)}
+.duo li b{display:block;font-size:19px}
+.duo li a{font-size:15px;color:var(--cinza)}
+@media (max-width:800px){.duo{grid-template-columns:1fr}}
+
+/* process: a real sequence */
+.proc{background:var(--carvao);color:#E9E6E3}
+.proc .h2{color:#fff}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px;counter-reset:s}
+.step{border-top:2px solid var(--amarelo);padding-top:18px}
+.step::before{counter-increment:s;content:counter(s);font-stretch:125%;font-weight:800;font-size:44px;color:var(--amarelo);display:block;line-height:1;margin-bottom:12px}
+.step h3{margin:0 0 6px;font-size:20px;color:#fff}
+.step p{margin:0;color:#BDB7B3;font-size:16px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* contact */
+.cta{background:var(--amarelo)}
+.cta .h2{max-width:16ch}
+.cta .row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.cta .btn-dark{background:var(--carvao);color:#fff}
+.cta .on{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:15px}
+.cta .on i{width:9px;height:9px;border-radius:50%;background:var(--verde)}
+footer{background:var(--carvao);color:#A9A3A0;padding:44px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
+footer a{color:#E9E6E3;text-decoration:none;margin-right:16px}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px}footer .fl a{margin-right:0}
+@media (prefers-reduced-motion:reduce){.vf{height:auto}.vf-stick{position:relative;height:92vh}.vf-rec i{animation:none}.case img{transition:none}}
+
+.nav{background:var(--carvao)}
+.sv-hero{padding:150px 0 70px;background:var(--carvao);color:#F4F4F1}
+.sv-hero .crumbs{font-size:14px;opacity:.75;margin:0 0 18px}.sv-hero .crumbs a{color:inherit}
+.sv-hero h1{font-size:clamp(38px,5.4vw,72px);line-height:1.02;margin:0 0 22px;max-width:16ch}
+.sv-hero .ans{font-size:clamp(18px,1.6vw,21px);line-height:1.55;max-width:62ch;margin:0 0 28px;color:#F4F4F1}
+.sv-hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.sv-hero .tel{margin:18px 0 0;font-size:15px;opacity:.85}.sv-hero .tel a{color:inherit}
+.sv{padding:72px 0}.sv.alt{background:var(--estudio)}
+.sv h2{font-size:clamp(28px,3.4vw,44px);line-height:1.08;margin:0 0 26px;max-width:22ch}
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.inc li{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:20px 22px;font-size:17px;line-height:1.45}
+.inc li b{display:block;font-size:19px;margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:3px solid var(--carvao);padding:18px 0 0;font-size:17px;line-height:1.5}
+.steps li:before{content:counter(s,decimal-leading-zero);display:block;font-weight:800;font-size:15px;color:var(--cinza);margin-bottom:6px}
+.steps li b{display:block;font-size:20px;margin-bottom:4px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.ex a{display:block;color:inherit;text-decoration:none;background:#fff;border-radius:16px;overflow:hidden;border:1px solid var(--linha)}
+.ex img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.ex div{padding:16px 18px 20px}.ex h3{font-size:19px;margin:0 0 6px;line-height:1.25}.ex p{margin:0;font-size:15px;color:var(--cinza);line-height:1.45}
+.yt{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;margin:0 0 26px}
+.yt iframe,.yt button{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt button{padding:0;cursor:pointer;background:#000}.yt button img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.yt button span{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--amarelo)}
+.yt button span:after{content:"";position:absolute;left:34px;top:26px;border-left:24px solid var(--carvao);border-top:16px solid transparent;border-bottom:16px solid transparent}
+.tst{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.tst blockquote{margin:0;background:#fff;border-radius:16px;padding:22px;border:1px solid var(--linha);font-size:17px;line-height:1.55}
+.tst cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:15px}
+.tst .falta{border:2px dashed var(--rec);color:var(--rec);background:#fff7f7}
+.faq h3{font-size:20px;margin:28px 0 8px;line-height:1.3}.faq p{margin:0;font-size:17px;line-height:1.6;max-width:70ch}
+.cta-end{padding:72px 0;background:var(--amarelo)}
+.cta-end h2{font-size:clamp(28px,3.4vw,44px);margin:0 0 12px;max-width:22ch}
+.cta-end p{font-size:18px;margin:0 0 24px;max-width:60ch}
+.cta-end .acts{display:flex;flex-wrap:wrap;gap:12px}
+.cta-end .btn-dark{background:var(--carvao);color:#F4F4F1;border-color:var(--carvao)}
+footer .wrap>div{display:flex;flex-wrap:wrap;gap:8px 18px}footer .wrap>div a{margin-right:0}
+.mostra{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;align-items:start;margin:0}
+.mostra figure{margin:0}.mostra img{width:100%;display:block;border-radius:14px;border:1px solid var(--linha);background:#fff}
+.mostra.phone img{border-radius:26px;border:8px solid var(--carvao);aspect-ratio:390/760;object-fit:cover;object-position:top}
+.mostra.wide{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.mostra figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--cinza)}.mostra figcaption b{display:block;color:var(--carvao);font-size:17px}
+.mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/9;background:var(--estudio);margin-top:26px}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:600px){.mapa{aspect-ratio:4/5}}
+.rel{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.rel a{display:inline-block;padding:10px 16px;border:1px solid var(--carvao);border-radius:999px;color:var(--carvao);text-decoration:none;font-weight:600}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "@id": "https://usinavideos.pt/servicos/sites-landing-pages/#servico", "name": "Sites para empreendimentos, projetos, propostas e ideias", "serviceType": "Sites para empreendimentos e projetos", "description": "A Usina Vídeos faz sites e landing pages para empreendimentos imobiliários, projetos, propostas e ideias que precisam de ser bem apresentados. Juntamos vídeo, fotografia, texto e contactos diretos numa página rápida no telemóvel, pronta a partilhar e, se precisar, em várias línguas.", "url": "https://usinavideos.pt/servicos/sites-landing-pages/", "inLanguage": "pt-PT", "provider": {"@type": ["Organization", "ProfessionalService"], "@id": "https://usinavideos.pt/#usina", "name": "Usina Vídeos", "url": "https://usinavideos.pt/", "telephone": "+351912988971"}, "areaServed": [{"@type": "City", "name": "Porto"}, {"@type": "City", "name": "Matosinhos"}, {"@type": "City", "name": "Maia"}, {"@type": "City", "name": "Vila do Conde"}, {"@type": "City", "name": "Póvoa de Varzim"}, {"@type": "City", "name": "Vila Nova de Gaia"}, {"@type": "AdministrativeArea", "name": "Norte de Portugal"}], "availableLanguage": ["pt-PT", "en", "es"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa uma página por imóvel?", "acceptedAnswer": {"@type": "Answer", "text": "Depende do conteúdo e das línguas. Peça orçamento: respondemos no mesmo dia."}}, {"@type": "Question", "name": "Quanto tempo demora a ficar pronta?", "acceptedAnswer": {"@type": "Answer", "text": "Uma landing page fica pronta em poucos dias depois de termos as fotografias, o vídeo e os textos. Sites maiores têm calendário próprio."}}, {"@type": "Question", "name": "Posso ver a página antes de ser pública?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. A primeira versão fica privada, com palavra-passe, até a aprovar."}}, {"@type": "Question", "name": "Os contactos chegam a quem?", "acceptedAnswer": {"@type": "Answer", "text": "Diretamente ao consultor ou à empresa, por WhatsApp, telefone ou e-mail."}}, {"@type": "Question", "name": "A página aparece no Google?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Preparamos os textos e os dados estruturados para o Google, mas o posicionamento depende também da concorrência e do tempo."}}, {"@type": "Question", "name": "Fazem em inglês e espanhol?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Fazemos as páginas em português, inglês e espanhol, e em francês quando o projeto o pede."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://usinavideos.pt/"}, {"@type": "ListItem", "position": 2, "name": "Serviços", "item": "https://usinavideos.pt/servicos/"}, {"@type": "ListItem", "position": 3, "name": "Sites para empreendimentos e projetos", "item": "https://usinavideos.pt/servicos/sites-landing-pages/"}]}]}</script>
+<script src="/consent.js"></script>
+<!-- Google tag (gtag.js) - Usina Vídeos -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2SJMFPJ10"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q2SJMFPJ10');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly/.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{link_url:h,page_path:location.pathname});});</script>
+<!-- Meta Pixel - Usina Vídeos -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');fbq('init','2965321207157558');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly/.test(h))fbq('track','Schedule');});</script>
+<!-- Metricool (sem cookies) -->
+<script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}uvMc(function(){beTracker.t({hash:"fb85af0c82082f3bec502cc6a95971e1"})});</script>
+<style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style></head>
+<body>
+<nav class="nav solid" id="nav" aria-label="Menu">
+  <a class="logo" href="/" aria-label="Usina Vídeos"><img class="light" src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"><img class="dark" src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
+  <div class="links"><a href="/servicos/">Serviços</a><a href="/portefolio/">Portefólio</a><a href="/sobre/">Sobre</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></div>
+  
+  <a class="btn btn-y" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20or%C3%A7amento%20para%20um%20site.">Peça orçamento</a>
+</nav>
+<header class="sv-hero"><div class="wrap">
+  <p class="crumbs"><a href="/">Início</a> › <a href="/servicos/">Serviços</a> › Sites para empreendimentos e projetos</p>
+  <h1 class="wide">Sites para empreendimentos, projetos, propostas e ideias</h1>
+  <p class="ans">A Usina Vídeos faz sites e landing pages para empreendimentos imobiliários, projetos, propostas e ideias que precisam de ser bem apresentados. Juntamos vídeo, fotografia, texto e contactos diretos numa página rápida no telemóvel, pronta a partilhar e, se precisar, em várias línguas.</p>
+  <div class="acts"><a class="btn btn-y" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20or%C3%A7amento%20para%20um%20site.">Pedir orçamento no WhatsApp</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="https://calendly.com/usinavideos/videoreport">Marcar uma conversa</a></div>
+  <p class="tel">Telefone: <a href="tel:+351912988971">+351 912 988 971</a> (chamada para a rede móvel nacional)</p>
+</div></header>
+<main>
+<section class="sv"><div class="wrap"><h2>O que inclui</h2><ul class="inc"><li><b>Sites de empreendimentos</b>Apresentação do empreendimento, das frações, da zona e dos contactos, em várias línguas.</li><li><b>Sites de projetos e ideias</b>Para lançar um projeto, uma marca, um evento ou uma ideia e explicar porque importa.</li><li><b>Propostas online</b>A sua proposta comercial numa página com vídeo, exemplos e botões de contacto, em vez de um PDF.</li><li><b>Landing pages</b>Uma página com um objetivo: marcar visita, pedir orçamento ou inscrever-se.</li><li><b>Contactos diretos</b>WhatsApp, telefone e e-mail que chegam a quem vende.</li><li><b>Línguas</b>Português, inglês, espanhol e, quando é preciso, francês.</li><li><b>Google e medição</b>Dados estruturados para o Google e medição de visitas e contactos.</li></ul></div></section>
+
+<section class="sv alt"><div class="wrap"><h2>Como funciona</h2><ol class="steps"><li><b>Conteúdo</b>Fotografias, vídeo e textos, feitos por nós ou enviados por si.</li><li><b>Primeira versão</b>Página privada, com palavra-passe, para aprovar.</li><li><b>Ajustes</b>Mudamos o que for preciso até ficar como quer.</li><li><b>Publicação</b>Página no ar, pronta a partilhar nas redes e nos anúncios.</li></ol></div></section>
+<section class="sv"><div class="wrap"><h2>Trabalhos reais</h2>
+  
+  <div class="ex"><a href="/t4coral/"><img src="/img/coral-fachada.jpg" alt="Condomínio Coral, Foz do Douro" loading="lazy"><div><h3>Condomínio Coral, Foz do Douro</h3><p>Site de um empreendimento em português, inglês, espanhol e francês.</p></div></a><a href="/cordiallevel/"><img src="/cordiallevel/t3leca/img/leca-35.jpg" alt="Site da Cordial Level" loading="lazy"><div><h3>Site da Cordial Level</h3><p>Carteira de imóveis com uma página por imóvel e contactos dos consultores.</p></div></a><a href="/proposta/"><img src="/img/foz-drone.jpg" alt="Proposta de serviços online" loading="lazy"><div><h3>Proposta de serviços online</h3><p>A proposta da Usina numa página, com exemplos, vídeo e contactos.</p></div></a><a href="/nortebasket/"><img src="/cdjregio/img/taca-naval-64.jpg" alt="Norte Basket" loading="lazy"><div><h3>Norte Basket</h3><p>Site de notícias e resultados do basquetebol do Norte.</p></div></a></div></div></section>
+<!-- testemunhos: aguardam textos reais e autorizados -->
+<section class="sv alt faq"><div class="wrap"><h2>Perguntas frequentes</h2><h3>Quanto custa uma página por imóvel?</h3><p>Depende do conteúdo e das línguas. Peça orçamento: respondemos no mesmo dia.</p><h3>Quanto tempo demora a ficar pronta?</h3><p>Uma landing page fica pronta em poucos dias depois de termos as fotografias, o vídeo e os textos. Sites maiores têm calendário próprio.</p><h3>Posso ver a página antes de ser pública?</h3><p>Sim. A primeira versão fica privada, com palavra-passe, até a aprovar.</p><h3>Os contactos chegam a quem?</h3><p>Diretamente ao consultor ou à empresa, por WhatsApp, telefone ou e-mail.</p><h3>A página aparece no Google?</h3><p>Sim. Preparamos os textos e os dados estruturados para o Google, mas o posicionamento depende também da concorrência e do tempo.</p><h3>Fazem em inglês e espanhol?</h3><p>Sim. Fazemos as páginas em português, inglês e espanhol, e em francês quando o projeto o pede.</p></div></section>
+<section class="cta-end"><div class="wrap"><h2>Tem um projeto para apresentar?</h2>
+  <p>Diga-nos o que quer apresentar e a quem. Respondemos no mesmo dia, de segunda a sábado.</p>
+  <div class="acts"><a class="btn btn-dark" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20or%C3%A7amento%20para%20um%20site.">Falar no WhatsApp</a><a class="btn btn-line" href="https://calendly.com/usinavideos/videoreport">Marcar uma conversa</a><a class="btn btn-line" href="tel:+351912988971">Ligar +351 912 988 971</a></div></div></section>
+<section class="sv"><div class="wrap"><h2>Veja também</h2><ul class="rel"><li><a href="/servicos/pagina-especial-imovel/">Página especial do imóvel</a></li><li><a href="/servicos/identidade-visual-marca/">Identidade visual e marca</a></li><li><a href="/servicos/campanhas-anuncios/">Campanhas e anúncios</a></li></ul></div></section>
+</main>
+<footer><div class="wrap">
+  <img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" style="height:28px">
+  <div><a href="/servicos/">Serviços</a><a href="/sobre/">Sobre</a><a href="/perguntas-frequentes/">Perguntas frequentes</a><a href="/contacto/">Contacto</a><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/cookies/">Cookies</a></div>
+  <span>© 2002–2026 Usina Vídeos · Vila do Conde, Porto</span>
+</div><p class="uvck-l" style="margin:18px 0 0;font-size:13px;text-align:center;opacity:.8"><a href="/cookies/" style="color:inherit">Política de cookies</a> · <a href="/cookies/" data-cookies style="color:inherit">Preferências de cookies</a></p>
+</footer>
+<script>(function(){var b=document.querySelector('.yt button[data-yt]');if(!b)return;b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);});})();</script>
+</body>
+</html>
