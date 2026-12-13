@@ -219,12 +219,96 @@ def contacto_page():
                  body=body, ld=ld)
 
 
+CT = {
+ 'en': dict(slug='en/contact', title='Contact · Usina Vídeos, Vila do Conde, Porto · +351 912 988 971',
+   desc='Contact Usina Vídeos: phone and WhatsApp +351 912 988 971, email and online booking. Vila do Conde, Greater Porto. We reply the same day.',
+   crumb='Contact', h1='Contact', wa='Hello Freire, I would like a quote from Usina Vídeos.',
+   ans='Talk to Usina Vídeos by phone or WhatsApp on +351 912 988 971, by email or through online booking. We are based in Vila do Conde and work across Greater Porto and Northern Portugal. We reply the same day, Monday to Saturday, in English, Portuguese or Spanish.',
+   h_fale='Get in touch', tel='Phone', tel_s='Call to a Portuguese mobile number.', ligar='Call', wa_s='The quickest way to ask for a quote.', wa_b='Open WhatsApp',
+   mail_s='To send floor plans, listings or briefs.', mail_b='Send email', ag='Booking', ag_p='Online booking', ag_s='Choose the day and time that suit you.', ag_b='Book',
+   h_hor='Hours and area', hor='Hours', hor_p='Monday to Saturday', hor_s='We reply the same day. Shoots are booked with you.',
+   onde='Where we are', onde_s='We come to you: there is no shop or walk-in office.', zonas='Areas', zonas_p='Greater Porto and the North', zonas_s='Other areas on request.',
+   h_map='Where we work', map_s='We are in Vila do Conde and come to you across Greater Porto and Northern Portugal.',
+   h_orc='For a quick quote, tell us', orc=['Which service you need (photos, video, drone, social media, website or campaign).', 'The area or town where the work is.', 'For a property: type, size and whether it has outdoor space.', 'The date you have in mind.', 'Where you will use the content (portals, social media, website, ads).'],
+   h_red='Social media', svc='All services', alt_pt='/contacto/'),
+ 'es': dict(slug='es/contacto', title='Contacto · Usina Vídeos, Vila do Conde, Oporto · +351 912 988 971',
+   desc='Contacte con Usina Vídeos: teléfono y WhatsApp +351 912 988 971, correo y reserva online. Vila do Conde, Gran Oporto. Respondemos el mismo día.',
+   crumb='Contacto', h1='Contacto', wa='Hola Freire, me gustaría pedir un presupuesto a Usina Vídeos.',
+   ans='Hable con Usina Vídeos por teléfono o WhatsApp en el +351 912 988 971, por correo o con la reserva online. Estamos en Vila do Conde y trabajamos en todo el Gran Oporto y el Norte de Portugal. Respondemos el mismo día, de lunes a sábado, en español, portugués o inglés.',
+   h_fale='Hable con nosotros', tel='Teléfono', tel_s='Llamada a un móvil de Portugal.', ligar='Llamar', wa_s='La forma más rápida de pedir presupuesto.', wa_b='Abrir WhatsApp',
+   mail_s='Para enviar planos, fichas o briefings.', mail_b='Enviar correo', ag='Agenda', ag_p='Reserva online', ag_s='Elija el día y la hora que le vengan bien.', ag_b='Reservar',
+   h_hor='Horario y zona', hor='Horario', hor_p='De lunes a sábado', hor_s='Respondemos el mismo día. Las grabaciones se reservan con usted.',
+   onde='Dónde estamos', onde_s='Vamos a su encuentro: no hay tienda ni atención al público.', zonas='Zonas', zonas_p='Gran Oporto y Norte', zonas_s='Otras zonas, bajo presupuesto.',
+   h_map='Dónde trabajamos', map_s='Estamos en Vila do Conde y vamos a su encuentro en todo el Gran Oporto y el Norte de Portugal.',
+   h_orc='Para un presupuesto rápido, díganos', orc=['Qué servicio busca (fotos, vídeo, dron, redes, web o campaña).', 'La zona o el municipio del trabajo.', 'Si es un inmueble: tipología, superficie y si tiene exterior.', 'La fecha que tiene en mente.', 'Dónde usará los contenidos (portales, redes, web, anuncios).'],
+   h_red='Redes', svc='Todos los servicios', alt_pt='/contacto/'),
+}
+
+
+def contacto_i18n(lang):
+    t = CT[lang]
+    U = sv.UI[lang]
+    w = wa(t['wa'])
+    mailto = 'mailto:' + MAIL
+    url = f"{SITE}/{t['slug']}/"
+    cards = lambda items: ''.join(f'<div class="card"><h3>{e(h)}</h3><p>{e(pp)}</p><small>{e(sm)}</small>{b}</div>' for h, pp, sm, b in items)
+    body = f'''<section class="sv"><div class="wrap"><h2>{e(t['h_fale'])}</h2><div class="cards">{cards([
+        (t['tel'], TEL, t['tel_s'], f'<a class="btn btn-line" href="tel:+351912988971">{e(t["ligar"])}</a>'),
+        ('WhatsApp', TEL, t['wa_s'], f'<a class="btn btn-y" href="{w}">{e(t["wa_b"])}</a>'),
+        ('E-mail', MAIL, t['mail_s'], f'<a class="btn btn-line" href="{mailto}">{e(t["mail_b"])}</a>'),
+        (t['ag'], t['ag_p'], t['ag_s'], f'<a class="btn btn-line" href="{CAL}">{e(t["ag_b"])}</a>')])}</div></div></section>
+<section class="sv alt"><div class="wrap"><h2>{e(t['h_hor'])}</h2><div class="cards">{cards([
+        (t['hor'], t['hor_p'], t['hor_s'], ''), (t['onde'], 'Vila do Conde, Porto', t['onde_s'], ''),
+        (t['zonas'], t['zonas_p'], ', '.join(CIDADES) + '. ' + t['zonas_s'], '')])}</div></div></section>
+<section class="sv"><div class="wrap"><h2>{e(t['h_map'])}</h2>
+<div class="mapa"><iframe src="https://www.google.com/maps?q=Vila%20do%20Conde%2C%20Portugal&amp;z=10&amp;hl={lang}&amp;output=embed" title="Vila do Conde, Porto" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+<p style="font-size:15px;color:var(--cinza);margin:10px 0 0">{e(t['map_s'])}</p></div></section>
+<section class="sv alt"><div class="wrap"><h2>{e(t['h_orc'])}</h2><ul class="chk">{''.join(f'<li>{e(x)}</li>' for x in t['orc'])}</ul></div></section>
+<section class="sv"><div class="wrap"><h2>{e(t['h_red'])}</h2><ul class="rel">
+  <li><a href="https://www.instagram.com/usina.videos/">Instagram @usina.videos</a></li><li><a href="https://www.facebook.com/profile.php?id=61596609981238">Facebook</a></li>
+  <li><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a></li><li><a href="{U['svc_path']}">{e(t['svc'])}</a></li></ul></div></section>'''
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'ContactPage', 'url': url, 'name': t['title'], 'inLanguage': U['lang'], 'about': {'@id': SITE + '/#usina'}}, org_ld(),
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': U['inicio'], 'item': SITE + U['home']},
+                                                         {'@type': 'ListItem', 'position': 2, 'name': t['crumb'], 'item': url}]}]}
+    p0 = sv.loc(sv.PAGES[0], lang)
+    p0.update(slug='', title=t['title'], desc=t['desc'], nome=t['crumb'])
+    base = sv.page(p0, sv.home_css())
+    base = base.replace(SITE + U['svc_path'], url)
+    base = re.sub(r'<link rel="alternate"[^>]*>', '', base)
+    alts = {'pt-PT': SITE + '/contacto/', 'en': SITE + '/en/contact/', 'es': SITE + '/es/contacto/'}
+    base = base.replace(f'<link rel="canonical" href="{url}">', f'<link rel="canonical" href="{url}">' + ''.join(f'<link rel="alternate" hreflang="{k}" href="{v}">' for k, v in alts.items()) + f'<link rel="alternate" hreflang="x-default" href="{alts["pt-PT"]}">')
+    base = re.sub(r'<div class="lang">.*?</div>', '<div class="lang"><a href="/contacto/">PT</a><a href="/en/contact/"' + (' aria-current="page"' if lang == 'en' else '') + '>EN</a><a href="/es/contacto/"' + (' aria-current="page"' if lang == 'es' else '') + '>ES</a></div>', base, flags=re.S)
+    base = base.replace('</style>', EXTRA2 + '</style>', 1)
+    base = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>', base, flags=re.S)
+    base = base.replace(sv.wa(p0['wa_msg']), w)
+    hero = f'''<header class="sv-hero"><div class="wrap">
+  <p class="crumbs"><a href="{U['home']}">{U['inicio']}</a> › {e(t['crumb'])}</p>
+  <h1 class="wide">{e(t['h1'])}</h1>
+  <p class="ans">{e(t['ans'])}</p>
+  <div class="acts"><a class="btn btn-y" href="{w}">{U['pedir_wa']}</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="{CAL}">{U['marcar']}</a></div>
+  <p class="tel">{U['tel']} <a href="tel:+351912988971">{TEL}</a> {U['tel_nota']}</p>
+</div></header>
+<main>{body}</main>'''
+    base = re.sub(r'<header class="sv-hero">.*</main>', lambda m: hero, base, flags=re.S)
+    base = re.sub(r"<script>\(function\(\)\{var b=document.querySelector\('\.yt.*?</script>\n", '', base, flags=re.S)
+    return base
+
+
 def main():
     for slug, fn in (('perguntas-frequentes', faq_page), ('sobre', sobre_page), ('contacto', contacto_page)):
         d = os.path.join(ROOT, slug)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(fn())
+        h = fn()
+        if slug == 'contacto':
+            h = h.replace(f'<link rel="canonical" href="{SITE}/contacto/">', f'<link rel="canonical" href="{SITE}/contacto/"><link rel="alternate" hreflang="pt-PT" href="{SITE}/contacto/"><link rel="alternate" hreflang="en" href="{SITE}/en/contact/"><link rel="alternate" hreflang="es" href="{SITE}/es/contacto/"><link rel="alternate" hreflang="x-default" href="{SITE}/contacto/">')
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(h)
         print(slug + '/')
+    for lang in ('en', 'es'):
+        d = os.path.join(ROOT, CT[lang]['slug'])
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(contacto_i18n(lang))
+        print(CT[lang]['slug'] + '/')
 
 
 if __name__ == '__main__':

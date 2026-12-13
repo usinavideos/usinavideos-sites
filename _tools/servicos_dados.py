@@ -224,7 +224,7 @@ dict(
           'Recomendamos pelo menos duas semanas, para a campanha aprender e se poder ajustar.'),
          ('Preciso de ter conta de anúncios?',
           'Pode usar a sua ou a nossa. Em qualquer caso, o pagamento dos anúncios fica sempre do seu lado.')],
-    rel=[('/servicos/sites-landing-pages/', 'Páginas por imóvel'), ('/servicos/redes-sociais/', 'Redes sociais'), ('/servicos/video-fotografia-imoveis-porto/', 'Vídeo de imóveis')],
+    rel=[('/servicos/sites-landing-pages/', 'Sites para empreendimentos'), ('/servicos/redes-sociais/', 'Redes sociais'), ('/servicos/video-fotografia-imoveis-porto/', 'Vídeo de imóveis')],
     cta_h2='Quer pôr o seu imóvel ou negócio em anúncio?',
     cta_p='Diga-nos o que quer promover e o orçamento semanal que tem em mente. Respondemos no mesmo dia.',
 ),

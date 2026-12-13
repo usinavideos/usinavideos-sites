@@ -128,7 +128,7 @@ PAGES = [dict(
           'Fazemos sugestões de decoração virtual para casas vazias, sempre identificadas como simulação. As fotografias reais nunca são alteradas sem essa indicação.'),
          ('Em que línguas entregam os textos?',
           'Em português, inglês e espanhol, para chegar também a compradores e investidores estrangeiros.')],
-    rel=[('/servicos/sites-landing-pages/', 'Páginas por imóvel'), ('/servicos/campanhas-anuncios/', 'Campanhas e anúncios'), ('/portefolio/', 'Ver o portefólio')],
+    rel=[('/servicos/sites-landing-pages/', 'Sites para empreendimentos'), ('/servicos/campanhas-anuncios/', 'Campanhas e anúncios'), ('/portefolio/', 'Ver o portefólio')],
     tst_h2='O que dizem os consultores',
     cta_h2='Tem um imóvel para apresentar?',
     cta_p='Diga-nos a tipologia, a zona e quando o imóvel está disponível. Respondemos no mesmo dia, de segunda a sábado.',
@@ -136,10 +136,66 @@ PAGES = [dict(
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'servicos_dados.py'), encoding='utf-8').read())
 
 
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'servicos_i18n.py'), encoding='utf-8').read())
+
+
+def path(slug, lang='pt'):
+    """Endereço de uma página de serviço na língua pedida (None se não houver tradução)."""
+    if lang == 'pt':
+        return f'/servicos/{slug}/'
+    t = TR[lang].get(slug)
+    return f"{UI[lang]['svc_path']}{t['slug']}/" if t else None
+
+
+def langs_of(slug):
+    return ['pt'] + [l for l in ('en', 'es') if slug in TR[l]]
+
+
+def loc(p, lang):
+    """Página PT com os textos traduzidos (imagens, vídeos e links do PT)."""
+    if lang == 'pt':
+        q = dict(p)
+    else:
+        t = TR[lang][p['slug']]
+        q = dict(p)
+        for k in ('nome', 'title', 'desc', 'h1', 'resposta', 'wa_msg', 'inclui', 'passos', 'faq', 'cta_h2', 'cta_p'):
+            q[k] = t[k]
+        if p.get('video'):
+            q['video'] = (p['video'][0], p['video'][1], t.get('video_t', p['video'][2]))
+        if t.get('exemplos_t'):
+            q['exemplos'] = [(h, img, tt, dd) for (h, img, _, _), (tt, dd) in zip(p['exemplos'], t['exemplos_t'])]
+        if p.get('mostra'):
+            mh, mk, items = p['mostra']
+            q['mostra'] = (t.get('mostra_h', mh), mk, [(i, tt, dd) for (i, _, _), (tt, dd) in zip(items, t.get('mostra_c', [(x[1], x[2]) for x in items]))])
+        if p.get('mapa'):
+            q['mapa'] = (p['mapa'][0], t.get('mapa_leg', p['mapa'][1]))
+        q['tst_h2'] = UI[lang]['tst']
+        rel = []
+        for h, _ in p['rel']:
+            sl = h.strip('/').split('/')[-1]
+            if h.startswith('/servicos/') and path(sl, lang):
+                rel.append((path(sl, lang), TR[lang][sl]['nome']))
+        q['rel'] = rel + [(UI[lang]['svc_path'], UI[lang]['servicos'])]
+    q['lang'] = lang
+    return q
+
+
+def hreflang(slug_or_none, lang):
+    if slug_or_none is None:  # índice
+        alts = {'pt': SITE + '/servicos/', 'en': SITE + UI['en']['svc_path'], 'es': SITE + UI['es']['svc_path']}
+    else:
+        alts = {l: SITE + path(slug_or_none, l) for l in langs_of(slug_or_none)}
+    if len(alts) < 2:
+        return ''
+    tags = {'pt': 'pt-PT', 'en': 'en', 'es': 'es'}
+    return ''.join(f'<link rel="alternate" hreflang="{tags[l]}" href="{u}">' for l, u in alts.items()) + f'<link rel="alternate" hreflang="x-default" href="{alts["pt"]}">'
+
+
 def jsonld(p, url):
+    U = UI[p.get('lang', 'pt')]
     g = [
         {'@type': 'Service', '@id': url + '#servico', 'name': p['h1'], 'serviceType': p['nome'],
-         'description': p['resposta'], 'url': url,
+         'description': p['resposta'], 'url': url, 'inLanguage': U['lang'],
          'provider': {'@type': ['Organization', 'ProfessionalService'], '@id': SITE + '/#usina', 'name': 'Usina Vídeos',
                       'url': SITE + '/', 'telephone': '+351912988971'},
          'areaServed': [{'@type': 'City', 'name': c} for c in
@@ -149,26 +205,28 @@ def jsonld(p, url):
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q,
                                              'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]},
         {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Serviços', 'item': SITE + '/servicos/'},
+            {'@type': 'ListItem', 'position': 1, 'name': U['inicio'], 'item': SITE + U['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': U['servicos'], 'item': SITE + U['svc_path']},
             {'@type': 'ListItem', 'position': 3, 'name': p['nome'], 'item': url}]},
     ]
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)
 
 
 def page(p, css):
-    url = f"{SITE}/servicos/{p['slug']}/"
+    lang = p.get('lang', 'pt')
+    U = UI[lang]
+    url = SITE + (path(p['slug'], lang) if p['slug'] else U['svc_path'])
     wam = wa(p['wa_msg'])
     vid, poster, vtit = p.get('video') or (None, p['exemplos'][0][1], '')
     inc = ''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a, b in p['inclui'])
     steps = ''.join(f'<li><b>{e(a)}</b>{e(b)}</li>' for a, b in p['passos'])
     ex = ''.join(f'<a href="{h}"><img src="{img}" alt="{e(t)}" loading="lazy"><div><h3>{e(t)}</h3><p>{e(d)}</p></div></a>'
                  for h, img, t, d in p['exemplos'])
-    ytb = (f'<div class="yt"><button type="button" data-yt="{vid}" aria-label="Ver o vídeo: {e(vtit)}"><img src="{poster}" alt="{e(vtit)}" loading="lazy"><span></span></button></div>' if vid else '')
+    ytb = (f'<div class="yt"><button type="button" data-yt="{vid}" aria-label="{U["ver_video"]}: {e(vtit)}"><img src="{poster}" alt="{e(vtit)}" loading="lazy"><span></span></button></div>' if vid else '')
     tst = ''.join(f'<blockquote>«{e(t)}»<cite>{e(n)} · {e(f)}</cite></blockquote>' for t, n, f in p['testemunhos'])
     if not tst and PREVIEW:
         tst = ''.join(f'<blockquote class="falta">Testemunho por recolher<cite>{e(n)}</cite></blockquote>' for n in p['faltam'])
-    tst_sec = (f'<section class="sv"><div class="wrap"><h2>{e(p.get('tst_h2','O que dizem os clientes'))}</h2><div class="tst">{tst}</div></div></section>'
+    tst_sec = (f'<section class="sv"><div class="wrap"><h2>{e(p.get("tst_h2", U["tst"]))}</h2><div class="tst">{tst}</div></div></section>'
                if tst else '<!-- testemunhos: aguardam textos reais e autorizados -->')
     faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in p['faq'])
     rel = ''.join(f'<li><a href="{h}">{e(t)}</a></li>' for h, t in p['rel'])
@@ -180,19 +238,32 @@ def page(p, css):
         if p.get('mapa'):
             q, leg = p['mapa']
             from urllib.parse import quote
-            mapa = f'<div class="mapa"><iframe src="https://www.google.com/maps?q={quote(q)}&amp;z=13&amp;output=embed" title="{e(leg)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="mais" style="font-size:15px;color:var(--cinza);margin:10px 0 0">{e(leg)}</p>'
+            mapa = f'<div class="mapa"><iframe src="https://www.google.com/maps?q={quote(q)}&amp;z=13&amp;hl={lang}&amp;output=embed" title="{e(leg)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div><p class="mais" style="font-size:15px;color:var(--cinza);margin:10px 0 0">{e(leg)}</p>'
         mostra = f'<section class="sv alt"><div class="wrap"><h2>{e(mh)}</h2><div class="mostra {mk}">{figs}</div>{mapa}</div></section>'
-
+    crumb2 = f' › <a href="{U["svc_path"]}">{U["servicos"]}</a>' if p['slug'] else ''
+    if lang == 'pt':
+        links = f'<a href="/servicos/">Serviços</a><a href="/portefolio/">Portefólio</a><a href="/sobre/">Sobre</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a>'
+        flinks = '<a href="/servicos/">Serviços</a><a href="/sobre/">Sobre</a><a href="/perguntas-frequentes/">Perguntas frequentes</a><a href="/contacto/">Contacto</a>'
+    else:
+        links = f'<a href="{U["svc_path"]}">{U["servicos"]}</a><a href="/portefolio/">{U["portefolio"]}</a><a href="{U["sobre_path"]}">{U["sobre"]}</a><a href="{U["contacto_path"]}">{U["contacto"]}</a>'
+        flinks = f'<a href="{U["svc_path"]}">{U["servicos"]}</a><a href="{U["contacto_path"]}">{U["contacto"]}</a><a href="{U["home"]}">{U["inicio"]}</a>'
+    alts = hreflang(p['slug'] or None, lang)
+    lsw = ''
+    if alts:
+        names = {'pt': 'PT', 'en': 'EN', 'es': 'ES'}
+        avail = langs_of(p['slug']) if p['slug'] else ['pt', 'en', 'es']
+        lsw = '<div class="lang">' + ''.join(
+            f'<a href="{path(p["slug"], l) if p["slug"] else UI[l]["svc_path"] if l != "pt" else "/servicos/"}"{" aria-current=\"page\"" if l == lang else ""}>{names[l]}</a>' for l in avail) + '</div>'
     return f'''<!doctype html>
-<html lang="pt-PT">
+<html lang="{U['lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}">{alts}
 <meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(p['desc'])}">
-<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{poster if poster.startswith("http") else SITE + poster}"><meta property="og:locale" content="pt_PT">
+<meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{poster if poster.startswith("http") else SITE + poster}"><meta property="og:locale" content="{U['og']}">
 <link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
 <meta name="theme-color" content="#211E1F">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,35 +273,36 @@ def page(p, css):
 </head>
 <body>
 <nav class="nav solid" id="nav" aria-label="Menu">
-  <a class="logo" href="/" aria-label="Usina Vídeos, início"><img class="light" src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"><img class="dark" src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="/servicos/">Serviços</a><a href="/portefolio/">Portefólio</a><a href="/sobre/">Sobre</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></div>
-  <a class="btn btn-y" href="{wam}">Peça orçamento</a>
+  <a class="logo" href="{U['home']}" aria-label="Usina Vídeos"><img class="light" src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"><img class="dark" src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
+  <div class="links">{links}</div>
+  {lsw}
+  <a class="btn btn-y" href="{wam}">{U['peca']}</a>
 </nav>
 <header class="sv-hero"><div class="wrap">
-  <p class="crumbs"><a href="/">Início</a> › <a href="/servicos/">Serviços</a> › {e(p['nome'])}</p>
+  <p class="crumbs"><a href="{U['home']}">{U['inicio']}</a>{crumb2} › {e(p['nome'])}</p>
   <h1 class="wide">{e(p['h1'])}</h1>
   <p class="ans">{e(p['resposta'])}</p>
-  <div class="acts"><a class="btn btn-y" href="{wam}">Pedir orçamento no WhatsApp</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="{CAL}">Marcar uma conversa</a></div>
-  <p class="tel">Telefone: <a href="tel:+351912988971">{TEL}</a> (chamada para a rede móvel nacional)</p>
+  <div class="acts"><a class="btn btn-y" href="{wam}">{U['pedir_wa']}</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="{CAL}">{U['marcar']}</a></div>
+  <p class="tel">{U['tel']} <a href="tel:+351912988971">{TEL}</a> {U['tel_nota']}</p>
 </div></header>
 <main>
-<section class="sv"><div class="wrap"><h2>O que inclui</h2><ul class="inc">{inc}</ul></div></section>
+<section class="sv"><div class="wrap"><h2>{U['inclui']}</h2><ul class="inc">{inc}</ul></div></section>
 {mostra}
-<section class="sv{' alt' if not mostra else ''}"><div class="wrap"><h2>Como funciona</h2><ol class="steps">{steps}</ol></div></section>
-<section class="sv"><div class="wrap"><h2>Trabalhos reais</h2>
+<section class="sv{' alt' if not mostra else ''}"><div class="wrap"><h2>{U['como']}</h2><ol class="steps">{steps}</ol></div></section>
+<section class="sv"><div class="wrap"><h2>{U['trabalhos']}</h2>
   {ytb}
   <div class="ex">{ex}</div></div></section>
 {tst_sec}
-<section class="sv alt faq"><div class="wrap"><h2>Perguntas frequentes</h2>{faq}</div></section>
+<section class="sv alt faq"><div class="wrap"><h2>{U['faq']}</h2>{faq}</div></section>
 <section class="cta-end"><div class="wrap"><h2>{e(p['cta_h2'])}</h2>
   <p>{e(p['cta_p'])}</p>
-  <div class="acts"><a class="btn btn-dark" href="{wam}">Falar no WhatsApp</a><a class="btn btn-line" href="{CAL}">Marcar uma conversa</a><a class="btn btn-line" href="tel:+351912988971">Ligar {TEL}</a></div></div></section>
-<section class="sv"><div class="wrap"><h2>Veja também</h2><ul class="rel">{rel}</ul></div></section>
+  <div class="acts"><a class="btn btn-dark" href="{wam}">{U['falar']}</a><a class="btn btn-line" href="{CAL}">{U['marcar']}</a><a class="btn btn-line" href="tel:+351912988971">{U['ligar']} {TEL}</a></div></div></section>
+<section class="sv"><div class="wrap"><h2>{U['veja']}</h2><ul class="rel">{rel}</ul></div></section>
 </main>
 <footer><div class="wrap">
   <img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" style="height:28px">
-  <div><a href="/servicos/">Serviços</a><a href="/sobre/">Sobre</a><a href="/perguntas-frequentes/">Perguntas frequentes</a><a href="/contacto/">Contacto</a><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/cookies/">Cookies</a></div>
-  <span>© 2002–2026 Usina Vídeos · Vila do Conde, Porto</span>
+  <div>{flinks}<a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/cookies/">Cookies</a></div>
+  <span>© 2002–2026 Usina Vídeos · {U['rodape']}</span>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.yt button[data-yt]');if(!b)return;b.addEventListener('click',function(){{var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);}});}})();</script>
 </body>
@@ -253,45 +325,66 @@ RESUMO = {
 }
 
 
-def index_page(css):
-    url = SITE + '/servicos/'
+RESUMO_T = {
+    'en': {'video-fotografia-imoveis-porto': 'Photos, video, drone and a dedicated page for each property.',
+           'pagina-especial-imovel': 'A page just for your property, with video, map and your contacts.',
+           'video-stands-concessionarios': 'Reviews, offers, live streams and podcast at your dealership, with Motores e Ação.',
+           'sites-landing-pages': 'Websites for property developments, projects, proposals and ideas.'},
+    'es': {'video-fotografia-imoveis-porto': 'Fotos, vídeo, dron y una página propia para cada inmueble.',
+           'pagina-especial-imovel': 'Una página solo para su inmueble, con vídeo, mapa y sus contactos.',
+           'video-stands-concessionarios': 'Reviews, ofertas, directos y podcast en su concesionario, con Motores e Ação.',
+           'sites-landing-pages': 'Webs para promociones inmobiliarias, proyectos, propuestas e ideas.'},
+}
+
+
+def index_page(css, lang='pt'):
+    U = UI[lang]
+    url = SITE + U['svc_path']
+    lst = [loc(p, lang) for p in PAGES if lang == 'pt' or p['slug'] in TR[lang]]
+    res = RESUMO if lang == 'pt' else RESUMO_T[lang]
     cards = ''.join(
-        f'<a href="/servicos/{p["slug"]}/"><img src="{(p.get("video") or (0, p["exemplos"][0][1]))[1]}" alt="{e(p["nome"])}" loading="lazy">'
-        f'<div><h3>{e(p["nome"])}</h3><p>{e(RESUMO[p["slug"]])}</p></div></a>' for p in PAGES)
+        f'<a href="{path(p["slug"], lang)}"><img src="{(p.get("video") or (0, p["exemplos"][0][1]))[1]}" alt="{e(p["nome"])}" loading="lazy">'
+        f'<div><h3>{e(p["nome"])}</h3><p>{e(res[p["slug"]])}</p></div></a>' for p in lst)
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
-        {'@type': 'ItemList', 'name': 'Serviços da Usina Vídeos', 'itemListElement': [
-            {'@type': 'ListItem', 'position': i + 1, 'name': p['nome'], 'url': f"{SITE}/servicos/{p['slug']}/"} for i, p in enumerate(PAGES)]},
+        {'@type': 'ItemList', 'name': U['idx_h1'], 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': p['nome'], 'url': SITE + path(p['slug'], lang)} for i, p in enumerate(lst)]},
         {'@type': 'BreadcrumbList', 'itemListElement': [
-            {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': SITE + '/'},
-            {'@type': 'ListItem', 'position': 2, 'name': 'Serviços', 'item': url}]}]}, ensure_ascii=False)
-    p0 = dict(PAGES[0])
-    p0.update(slug='', nome='Serviços', title='Serviços: vídeo, fotografia, redes sociais e sites · Usina Vídeos',
-              desc='Vídeo e fotografia de imóveis, vídeo para empresas, desporto, redes sociais, sites e campanhas no Grande Porto e no Norte de Portugal. Peça orçamento.')
+            {'@type': 'ListItem', 'position': 1, 'name': U['inicio'], 'item': SITE + U['home']},
+            {'@type': 'ListItem', 'position': 2, 'name': U['servicos'], 'item': url}]}]}, ensure_ascii=False)
+    p0 = loc(PAGES[0], lang)
+    p0.update(slug='', nome=U['servicos'], title=U['idx_title'], desc=U['idx_desc'])
     h = page(p0, css)
-    h = h.replace(f"{SITE}/servicos//", url)
-    h = re.sub(r'<script type="application/ld\+json">.*?</script>', f'<script type="application/ld+json">{ld}</script>', h, flags=re.S)
-    h = re.sub(r'<header class="sv-hero">.*</main>', f'''<header class="sv-hero"><div class="wrap">
-  <p class="crumbs"><a href="/">Início</a> › Serviços</p>
-  <h1 class="wide">Serviços da Usina Vídeos</h1>
-  <p class="ans">Vídeo, fotografia, drone, redes sociais, sites e campanhas para consultores imobiliários, empresas e clubes do Grande Porto e do Norte de Portugal. Cada serviço pode ser contratado sozinho ou em conjunto, com fotografias em 48 horas e vídeos em 72 horas.</p>
-  <div class="acts"><a class="btn btn-y" href="{wa("Olá Freire, gostaria de pedir um orçamento à Usina Vídeos.")}">Pedir orçamento no WhatsApp</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="{CAL}">Marcar uma conversa</a></div>
-  <p class="tel">Telefone: <a href="tel:+351912988971">{TEL}</a> (chamada para a rede móvel nacional)</p>
+    h = re.sub(r'<script type="application/ld\+json">.*?</script>', lambda m: f'<script type="application/ld+json">{ld}</script>', h, flags=re.S)
+    mais = f'<p class="ans" style="margin-top:22px;color:var(--cinza);font-size:16px">{e(U["mais_pt"])} <a href="/servicos/">usinavideos.pt/servicos</a></p>' if U['mais_pt'] else ''
+    rel = ('<li><a href="/portefolio/">Portefólio</a></li><li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contacto/">Contacto</a></li>'
+           if lang == 'pt' else f'<li><a href="/portefolio/">{U["portefolio"]}</a></li><li><a href="{U["contacto_path"]}">{U["contacto"]}</a></li><li><a href="{U["home"]}">{U["inicio"]}</a></li>')
+    h = re.sub(r'<header class="sv-hero">.*</main>', lambda m: f'''<header class="sv-hero"><div class="wrap">
+  <p class="crumbs"><a href="{U['home']}">{U['inicio']}</a> › {U['servicos']}</p>
+  <h1 class="wide">{U['idx_h1']}</h1>
+  <p class="ans">{U['idx_ans']}</p>
+  <div class="acts"><a class="btn btn-y" href="{wa(U['idx_wa'])}">{U['pedir_wa']}</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="{CAL}">{U['marcar']}</a></div>
+  <p class="tel">{U['tel']} <a href="tel:+351912988971">{TEL}</a> {U['tel_nota']}</p>
 </div></header>
-<main><section class="sv"><div class="wrap"><h2>Escolha o serviço</h2><div class="ex">{cards}</div></div></section>
-<section class="sv alt"><div class="wrap"><h2>Veja também</h2><ul class="rel"><li><a href="/portefolio/">Portefólio</a></li><li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contacto/">Contacto</a></li></ul></div></section>
+<main><section class="sv"><div class="wrap"><h2>{U['idx_h2']}</h2><div class="ex">{cards}</div>{mais}</div></section>
+<section class="sv alt"><div class="wrap"><h2>{U['veja']}</h2><ul class="rel">{rel}</ul></div></section>
 </main>''', h, flags=re.S)
     return h
 
 
+def write(rel, html_):
+    d = os.path.join(ROOT, rel.strip('/'))
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(html_)
+    print(rel, '(preview)' if PREVIEW else '')
+
+
 def main():
     css = home_css()
-    for p in PAGES:
-        d = os.path.join(ROOT, 'servicos', p['slug'])
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(p, css))
-        print('servicos/' + p['slug'] + '/', '(preview)' if PREVIEW else '')
-    open(os.path.join(ROOT, 'servicos', 'index.html'), 'w', encoding='utf-8').write(index_page(css))
-    print('servicos/')
+    for lang in ('pt', 'en', 'es'):
+        for p in PAGES:
+            if lang == 'pt' or p['slug'] in TR[lang]:
+                write(path(p['slug'], lang), page(loc(p, lang), css))
+        write(UI[lang]['svc_path'], index_page(css, lang))
 
 
 if __name__ == '__main__':
