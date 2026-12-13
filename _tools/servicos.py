@@ -241,6 +241,7 @@ def page(p, css):
 RESUMO = {
     'video-fotografia-imoveis-porto': 'Fotografia, vídeo, drone e página própria para cada imóvel.',
     'pagina-especial-imovel': 'Uma página só para o seu imóvel, com vídeo, mapa e os seus contactos.',
+    'video-stands-concessionarios': 'Reviews, ofertas, diretos e podcast no stand, com o Motores e Ação.',
     'video-empresas-comercio': 'Institucionais, reportagens e fotografia para lojas, stands e restauração.',
     'desporto-highlights-basquetebol': 'Perfis, entrevistas, highlights, fotos, reportagens e blogue para equipas.',
     'marketing-clubes-eventos-desportivos': 'Plano, patrocinadores, imprensa e cobertura de clubes e eventos.',
