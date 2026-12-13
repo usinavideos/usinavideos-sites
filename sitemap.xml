@@ -1,8 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-<url><loc>https://usinavideos.pt/</loc><lastmod>2026-11-09</lastmod><priority>1.0</priority><xhtml:link rel="alternate" hreflang="pt-PT" href="https://usinavideos.pt/"/><xhtml:link rel="alternate" hreflang="en" href="https://usinavideos.pt/en/"/><xhtml:link rel="alternate" hreflang="es" href="https://usinavideos.pt/es/"/></url>
+<url><loc>https://usinavideos.pt/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority><xhtml:link rel="alternate" hreflang="pt-PT" href="https://usinavideos.pt/"/><xhtml:link rel="alternate" hreflang="en" href="https://usinavideos.pt/en/"/><xhtml:link rel="alternate" hreflang="es" href="https://usinavideos.pt/es/"/></url>
 <url><loc>https://usinavideos.pt/en/</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="pt-PT" href="https://usinavideos.pt/"/><xhtml:link rel="alternate" hreflang="en" href="https://usinavideos.pt/en/"/><xhtml:link rel="alternate" hreflang="es" href="https://usinavideos.pt/es/"/></url>
 <url><loc>https://usinavideos.pt/es/</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority><xhtml:link rel="alternate" hreflang="pt-PT" href="https://usinavideos.pt/"/><xhtml:link rel="alternate" hreflang="en" href="https://usinavideos.pt/en/"/><xhtml:link rel="alternate" hreflang="es" href="https://usinavideos.pt/es/"/></url>
+<url><loc>https://usinavideos.pt/servicos/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+<url><loc>https://usinavideos.pt/servicos/video-fotografia-imoveis-porto/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+<url><loc>https://usinavideos.pt/servicos/pagina-especial-imovel/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+<url><loc>https://usinavideos.pt/servicos/video-stands-concessionarios/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+<url><loc>https://usinavideos.pt/servicos/video-empresas-comercio/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/desporto-highlights-basquetebol/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/marketing-clubes-eventos-desportivos/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/redes-sociais/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/sites-landing-pages/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/campanhas-anuncios/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/identidade-visual-marca/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/servicos/podcasts-diretos/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+<url><loc>https://usinavideos.pt/perguntas-frequentes/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+<url><loc>https://usinavideos.pt/sobre/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+<url><loc>https://usinavideos.pt/contacto/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
 <url><loc>https://usinavideos.pt/cordiallevel/</loc><lastmod>2026-11-09</lastmod><priority>0.9</priority></url>
 <url><loc>https://usinavideos.pt/cordiallevel/t3leca/</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
 <url><loc>https://usinavideos.pt/cordiallevel/casaraofoz/</loc><lastmod>2026-11-09</lastmod><priority>0.8</priority></url>
