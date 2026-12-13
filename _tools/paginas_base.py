@@ -9,6 +9,7 @@ Uso: python3 _tools/paginas_base.py
 Depois: python3 _tools/tracking.py perguntas-frequentes/index.html sobre/index.html contacto/index.html
 """
 import importlib.util, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 spec = importlib.util.spec_from_file_location('servicos', os.path.join(HERE, 'servicos.py'))
@@ -155,7 +156,7 @@ def sobre_page():
   <figure><img src="/cdjregio/img/taca-naval-39.jpg" alt="Jogo de basquetebol do CD José Régio" loading="lazy"><figcaption>Desporto · CD José Régio, Vila do Conde</figcaption></figure>
   <figure><img src="/img/mea-toro.jpg" alt="Ensaio do Motores e Ação" loading="lazy"><figcaption>Jornalismo automóvel · Motores e Ação</figcaption></figure>
 </div></div></section>
-<section class="sv alt"><div class="wrap"><h2>Quem somos</h2><div class="people2">
+''' + __import__('clientes').bloco(h2tag='h2') + f'''<section class="sv alt"><div class="wrap"><h2>Quem somos</h2><div class="people2">
   <div class="p"><img src="/img/equipa/freire-neto-quadrado.jpg" alt="Freire Neto" loading="lazy"><div><h3>Freire Neto</h3><p>Direção, reportagem e imagem. Jornalista desde 1997, fundador do Motores e Ação.</p></div></div>
   <div class="p"><span class="ini" aria-hidden="true">SF</span><div><h3>Sandra Freire</h3><p>Edição, produção e administração. 20 anos de televisão e produtoras.</p></div></div>
 </div></div></section>
