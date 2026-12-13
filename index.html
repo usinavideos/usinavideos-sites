@@ -101,6 +101,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .shot h3{margin:0;font-size:clamp(22px,2.4vw,30px)}
 .shot p{margin:0;color:#4A4543}
 .shot .fmt{font-size:14px;color:var(--cinza)}
+a.shot{color:inherit;text-decoration:none}a.shot h3:after{content:" ›";color:var(--amarelo)}a.shot:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media (max-width:800px){.shot{grid-template-columns:1fr;gap:6px}}
 .svc .note{margin-top:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .svc .note p{margin:0;max-width:60ch}
@@ -147,6 +148,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 footer{background:var(--carvao);color:#A9A3A0;padding:44px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
 footer a{color:#E9E6E3;text-decoration:none;margin-right:16px}
+footer .fl{display:flex;flex-wrap:wrap;gap:8px 18px}footer .fl a{margin-right:0}
 @media (prefers-reduced-motion:reduce){.vf{height:auto}.vf-stick{position:relative;height:92vh}.vf-rec i{animation:none}.case img{transition:none}}
 </style>
 <script src="/consent.js"></script>
@@ -159,7 +161,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');fbq('init','2965321207157558');fbq('track','PageView');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly/.test(h))fbq('track','Schedule');});</script>
 
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://usinavideos.pt/#usina","name":"Usina Vídeos","url":"https://usinavideos.pt/","logo":"https://usinavideos.pt/img/logo/usina-horizontal-1200.png","image":"https://usinavideos.pt/img/foz-drone.jpg","description":"Produtora de conteúdo e comunicação: vídeo, fotografia, drone, conteúdo para redes, sites e campanhas digitais para empresas, marcas e profissionais. Imobiliário, automóvel, desporto, turismo e negócios, no Norte e em todo o Portugal.","telephone":"+351912988971","email":"freireneto@me.com","address":{"@type":"PostalAddress","addressRegion":"Porto","addressCountry":"PT"},"areaServed":[{"@type":"AdministrativeArea","name":"Norte de Portugal"},{"@type":"Country","name":"Portugal"}],"knowsLanguage":["pt-PT","en","es"],"foundingDate":"2002","founder":[{"@type":"Person","name":"Freire Neto","jobTitle":"Jornalista e produtor audiovisual","sameAs":["https://www.linkedin.com/in/freireneto/","https://www.instagram.com/freireneto","https://www.instagram.com/neofreireportugal"]},{"@type":"Person","name":"Sandra Freire","jobTitle":"Edição, produção e administração"}],"sameAs":["https://www.instagram.com/usina.videos","https://www.facebook.com/profile.php?id=61596609981238","https://motoreseacao.com","https://www.youtube.com/@motoreseacao","https://www.youtube.com/@DicasdoFreire/"],"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Reportagem fotográfica de imóveis"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Vídeo com drone"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Vídeo com o consultor"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Visita virtual 3D"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Apresentação digital de imóveis"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Sites para agências e consultores"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Produção de podcasts"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Reportagem desportiva"}}]},{"@type":"WebSite","@id":"https://usinavideos.pt/#site","url":"https://usinavideos.pt/","name":"Usina Vídeos","inLanguage":"pt-PT","publisher":{"@id":"https://usinavideos.pt/#usina"}},{"@type":"WebPage","url":"https://usinavideos.pt/","name":"Usina Vídeos · Produtora de conteúdo e comunicação em Portugal","inLanguage":"pt-PT","isPartOf":{"@id":"https://usinavideos.pt/#site"},"about":{"@id":"https://usinavideos.pt/#usina"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["Organization", "ProfessionalService"], "@id": "https://usinavideos.pt/#usina", "name": "Usina Vídeos", "url": "https://usinavideos.pt/", "logo": "https://usinavideos.pt/img/logo/usina-horizontal-1200.png", "image": "https://usinavideos.pt/img/foz-drone.jpg", "description": "Produtora de vídeo, fotografia e comunicação digital em Vila do Conde, no Grande Porto: imóveis, stands, empresas, desporto, redes sociais, sites, identidade visual, podcasts e campanhas.", "telephone": "+351912988971", "email": "freireneto@me.com", "address": {"@type": "PostalAddress", "addressLocality": "Vila do Conde", "addressRegion": "Porto", "addressCountry": "PT"}, "areaServed": [{"@type": "City", "name": "Porto"}, {"@type": "City", "name": "Matosinhos"}, {"@type": "City", "name": "Maia"}, {"@type": "City", "name": "Vila do Conde"}, {"@type": "City", "name": "Póvoa de Varzim"}, {"@type": "City", "name": "Vila Nova de Gaia"}, {"@type": "AdministrativeArea", "name": "Norte de Portugal"}], "knowsLanguage": ["pt-PT", "en", "es"], "foundingDate": "2002", "founder": [{"@type": "Person", "name": "Freire Neto", "jobTitle": "Jornalista e produtor audiovisual", "sameAs": ["https://www.linkedin.com/in/freireneto/", "https://www.instagram.com/freireneto", "https://www.instagram.com/neofreireportugal"]}, {"@type": "Person", "name": "Sandra Freire", "jobTitle": "Edição, produção e administração"}], "sameAs": ["https://www.instagram.com/usina.videos", "https://www.facebook.com/profile.php?id=61596609981238", "https://motoreseacao.com", "https://www.youtube.com/@motoreseacao", "https://www.youtube.com/@DicasdoFreire/"], "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vídeo e fotografia de imóveis", "url": "https://usinavideos.pt/servicos/video-fotografia-imoveis-porto/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Página especial do imóvel", "url": "https://usinavideos.pt/servicos/pagina-especial-imovel/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Stands e concessionários", "url": "https://usinavideos.pt/servicos/video-stands-concessionarios/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Vídeo para empresas e comércio", "url": "https://usinavideos.pt/servicos/video-empresas-comercio/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Conteúdos para equipas desportivas", "url": "https://usinavideos.pt/servicos/desporto-highlights-basquetebol/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Marketing para clubes e eventos desportivos", "url": "https://usinavideos.pt/servicos/marketing-clubes-eventos-desportivos/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Redes sociais", "url": "https://usinavideos.pt/servicos/redes-sociais/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Sites para empreendimentos e projetos", "url": "https://usinavideos.pt/servicos/sites-landing-pages/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Campanhas e anúncios", "url": "https://usinavideos.pt/servicos/campanhas-anuncios/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Identidade visual e marca", "url": "https://usinavideos.pt/servicos/identidade-visual-marca/"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Podcasts, entrevistas e diretos", "url": "https://usinavideos.pt/servicos/podcasts-diretos/"}}], "openingHours": "Mo-Sa", "contactPoint": {"@type": "ContactPoint", "telephone": "+351912988971", "email": "freireneto@me.com", "contactType": "customer service", "availableLanguage": ["Portuguese", "English", "Spanish"]}}, {"@type": "WebSite", "@id": "https://usinavideos.pt/#site", "url": "https://usinavideos.pt/", "name": "Usina Vídeos", "inLanguage": "pt-PT", "publisher": {"@id": "https://usinavideos.pt/#usina"}}, {"@type": "WebPage", "url": "https://usinavideos.pt/", "name": "Usina Vídeos · Produtora de conteúdo e comunicação em Portugal", "inLanguage": "pt-PT", "isPartOf": {"@id": "https://usinavideos.pt/#site"}, "about": {"@id": "https://usinavideos.pt/#usina"}}]}</script>
 <style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style><style id="produtos-css">
 .prod{padding:72px 0 24px}
 .prod h2{max-width:22ch}
@@ -172,7 +174,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 .pf p{margin:0;color:#DCE3EC;line-height:1.55;max-width:46ch}
 .pf .go{display:inline-flex;align-self:flex-start;background:#D4B562;color:#12284B;font-weight:700;padding:14px 22px;border-radius:4px;margin-top:6px}
 .pf:hover .go,.pf:focus-visible .go{background:#E6C77A}
-.p2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.p2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:20px}
+.pf.mea{background:#0A1A33}.pf.mea small{color:#7FB2FF}.pf.mea p{color:#D5DEEA}.pf.mea .go{background:#E5AE29;color:#211E1F}.pf.mea:hover .go{background:#F0C04A}
 .pm{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--linha);border-radius:4px;overflow:hidden;color:var(--carvao);text-decoration:none;background:#fff}
 .pm img{width:100%;height:240px;object-fit:cover;display:block}.pm img.ban{height:auto;aspect-ratio:4/1}
 .pm .tx{padding:22px 24px 26px}
@@ -204,7 +207,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body>
 <nav class="nav" id="nav" aria-label="Menu">
   <a class="logo" href="/" aria-label="Usina Vídeos, início"><img class="light" src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"><img class="dark" src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="#quem">Quem somos</a><a href="#servicos">Serviços</a><a href="#trabalhos">Trabalhos</a><a href="/portefolio/">Portefólio</a><a href="/blog/">Blog</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="/servicos/">Serviços</a><a href="/portefolio/">Portefólio</a><a href="https://motoreseacao.com/?utm_source=usinavideos&amp;utm_medium=menu&amp;utm_campaign=produtos">Motores e Ação</a><a href="/sobre/">Sobre</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></div>
   <div class="lang"><a href="/" aria-current="page">PT</a><a href="/en/">EN</a><a href="/es/">ES</a></div>
   <a class="btn btn-y" href="#contacto">Peça orçamento</a>
 </nav>
@@ -236,23 +239,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 
 <section class="prod" id="produtos"><div class="wrap">
-  <h2 class="h2 wide">O nosso trabalho, no ar todos os dias.</h2>
-  <p class="lead">Três projetos que produzimos e gerimos. Veja como fica antes de nos pedir o seu.</p>
-  <a class="pf" href="/cordiallevel/?utm_source=usinavideos&amp;utm_medium=capa&amp;utm_campaign=produtos">
-    <img src="/portefolio/img/p07-t.jpg" srcset="/portefolio/img/p07-t.jpg 800w, /portefolio/img/p07.jpg 1800w" sizes="(min-width:800px) 55vw, 100vw" alt="T3 em Leça da Palmeira, filmado e fotografado para a Cordial Level" loading="lazy" width="800" height="450">
-    <div class="tx"><small>Imobiliário · Cordial Level | CENTURY 21 Arquitectos</small>
-      <h3>Site, vídeos e redes da Cordial Level</h3>
-      <p>O nosso principal cliente imobiliário: uma página por imóvel com vídeo, fotografia, drone e contactos diretos dos consultores, mais o blog, as campanhas e o Panorama Imobiliário.</p>
-      <span class="go">Ver o site da Cordial Level</span></div>
+  <h2 class="h2 wide">Motores e Ação, o nosso principal produto.</h2>
+  <p class="lead">Jornalismo automóvel desde 2002, com site, canal de YouTube, diretos e o podcast Resenha Automotiva. É também o espaço para stands, concessionários e marcas.</p>
+  <a class="pf mea" href="https://motoreseacao.com/?utm_source=usinavideos&amp;utm_medium=capa&amp;utm_campaign=produtos" target="_blank" rel="noopener">
+    <img src="/img/mea-toro.jpg" alt="Ensaio do Motores e Ação em vídeo" loading="lazy" width="1200" height="675">
+    <div class="tx"><small>Jornalismo automóvel · desde 2002</small>
+      <h3>Motores e Ação</h3>
+      <p>Ensaios, notícias, lançamentos e ofertas. Para stands e concessionários: test drive com review e oferta, lançamentos em direto, a Resenha Automotiva gravada na loja e divulgação mensal de ofertas.</p>
+      <span class="go">Visitar o Motores e Ação</span></div>
   </a>
   <div class="p2">
-    <a class="pm" href="https://motoreseacao.com/?utm_source=usinavideos&amp;utm_medium=capa&amp;utm_campaign=produtos" target="_blank" rel="noopener">
-      <img class="ban" src="/img/banner-motoreseacao-1200x300.jpg" alt="Motores e Ação: antes de comprar carro, passa por aqui" loading="lazy" width="1200" height="300">
-      <div class="tx"><h3>Motores e Ação</h3><p>Jornalismo automóvel desde 2002: ensaios, notícias e lives. Espaço para marcas, concessionários e oficinas.</p><span class="go">Visitar o Motores e Ação</span></div>
-    </a>
     <a class="pm yt" href="https://www.youtube.com/@motoreseacao?sub_confirmation=1" target="_blank" rel="noopener">
-      <img src="/img/mea-toro-t.jpg" alt="Ensaio do Motores e Ação em vídeo" loading="lazy" width="800" height="450">
-      <div class="tx"><span class="n">115 mil subscritores</span><h3>Canal Motores e Ação no YouTube</h3><p>Ensaios, reportagens e diretos. Vídeos patrocinados e presença de marca nas lives.</p><span class="go">Ver o canal no YouTube</span></div>
+      <img src="/img/servicos/marca-mea-logos.jpg" alt="Escudo do Motores e Ação" loading="lazy" width="1200" height="590">
+      <div class="tx"><span class="n">Mais de 114 mil subscritores</span><h3>Canal Motores e Ação no YouTube</h3><p>Ensaios, reportagens e diretos. Vídeos patrocinados e presença de marca nas lives.</p><span class="go">Ver o canal no YouTube</span></div>
+    </a>
+    <a class="pm" href="/servicos/video-stands-concessionarios/">
+      <img class="ban" src="/img/banner-motoreseacao-1200x300.jpg" alt="Motores e Ação: antes de comprar carro, passa por aqui" loading="lazy" width="1200" height="300">
+      <div class="tx"><h3>Para stands e concessionários</h3><p>Test drives, reviews, diretos e divulgação de ofertas de carros novos, seminovos e usados.</p><span class="go">Ver o serviço</span></div>
+    </a>
+    <a class="pm" href="/cordiallevel/?utm_source=usinavideos&amp;utm_medium=capa&amp;utm_campaign=produtos">
+      <img src="/portefolio/img/p07-t.jpg" alt="T3 em Leça da Palmeira, filmado e fotografado para a Cordial Level" loading="lazy" width="800" height="450">
+      <div class="tx"><small>Imobiliário · Cordial Level | CENTURY 21 Arquitectos</small><h3>Site, vídeos e redes da Cordial Level</h3><p>Uma página por imóvel, vídeo, drone, blog, campanhas e o podcast Panorama Imobiliário.</p><span class="go">Ver o site da Cordial Level</span></div>
     </a>
   </div>
 </div></section>
@@ -279,14 +286,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <h2 class="h2 wide">Tudo o que a sua mensagem precisa para ser vista.</h2>
   <p class="lead">Cada serviço pode ser contratado sozinho ou em conjunto. Um briefing, um contacto, uma produção.</p>
   <div class="shots">
-    <div class="shot"><h3>Vídeo e reportagem</h3><p>Institucionais, reportagens, entrevistas, eventos e making of.</p><span class="fmt">Horizontal e vertical</span></div>
-    <div class="shot"><h3>Fotografia</h3><p>Imóveis, produtos, eventos, equipas e retratos profissionais.</p><span class="fmt">Alta resolução, em 48 h</span></div>
-    <div class="shot"><h3>Drone</h3><p>Planos aéreos para imóveis, turismo, eventos e desporto.</p><span class="fmt">Foto e vídeo</span></div>
-    <div class="shot"><h3>Redes sociais</h3><p>Reels, shorts, carrosséis e posts com a voz da sua marca.</p><span class="fmt">Instagram, Facebook, YouTube, TikTok</span></div>
-    <div class="shot"><h3>Sites e apresentações</h3><p>Sites, landing pages e uma página por imóvel ou projeto, prontas a partilhar.</p><span class="fmt">Em várias línguas</span></div>
-    <div class="shot"><h3>Campanhas</h3><p>Anúncios no Facebook e no Instagram e geração de contactos.</p><span class="fmt">Os contactos vão direto para si</span></div>
+    <a class="shot" href="/servicos/video-fotografia-imoveis-porto/"><h3>Vídeo e fotografia de imóveis</h3><p>Fotografia, vídeo, drone e página própria para cada imóvel.</p><span class="fmt">Fotos em 48 h, vídeo em 72 h</span></a>
+    <a class="shot" href="/servicos/pagina-especial-imovel/"><h3>Página especial do imóvel</h3><p>Uma página só para o seu imóvel, com vídeo, mapa e os seus contactos.</p><span class="fmt">Contactos direto para o consultor</span></a>
+    <a class="shot" href="/servicos/video-stands-concessionarios/"><h3>Stands e concessionários</h3><p>Reviews, ofertas, diretos e podcast no stand, com o Motores e Ação.</p><span class="fmt">Com o Motores e Ação</span></a>
+    <a class="shot" href="/servicos/video-empresas-comercio/"><h3>Vídeo para empresas e comércio</h3><p>Institucionais, reportagens e fotografia para lojas, stands e restauração.</p><span class="fmt">Horizontal e vertical</span></a>
+    <a class="shot" href="/servicos/desporto-highlights-basquetebol/"><h3>Conteúdos para equipas desportivas</h3><p>Perfis, entrevistas, highlights, fotos, reportagens e blogue para equipas.</p><span class="fmt">Highlights em 72 h</span></a>
+    <a class="shot" href="/servicos/marketing-clubes-eventos-desportivos/"><h3>Marketing para clubes e eventos desportivos</h3><p>Plano, patrocinadores, imprensa e cobertura de clubes e eventos.</p><span class="fmt">Mais de 20 anos de experiência</span></a>
+    <a class="shot" href="/servicos/redes-sociais/"><h3>Redes sociais</h3><p>Criação de páginas, canais e perfis, Reels, carrosséis e gestão das redes.</p><span class="fmt">Instagram, Facebook, YouTube, TikTok</span></a>
+    <a class="shot" href="/servicos/sites-landing-pages/"><h3>Sites para empreendimentos e projetos</h3><p>Sites para empreendimentos, projetos, propostas e ideias.</p><span class="fmt">Em várias línguas</span></a>
+    <a class="shot" href="/servicos/campanhas-anuncios/"><h3>Campanhas e anúncios</h3><p>Anúncios no Facebook e no Instagram, com os contactos direto para si.</p><span class="fmt">Os contactos vão direto para si</span></a>
+    <a class="shot" href="/servicos/identidade-visual-marca/"><h3>Identidade visual e marca</h3><p>Logótipo, cores, ilustrações, manual de uso e aplicações da marca.</p><span class="fmt">Logótipo, manual e aplicações</span></a>
+    <a class="shot" href="/servicos/podcasts-diretos/"><h3>Podcasts, entrevistas e diretos</h3><p>Podcasts, entrevistas e transmissões ao vivo, com cortes para as redes.</p><span class="fmt">YouTube, Spotify e redes</span></a>
   </div>
-  <div class="note"><p>Imobiliário, automóvel, desporto, comércio, turismo, empresas e marca pessoal. Simulações feitas com IA são sempre identificadas.</p><a class="btn btn-y" href="#contacto">Peça orçamento</a></div>
+  <div class="note"><p>Imobiliário, automóvel, desporto, comércio, turismo, empresas e marca pessoal. Simulações feitas com IA são sempre identificadas.</p><a class="btn btn-y" href="/servicos/">Ver todos os serviços</a></div>
 </div></section>
 
 <style id="video-destaque-css">#video-destaque{background:#211E1F;color:#F4F4F1}#video-destaque .h2{color:#F4F4F1}#video-destaque .vd{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;margin-top:24px}#video-destaque .vd button,#video-destaque .vd iframe{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000}#video-destaque .vd img{width:100%;height:100%;object-fit:cover;display:block}#video-destaque .vd .pl{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#E5AE29;display:grid;place-items:center}#video-destaque .vd .pl:after{content:"";border-style:solid;border-width:16px 0 16px 26px;border-color:transparent transparent transparent #211E1F;margin-left:6px}#video-destaque .vd button:focus-visible{outline:3px solid #E5AE29;outline-offset:-3px}#video-destaque p.sub{color:#D9D6D2;max-width:65ch;margin-top:12px}#video-destaque .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}</style>
@@ -326,7 +338,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <a class="case" href="/t4coral/"><figure><img src="/img/coral-fachada.jpg" alt="Condomínio Coral, Foz do Douro" loading="lazy"></figure><h3>Condomínio Coral, Foz do Douro</h3><p>Fotografia, drone, vídeo com a consultora e apresentação em quatro línguas.</p><p class="who">Cheila Monteiro, CENTURY 21 Arquitectos II</p></a>
     <a class="case" href="/cordiallevel/t2senhoradahora/"><figure><img src="/img/blog/t2-senhoradahora.jpg" alt="Sala com fogão de sala do T2 na Senhora da Hora" loading="lazy"></figure><h3>T2 na Senhora da Hora, Matosinhos</h3><p>Fotografia, vídeo-reportagem, visita virtual 3D e página própria do imóvel.</p><p class="who">Cordial Level, CENTURY 21 Arquitectos</p></a>
     <a class="case third" href="/cordiallevel/"><figure><img src="/img/coral-drone.jpg" alt="Cordial Level" loading="lazy"></figure><h3>Cordial Level</h3><p>Site, vídeo-reportagens, podcast e redes sociais.</p></a>
-    <a class="case third" href="https://www.motoreseacao.com/?utm_source=usinavideos&amp;utm_medium=trabalhos&amp;utm_campaign=usina"><figure><img src="/img/mea-toro.jpg" alt="Motores e Ação" loading="lazy"></figure><h3>Motores e Ação</h3><p>Jornalismo automóvel desde 2002, com mais de 114 mil inscritos no YouTube.</p></a>
+    <a class="case third" href="https://www.motoreseacao.com/?utm_source=usinavideos&amp;utm_medium=trabalhos&amp;utm_campaign=usina"><figure><img src="/img/mea-toro.jpg" alt="Motores e Ação" loading="lazy"></figure><h3>Motores e Ação</h3><p>Jornalismo automóvel desde 2002, com mais de 114 mil subscritores no YouTube.</p></a>
     <a class="case third" href="/cordiallevel/moncao/"><figure><img src="/cordiallevel/moncao/img/mc-rio-muralhas.jpg" alt="Rio Minho e muralhas de Monção" loading="lazy"></figure><h3>Terrenos em Monção</h3><p>Drone, vídeo e simulações de projeto identificadas como IA.</p></a>
   </div>
 </div></section>
@@ -383,6 +395,26 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   </ul>
 </div></section>
 
+<!-- TESTEMUNHOS: secção escondida até haver textos reais e autorizados. Pedir a: Celso Faria (CENTURY 21 Core), Francisco Medeiros ou Casemiro Ramos (Cordial Level), Tiago Branquinha (CENTURY 21), João Martins (CD José Régio), João Silva (MatchBall) e um stand ou empresa em Portugal. Para mostrar: tirar o atributo hidden e trocar cada blockquote.falta pelo texto real. -->
+<section class="tsth" id="testemunhos" hidden><div class="wrap">
+  <h2 class="h2 wide">O que dizem os clientes.</h2>
+  <div class="tstg">
+    <blockquote class="falta">Testemunho por recolher<cite>Celso Faria · CENTURY 21 Core</cite></blockquote>
+    <blockquote class="falta">Testemunho por recolher<cite>Francisco Medeiros ou Casemiro Ramos · Cordial Level</cite></blockquote>
+    <blockquote class="falta">Testemunho por recolher<cite>João Martins · CD José Régio</cite></blockquote>
+  </div>
+</div></section>
+<style>.tsth{padding:80px 0;background:var(--estudio)}.tstg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:28px}.tstg blockquote{margin:0;background:#fff;border-radius:16px;padding:22px;border:1px solid var(--linha);font-size:17px;line-height:1.55}.tstg cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:15px}.tstg .falta{border:2px dashed var(--rec);color:var(--rec)}
+.hfaq{padding:80px 0;background:#fff}.hfaq h3{font-size:20px;margin:26px 0 8px}.hfaq p{margin:0;max-width:70ch;font-size:17px;line-height:1.6}.hfaq .mais{margin-top:28px}</style>
+<section class="hfaq" id="perguntas"><div class="wrap">
+  <h2 class="h2 wide">Perguntas frequentes.</h2>
+  <h3>Quanto tempo demora a entrega?</h3><p>As fotografias são entregues em 48 horas e os vídeos editados em 72 horas, a contar da gravação.</p>
+  <h3>Que zonas cobrem?</h3><p>Todo o Grande Porto e o Norte de Portugal: Porto, Matosinhos, Maia, Vila do Conde, Póvoa de Varzim e Vila Nova de Gaia. Fora desta zona, por orçamento.</p>
+  <h3>Quanto custa?</h3><p>Depende do serviço e da dimensão do trabalho. Peça orçamento pelo WhatsApp ou pelo telefone +351 912 988 971: respondemos no mesmo dia, de segunda a sábado.</p>
+  <h3>Usam inteligência artificial?</h3><p>Só como apoio e sempre identificada: imagens retocadas levam «Editada com IA» e decorações virtuais levam «Simulação».</p>
+  <p class="mais"><a class="btn btn-line" href="/perguntas-frequentes/">Ver todas as perguntas</a></p>
+</div></section>
+
 <section class="cta" id="contacto"><div class="wrap">
   <h2 class="h2 wide">Vamos contar a sua história?</h2>
   <p class="lead" style="color:var(--carvao)">Diga-nos o que quer comunicar, onde e para quem. Respondemos com uma proposta clara, sem compromisso.</p>
@@ -397,8 +429,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!--ws--><style>.wsr{display:flex;gap:16px;overflow-x:auto;padding:8px 8px 18px;margin-left:-8px;margin-top:26px;scroll-snap-type:x mandatory;scrollbar-width:thin}.wsc{flex:0 0 168px;scroll-snap-align:start;text-decoration:none;color:inherit}.wsc .im{position:relative;display:block;aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#222;box-shadow:0 8px 22px rgba(0,0,0,.22);outline:3px solid var(--y);outline-offset:3px}.wsc img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.wsc:hover img{transform:scale(1.04)}.wsc .im::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.75))}.wsc b{display:block;margin-top:12px;font-size:15px;line-height:1.3;color:var(--ink)}.wsc small{display:block;margin-top:4px;font-size:12px;color:#7A726E}@media(min-width:900px){.wsc{flex-basis:200px}}</style><section id="stories" style="padding-bottom:24px"><div class="wrap"><span class="eb">Web Stories</span><h2>Histórias rápidas, em ecrã inteiro.</h2><p class="lead">Imóveis, episódios do Panorama Imobiliário PT, jogos e bastidores, contados em poucos toques. Toque numa capa para abrir.</p><div class="wsr"><a class="wsc" href="/web-stories/t2-bessa-arrendamento/"><span class="im"><img src="/web-stories/t2-bessa-arrendamento/img/poster.jpg" alt="" loading="lazy"></span><b>T2 renovado e mobilado para arrendar no Bessa · 1 400 €/mês</b><small>1 dez. 2026</small></a><a class="wsc" href="/web-stories/t3-joaoxxi-usufruto/"><span class="im"><img src="/web-stories/t3-joaoxxi-usufruto/img/poster.jpg" alt="" loading="lazy"></span><b>T3 com terraço na Av. João XXI · nua-propriedade · Cordial Level</b><small>18 nov. 2026</small></a><a class="wsc" href="/web-stories/t2-perafita/"><span class="im"><img src="/web-stories/t2-perafita/img/poster.jpg" alt="" loading="lazy"></span><b>T2 em Perafita · 258 000 € · Cordial Level</b><small>4 nov. 2026</small></a><a class="wsc" href="/web-stories/credito-jovem-em-40-segundos/"><span class="im"><img src="/web-stories/credito-jovem-em-40-segundos/img/poster.jpg" alt="" loading="lazy"></span><b>Quem pode ter acesso ao crédito jovem? Panorama Imobiliário PT</b><small>4 nov. 2026</small></a><a class="wsc" href="/web-stories/panorama-credito-jovem-2027/"><span class="im"><img src="/web-stories/panorama-credito-jovem-2027/img/poster.jpg" alt="" loading="lazy"></span><b>Crédito jovem em 2027: o novo episódio do Panorama Imobiliário PT</b><small>29 out. 2026</small></a><a class="wsc" href="/web-stories/condominio-coral-foz-do-douro/"><span class="im"><img src="/web-stories/condominio-coral-foz-do-douro/img/poster.jpg" alt="" loading="lazy"></span><b>Condomínio Coral: dois T4+1 com terraço na Foz do Douro</b><small>27 out. 2026</small></a><a class="wsc" href="/web-stories/nb-cn1-7-jornada-2026-11-29/"><span class="im"><img src="/web-stories/nb-cn1-7-jornada-2026-11-29/img/poster.jpg" alt="" loading="lazy"></span><b>CN1: CBP–TEB sozinho no topo · 7.ª jornada · Norte Basket</b></a><a class="wsc" href="/web-stories/nb-cdjr-naval-2026-11-29/"><span class="im"><img src="/web-stories/nb-cdjr-naval-2026-11-29/img/poster.jpg" alt="" loading="lazy"></span><b>Naval vence o CD José Régio, 69-64, na Taça · Norte Basket</b></a></div></div></section><!--/ws-->
 <footer><div class="wrap">
   <img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" style="height:28px">
-  <div><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/blog/">Blog</a><a href="/cookies/">Cookies</a></div>
-  <span>© 2002–2026 Usina Vídeos</span>
+  <div class="fl"><a href="/servicos/">Serviços</a><a href="/sobre/">Sobre</a><a href="/perguntas-frequentes/">Perguntas frequentes</a><a href="/contacto/">Contacto</a><a href="https://motoreseacao.com/?utm_source=usinavideos&amp;utm_medium=rodape&amp;utm_campaign=produtos">Motores e Ação</a><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/blog/">Blog</a><a href="/cookies/">Cookies</a></div>
+  <span>© 2002–2026 Usina Vídeos · Vila do Conde, Porto · +351 912 988 971</span>
 </div><p class="uvck-l" style="margin:18px 0 0;font-size:13px;text-align:center;opacity:.8"><a href="/cookies/" style="color:inherit">Política de cookies</a> · <a href="/cookies/" data-cookies style="color:inherit">Preferências de cookies</a></p>
 </footer>
 
