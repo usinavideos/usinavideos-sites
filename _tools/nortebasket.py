@@ -477,7 +477,8 @@ NOTICIAS = [dict(
             ('Diego Sousa (n.º 11) foi o melhor marcador do jogo, com 18 pontos. Diogo Mendes (n.º 21) comandou o ataque do Régio e fez 14, e Afonso Gonçalves, o «Pikachu» (n.º 6), juntou 10, com mais um triplo para a conta. '
              'Rodrigo Almeida e Monteiro fizeram 9 cada, Azevedo 8 e Lima 2.', D_RA + '10'),
             ('No CD Aves, Pinto e Ucuahamba marcaram 11 pontos cada. Faria e Fernandes fizeram 8, Freitas e Martinho 6, e Ribeiro, Miranda e Chengules 2 cada.', D_RA + '15'),
-            'Pontos individuais do placar do pavilhão; as restantes estatísticas entram quando a FPB publicar a ficha completa do jogo.']),
+            'Na época, Diogo Mendes lidera a valorização de toda a 2.ª Divisão Masculina, com média de 27,0, e é o 5.º melhor marcador, com 19,5 pontos por jogo (estatísticas FPB).',
+            'Pontos individuais do placar do pavilhão; a FPB ainda não publicou as estatísticas individuais deste jogo.']),
         ('Classificação', [
             'Antes desta jornada, o CDJ Régio era 3.º da Série A, com 8 vitórias e 3 derrotas, atrás do UAA Aroso / Empizinhos (10-0) e do BC Valença (9-1). '
             'O CD Aves era 9.º, com 4 vitórias e 6 derrotas. Classificação: FPB.']),
