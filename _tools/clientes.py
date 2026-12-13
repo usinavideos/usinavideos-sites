@@ -3,7 +3,7 @@ Logótipos apenas das marcas da equipa e do CD José Régio; as restantes marcas
 CLIENTES = [
     ('https://motoreseacao.com/?utm_source=usinavideos&utm_medium=clientes', 'logo', '/img/servicos/logo-mea-escudo.png', 'Motores e Ação', 'Jornalismo automóvel desde 2002: site, YouTube, diretos e podcast.'),
     ('/cordiallevel/', 'logo', '/img/servicos/logo-cordial.png', 'Cordial Level', 'CENTURY 21 Arquitectos: site, páginas de imóveis, vídeo e redes.'),
-    ('/blog/moradia-t3-folgosa-maia-condominio-piscina-tenis-spa/', 'nome', 'CENTURY 21', 'CENTURY 21 Core e consultores', 'Vídeo-reportagens, fotografia e páginas especiais de imóveis.'),
+    ('/blog/moradia-t3-folgosa-maia-condominio-piscina-tenis-spa/', 'nome', 'CENTURY 21', 'Consultores CENTURY 21 Core e CENTURY 21 Arquitectos', 'Vídeo-reportagens, fotografia e páginas especiais de imóveis.'),
     ('/nortebasket/', 'logo', '/img/servicos/logo-nb.png', 'Norte Basket', 'Site, highlights e histórias de jogadores do basquetebol do Norte.'),
     ('https://www.instagram.com/matchballbasketball/', 'nome', 'MatchBall', 'MatchBall Basketball', 'Highlights, entrevistas e perfis de atletas de basquetebol.'),
     ('/cdjregio/', 'logo', '/img/logo/cdjregio.png', 'CD José Régio', 'Cobertura de jogos, fotografia e comunicação em Vila do Conde.'),
