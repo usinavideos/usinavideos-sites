@@ -100,7 +100,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .shot h3{margin:0;font-size:clamp(22px,2.4vw,30px)}
 .shot p{margin:0;color:#4A4543}
 .shot .fmt{font-size:14px;color:var(--cinza)}
-a.shot{color:inherit;text-decoration:none}a.shot h3:after{content:" ›";color:var(--amarelo)}a.shot:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+a.shot{color:inherit;text-decoration:none}.shot h3.sh{display:flex;align-items:center;gap:14px}@media(min-width:861px){.shots .shot{grid-template-columns:minmax(300px,1.3fr) 1.5fr .9fr}}.shot{align-items:center}.ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--amarelo);color:var(--carvao)}.ic svg{width:24px;height:24px}a.shot h3 span:after{content:" ›";color:var(--amarelo)}a.shot:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 @media (max-width:800px){.shot{grid-template-columns:1fr;gap:6px}}
 .svc .note{margin-top:36px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
 .svc .note p{margin:0;max-width:60ch}
@@ -194,6 +194,8 @@ footer .wrap>div{display:flex;flex-wrap:wrap;gap:8px 18px}footer .wrap>div a{mar
 .mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/9;background:var(--estudio);margin-top:26px}
 .mapa iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:600px){.mapa{aspect-ratio:4/5}}
+.ex h3.sh{display:flex;align-items:center;gap:12px}.ex .ic{width:40px;height:40px}.ex .ic svg{width:21px;height:21px}
+.ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--amarelo);color:var(--carvao)}.ic svg{width:24px;height:24px}
 .rel{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .rel a{display:inline-block;padding:10px 16px;border:1px solid var(--carvao);border-radius:999px;color:var(--carvao);text-decoration:none;font-weight:600}
 </style>
@@ -236,8 +238,19 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section class="cta-end"><div class="wrap"><h2>Tem um imóvel para apresentar?</h2>
   <p>Diga-nos a tipologia, a zona e quando o imóvel está disponível. Respondemos no mesmo dia, de segunda a sábado.</p>
   <div class="acts"><a class="btn btn-dark" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20or%C3%A7amento%20para%20v%C3%ADdeo%20e%20fotografia%20de%20um%20im%C3%B3vel.">Falar no WhatsApp</a><a class="btn btn-line" href="https://calendly.com/usinavideos/videoreport">Marcar uma conversa</a><a class="btn btn-line" href="tel:+351912988971">Ligar +351 912 988 971</a></div></div></section>
-<section class="sv"><div class="wrap"><h2>Veja também</h2><ul class="rel"><li><a href="/servicos/pagina-especial-imovel/">Página especial do imóvel</a></li><li><a href="/servicos/sites-landing-pages/">Sites para empreendimentos</a></li><li><a href="/servicos/campanhas-anuncios/">Campanhas e anúncios</a></li></ul></div></section>
+<section class="sv"><div class="wrap"><h2>Veja também</h2><ul class="rel"><li><a href="/servicos/pagina-especial-imovel/">Página especial do imóvel</a></li><li><a href="/servicos/sites-landing-pages/">Sites para empreendimentos</a></li><li><a href="/servicos/campanhas-anuncios/">Marketing digital e tráfego pago</a></li></ul></div></section>
 </main>
+<style>.ns{background:var(--estudio);padding:36px 0}.ns .wrap>b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;color:var(--cinza)}
+.nsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.nsg a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;text-decoration:none;color:#F4F4F1;transition:transform .2s}
+.nsg a:hover{transform:translateY(-2px)}.nsg a.cl{color:#1B3A6B;border:1px solid #E3DED2}
+.nsg img{width:52px;height:52px;object-fit:contain;flex:none}.nsg span{display:flex;flex-direction:column;line-height:1.25}
+.nsg strong{font-size:17px}.nsg small{font-size:13px;opacity:.85}
+@media(min-width:1600px){.ns{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:40;padding:0;background:none;width:190px}
+.ns .wrap{padding:0;max-width:none}.ns .wrap>b{font-size:11px;margin-bottom:8px;text-align:right}
+.nsg{grid-template-columns:1fr;gap:10px}.nsg a{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.nsg img{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.nsg a{transition:none}.nsg a:hover{transform:none}}</style><aside class="ns" aria-label="Os nossos sites"><div class="wrap"><b>Os nossos sites</b><div class="nsg"><a href="https://motoreseacao.com/?utm_source=usinavideos&utm_medium=lateral&utm_campaign=nossos_sites" style="background:#0A1A33" target="_blank" rel="noopener"><img src="/img/servicos/logo-mea-escudo-branco.png" alt="" loading="lazy"><span><strong>Motores e Ação</strong><small>Jornalismo automóvel desde 2002</small></span></a><a href="/cordiallevel/?utm_source=usinavideos&utm_medium=lateral&utm_campaign=nossos_sites" class="cl" style="background:#F7F5F0"><img src="/img/servicos/logo-cordial.png" alt="" loading="lazy"><span><strong>Cordial Level</strong><small>Imóveis · CENTURY 21 Arquitectos</small></span></a><a href="/nortebasket/?utm_source=usinavideos&utm_medium=lateral&utm_campaign=nossos_sites" style="background:#081629"><img src="/img/servicos/logo-nb.png" alt="" loading="lazy"><span><strong>Norte Basket</strong><small>Basquetebol do Norte</small></span></a></div></div></aside>
 <footer><div class="wrap">
   <img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" style="height:28px">
   <div><a href="/servicos/">Serviços</a><a href="/sobre/">Sobre</a><a href="/perguntas-frequentes/">Perguntas frequentes</a><a href="/contacto/">Contacto</a><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/cookies/">Cookies</a></div>

@@ -9,6 +9,8 @@ Uso: python3 _tools/servicos.py [--preview]
   --preview mostra caixas tracejadas onde faltam testemunhos reais (nunca publicar assim).
 Depois: python3 _tools/tracking.py servicos/*/index.html
 """
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -75,6 +77,8 @@ footer .wrap>div{display:flex;flex-wrap:wrap;gap:8px 18px}footer .wrap>div a{mar
 .mapa{border-radius:16px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:16/9;background:var(--estudio);margin-top:26px}
 .mapa iframe{width:100%;height:100%;border:0;display:block}
 @media(max-width:600px){.mapa{aspect-ratio:4/5}}
+.ex h3.sh{display:flex;align-items:center;gap:12px}.ex .ic{width:40px;height:40px}.ex .ic svg{width:21px;height:21px}
+.ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--amarelo);color:var(--carvao)}.ic svg{width:24px;height:24px}
 .rel{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .rel a{display:inline-block;padding:10px 16px;border:1px solid var(--carvao);border-radius:999px;color:var(--carvao);text-decoration:none;font-weight:600}
 """
@@ -128,7 +132,7 @@ PAGES = [dict(
           'Fazemos sugestões de decoração virtual para casas vazias, sempre identificadas como simulação. As fotografias reais nunca são alteradas sem essa indicação.'),
          ('Em que línguas entregam os textos?',
           'Em português, inglês e espanhol, para chegar também a compradores e investidores estrangeiros.')],
-    rel=[('/servicos/sites-landing-pages/', 'Sites para empreendimentos'), ('/servicos/campanhas-anuncios/', 'Campanhas e anúncios'), ('/portefolio/', 'Ver o portefólio')],
+    rel=[('/servicos/sites-landing-pages/', 'Sites para empreendimentos'), ('/servicos/campanhas-anuncios/', 'Marketing digital e tráfego pago'), ('/portefolio/', 'Ver o portefólio')],
     tst_h2='O que dizem os consultores',
     cta_h2='Tem um imóvel para apresentar?',
     cta_p='Diga-nos a tipologia, a zona e quando o imóvel está disponível. Respondemos no mesmo dia, de segunda a sábado.',
@@ -304,6 +308,7 @@ def page(p, css):
   <div class="acts"><a class="btn btn-dark" href="{wam}">{U['falar']}</a><a class="btn btn-line" href="{CAL}">{U['marcar']}</a><a class="btn btn-line" href="tel:+351912988971">{U['ligar']} {TEL}</a></div></div></section>
 <section class="sv"><div class="wrap"><h2>{U['veja']}</h2><ul class="rel">{rel}</ul></div></section>
 </main>
+{__import__('nossos_sites').bloco()}
 <footer><div class="wrap">
   <img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" style="height:28px">
   <div>{flinks}<a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/cookies/">Cookies</a></div>
@@ -326,7 +331,7 @@ RESUMO = {
     'sites-landing-pages': 'Sites para empreendimentos, projetos, propostas e ideias.',
     'identidade-visual-marca': 'Logótipo, cores, ilustrações, manual de uso e aplicações da marca.',
     'podcasts-diretos': 'Podcasts, entrevistas e transmissões ao vivo, com cortes para as redes.',
-    'campanhas-anuncios': 'Anúncios no Facebook e no Instagram, com os contactos direto para si.',
+    'campanhas-anuncios': 'Gestão de marketing digital e campanhas Meta e Google Ads.',
 }
 
 
@@ -349,7 +354,7 @@ def index_page(css, lang='pt'):
     res = RESUMO if lang == 'pt' else RESUMO_T[lang]
     cards = ''.join(
         f'<a href="{path(p["slug"], lang)}"><img src="{(p.get("video") or (0, p["exemplos"][0][1]))[1]}" alt="{e(p["nome"])}" loading="lazy">'
-        f'<div><h3>{e(p["nome"])}</h3><p>{e(res[p["slug"]])}</p></div></a>' for p in lst)
+        f'<div><h3 class="sh">{__import__("icones").svg(p["slug"])}{e(p["nome"])}</h3><p>{e(res[p["slug"]])}</p></div></a>' for p in lst)
     ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'ItemList', 'name': U['idx_h1'], 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': p['nome'], 'url': SITE + path(p['slug'], lang)} for i, p in enumerate(lst)]},

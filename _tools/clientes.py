@@ -5,9 +5,9 @@ CLIENTES = [
     ('/cordiallevel/', 'logo', '/img/servicos/logo-cordial.png', 'Cordial Level', 'CENTURY 21 Arquitectos: site, páginas de imóveis, vídeo e redes.'),
     ('/blog/moradia-t3-folgosa-maia-condominio-piscina-tenis-spa/', 'nome', 'CENTURY 21', 'Consultores CENTURY 21 Core e CENTURY 21 Arquitectos', 'Vídeo-reportagens, fotografia e páginas especiais de imóveis.'),
     ('/nortebasket/', 'logo', '/img/servicos/logo-nb.png', 'Norte Basket', 'Site, highlights e histórias de jogadores do basquetebol do Norte.'),
-    ('https://www.instagram.com/matchballbasketball/', 'nome', 'MatchBall', 'MatchBall Basketball', 'Highlights, entrevistas e perfis de atletas de basquetebol.'),
+    ('https://www.instagram.com/matchballbasketball/', 'nome', 'MatchBall', 'MatchBall Basketball', 'Coberturas de jogos e intercâmbios em Portugal, vídeos, perfis e highlights de atletas.'),
     ('/cdjregio/', 'logo', '/img/logo/cdjregio.png', 'CD José Régio', 'Cobertura de jogos, fotografia e comunicação em Vila do Conde.'),
-    ('https://motoreseacao.com/?utm_source=usinavideos&utm_medium=clientes', 'nome', 'Fiat', 'Fiat Brasil', 'Conteúdo e relatórios mensais de audiência no Motores e Ação.'),
+    ('https://motoreseacao.com/?utm_source=usinavideos&utm_medium=clientes', 'nome', 'Fiat', 'Fiat Brasil', 'Parceira do Motores e Ação desde 2004, na TV, no jornal, na rádio e na internet.'),
 ]
 CSS = """.cli{padding:80px 0;background:#fff}.cli .lead{margin-bottom:28px}
 .clig{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
