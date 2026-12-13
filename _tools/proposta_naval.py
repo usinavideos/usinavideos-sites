@@ -260,7 +260,7 @@ def build():
     <div class="more"><a class="btn btn-line" href="/portefolio/">Ver o portefólio completo</a> <a class="btn btn-line" href="/nortebasket/">Ver o Norte Basket</a></div></div>
 </section>
 
-<section>
+<section class="dark">
   <div class="wrap"><p class="kick">Como arrancamos</p><h2 class="h2 wide">Os próximos jogos já podem entrar.</h2>
     <div class="steps">{prox}
       <div class="step"><h3>Depois</h3><p>A partir de fevereiro, 1 jogo em casa e 1 fora por mês, por exemplo Naval × Sanjoanense B (21/2) e GRIB × Naval (27/2). Datas acertadas convosco.</p></div></div>
