@@ -1001,7 +1001,7 @@ WA_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="c
 PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#0E0E0E"/></svg>'
 
 NAV = [('', 'Início'), ('#noticias', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),
-       ('#direto', 'Em direto'), ('#liga-betclic', 'Porto e Póvoa'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('#atletas', 'Atletas'),
+       ('#direto', 'Em direto'), ('#liga-betclic', 'Porto e Póvoa'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('atletas/', 'Atletas'),
        ('equipas/', 'Equipas'), ('#clubes', 'Clubes'), ('#servicos', 'Serviços'), ('#contacto', 'Contacto')]
 
 
@@ -1235,9 +1235,10 @@ def home():
 
 <section id="atletas"><div class="wrap">
 <div class="duo">
-<div class="box"><span class="tag">Atletas</span><h3>Perfis com vídeo e números oficiais</h3>
-<p class="mut">Cada perfil junta os highlights da época e os números da ficha oficial. Atletas da formação só aparecem com autorização do clube e dos encarregados de educação.</p>
-<a class="lk" href="{wa('o highlight reel / perfil de atleta')}">Pedir o meu highlight reel</a></div>
+<div class="box"><span class="tag">Atletas</span><h3>Perfis em vídeo</h3>
+<p class="mut">{' · '.join(f'<a class="lk" href="atletas/{a["slug"]}/">{e(a["nome"])} #{a["num"]} ({e(a["clube"])})</a>' for a in ATLETAS)}</p>
+<p class="mut">Atletas da formação só aparecem com autorização do clube e dos encarregados de educação.</p>
+<a class="lk" href="atletas/">Ver todos os perfis</a> · <a class="lk" href="{wa('o highlight reel / perfil de atleta')}">Pedir o meu perfil</a></div>
 <div class="box" id="clubes"><span class="tag">Clubes</span><h3>Clubes nesta edição</h3>
 <ul class="chips">{chips}</ul></div>
 </div>
@@ -1466,6 +1467,98 @@ def equipas_pag():
                 'Todas as equipas do Norte e de Aveiro na Liga Betclic, Proliga, CN1, 2.ª Divisão e divisões femininas, com as classificações da FPB.', url, extra) + body + footer()
 
 
+# ---------- Perfis de atletas (13/12/2026) ----------
+# Só factos já publicados ou ditos pelos atletas nos vídeos; sem estatísticas inventadas.
+ATLETAS = [
+    dict(slug='harrison-oriakhi-naval', nome='Harrison Oriakhi', num='13', pos='Poste', clube='Naval', clube_full='AD Naval Remo (Figueira da Foz)',
+         origem='Houston, Estados Unidos', prova='2.ª Divisão Masculina, Série 2',
+         video='/nortebasket/video/matchball-player-story-harrison-naval', reel='/nortebasket/video/matchball-player-story-harrison-naval-reel',
+         resumo='Poste de Houston no Naval: força perto do cesto, ressaltos e afundanços. Primeira época fora dos Estados Unidos, chegou pelo MatchBall Showcase.',
+         texto=['É a primeira época de Harrison fora dos Estados Unidos. «É uma nova oportunidade, posso crescer por mim», diz no Player Story produzido pela Usina Vídeos para a MatchBall.',
+                'O que mais o surpreendeu no Naval foi o ambiente: a equipa é «uma família» e os jogadores mais experientes ensinam-no todos os dias, «quer esteja a jogar bem ou mal».',
+                'Treinava em Dallas quando foi ao MatchBall Showcase, em Delaware, onde fez a ligação com a CYM Portugal que o trouxe para a Figueira da Foz.'],
+         jogo=['Força do Naval perto do cesto', 'Ressaltos e afundanços', 'Jogo de poste'],
+         noticia='naval-harrison-montoya-player-story', foto='/cdjregio/img/taca-naval-28'),
+    dict(slug='ryan-montoya-naval', nome='Ryan Montoya', num='11', pos='Base', clube='Naval', clube_full='AD Naval Remo (Figueira da Foz)',
+         origem='Dallas, Estados Unidos', prova='2.ª Divisão Masculina, Série 2',
+         video='/nortebasket/video/matchball-player-story-montoya-naval', reel='/nortebasket/video/matchball-player-story-montoya-naval-reel',
+         resumo='Base de Dallas que organiza o jogo do Naval: interceções, assistências e contra-ataques. Chegou a Portugal pelo MatchBall Showcase.',
+         texto=['Montoya descreve a experiência em Portugal como «incrível», da casa aos treinos e à equipa, e diz que recomenda o caminho a outros jogadores.',
+                'Tal como Harrison, chegou ao Naval pelo MatchBall Showcase, em Delaware.',
+                'Na Taça de Portugal, em Vila do Conde, foi dele o contra-ataque que acabou com uma bandeja de Harrison na vitória do Naval sobre o CD José Régio (64-69).'],
+         jogo=['Organiza o jogo da equipa', 'Interceções e assistências', 'Contra-ataque'],
+         noticia='naval-harrison-montoya-player-story', foto=None),
+]
+ATL_CSS = """<style>.atg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:28px}
+.atg a{display:block;background:var(--a2);border:1px solid var(--line);text-decoration:none}.atg a:hover h3{color:var(--o)}
+.atg img{width:100%;aspect-ratio:16/9;object-fit:cover}.atg div{padding:18px 20px}.atg h3{font-size:28px;margin:6px 0 8px}
+.ficha{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:24px 0}
+.ficha div{background:var(--a2);padding:14px 16px}.ficha span{display:block;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.ficha b{font-family:var(--bc);font-size:22px}
+.atv{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:20px;align-items:start}.atv video{width:100%;height:auto;border-radius:8px;background:#000}
+@media(max-width:760px){.atv{grid-template-columns:1fr}}</style>"""
+
+
+def atleta_pag(a):
+    url = f'{BASE}atletas/{a["slug"]}/'
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "ProfilePage", "url": url, "inLanguage": "pt-PT", "dateModified": "2026-12-13",
+         "mainEntity": {"@type": "Person", "name": a['nome'], "jobTitle": f"Jogador de basquetebol ({a['pos'].lower()})",
+                        "memberOf": {"@type": "SportsTeam", "name": a['clube_full'], "sport": "Basquetebol"}}},
+        {"@type": "VideoObject", "name": f"{a['nome']} #{a['num']} · MatchBall Player Story", "description": a['resumo'],
+         "thumbnailUrl": "https://usinavideos.pt" + a['video'] + ".jpg", "contentUrl": "https://usinavideos.pt" + a['video'] + ".mp4",
+         "uploadDate": "2026-12-09", "productionCompany": {"@type": "Organization", "name": "Usina Vídeos"}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Norte Basket", "item": BASE},
+            {"@type": "ListItem", "position": 2, "name": "Atletas", "item": BASE + "atletas/"},
+            {"@type": "ListItem", "position": 3, "name": a['nome'], "item": url}]}]}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ATL_CSS
+    ficha = ''.join(f'<div><span>{k}</span><b>{e(v)}</b></div>' for k, v in
+                    (('Número', '#' + a['num']), ('Posição', a['pos']), ('Clube', a['clube']), ('Origem', a['origem']), ('Prova', a['prova'])))
+    body = f"""{nav('../../', 'Atletas')}
+<main><article class="art"><div class="wrap">
+<a class="back" href="../">Atletas</a><br>
+<span class="tag">Perfil · {e(a['clube'])} · MatchBall</span>
+<h1>{e(a['nome'])} <span style="color:var(--o)">#{e(a['num'])}</span></h1>
+<p class="lead">{e(a['resumo'])}</p>
+<div class="ficha">{ficha}</div>
+<h2>O Player Story</h2>
+<div class="atv"><figure style="margin:0"><video controls playsinline preload="none" poster="{a['video']}.jpg" width="1280" height="720"><source src="{a['video']}.mp4" type="video/mp4"></video><figcaption class="src">MatchBall Player Story · Produção: Usina Vídeos para a MatchBall</figcaption></figure>
+<figure style="margin:0"><video controls playsinline preload="none" poster="{a['video']}.jpg" width="720" height="1280" style="aspect-ratio:9/16;object-fit:cover"><source src="{a['reel']}.mp4" type="video/mp4"></video><figcaption class="src">Versão vertical para Reels</figcaption></figure></div>
+<h2>Quem é</h2>{''.join(f'<p>{e(t)}</p>' for t in a['texto'])}
+<h2>No campo</h2><ul>{''.join(f'<li>{e(t)}</li>' for t in a['jogo'])}</ul>
+{(f'<figure class="inl"><img src="{a["foto"]}.jpg" alt="{e(a["nome"])} na Taça de Portugal, em Vila do Conde" loading="lazy" width="1800" height="1200"><figcaption>Na Taça de Portugal, em Vila do Conde · Foto: Freire Neto / Usina Vídeos</figcaption></figure>') if a.get('foto') else ''}
+<p class="src">Ler também: <a class="lk" href="../../noticias/{a['noticia']}/">Harrison e Montoya: os americanos do Naval contam como chegaram a Portugal</a> · Vídeos: MatchBall (@matchballbasketball), com autorização.</p>
+{partilha(a['nome'] + ' · Norte Basket', url)}
+<div class="cta"><h2>Quer um perfil assim?</h2>
+<p class="mut">Player Story, highlights e perfil de atleta para clubes, agentes e universidades, feitos pela Usina Vídeos.</p>
+<div><a class="btn p" href="{wa('o highlight reel / perfil de atleta')}">{WA_SVG}Pedir o meu perfil</a><p class="apoio">Fala diretamente com o Freire · preços + IVA</p></div></div>
+</div></article></main>
+"""
+    return head(f"{a['nome']} #{a['num']} · {a['pos']} do {a['clube']} · Norte Basket", a['resumo'], url, extra,
+                img='https://usinavideos.pt' + a['video'] + '.jpg') + body + rede() + footer()
+
+
+def atletas_index():
+    url = BASE + 'atletas/'
+    cards = ''.join(f'<a href="{a["slug"]}/"><img src="{a["video"]}.jpg" alt="{e(a["nome"])}" loading="lazy" width="1280" height="720"><div><span class="tag">{e(a["clube"])} · #{e(a["num"])} · {e(a["pos"])}</span><h3>{e(a["nome"])}</h3><p class="mut">{e(a["resumo"])}</p></div></a>' for a in ATLETAS)
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Perfis de atletas · Norte Basket", "url": url, "inLanguage": "pt-PT",
+          "hasPart": [{"@type": "ProfilePage", "url": f'{BASE}atletas/{a["slug"]}/', "name": a['nome']} for a in ATLETAS]}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n' + ATL_CSS
+    body = f"""{nav('../', 'Atletas')}
+<main><article class="art"><div class="wrap">
+<span class="tag">Atletas · época 2026/27</span>
+<h1>Perfis de atletas</h1>
+<p class="lead">Jogadores e jogadoras que jogam no Norte, contados em vídeo: quem são, de onde vêm e como jogam. Perfis feitos pela Usina Vídeos, com a MatchBall.</p>
+<div class="atg">{cards}</div>
+<div class="cta"><h2>Quer o seu perfil no Norte Basket?</h2>
+<p class="mut">Player Story, highlights e números da época, para clubes, agentes e universidades.</p>
+<div><a class="btn p" href="{wa('o highlight reel / perfil de atleta')}">{WA_SVG}Pedir o meu perfil</a><p class="apoio">Fala diretamente com o Freire · preços + IVA</p></div></div>
+</div></article></main>
+"""
+    return head('Perfis de atletas de basquetebol do Norte · Norte Basket',
+                'Perfis em vídeo de jogadores e jogadoras de basquetebol no Norte de Portugal: Player Stories, highlights e como jogam.', url, extra) + body + rede() + footer()
+
+
 def main():
     os.makedirs(os.path.join(OUT, 'img'), exist_ok=True)
     w = lambda p, s: open(os.path.join(OUT, p), 'w').write(s)
@@ -1473,6 +1566,11 @@ def main():
     for n in NOTICIAS:
         os.makedirs(os.path.join(OUT, 'noticias', n['slug']), exist_ok=True)
         w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n))
+    os.makedirs(os.path.join(OUT, 'atletas'), exist_ok=True)
+    w(os.path.join('atletas', 'index.html'), atletas_index())
+    for a in ATLETAS:
+        os.makedirs(os.path.join(OUT, 'atletas', a['slug']), exist_ok=True)
+        w(os.path.join('atletas', a['slug'], 'index.html'), atleta_pag(a))
     os.makedirs(os.path.join(OUT, 'equipas'), exist_ok=True)
     w(os.path.join('equipas', 'index.html'), equipas_pag())
     for g in GALERIAS:

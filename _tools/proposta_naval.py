@@ -49,6 +49,7 @@ EXTRA_CSS = """
 .mk{padding:12px 16px;border-top:1px solid #E6E1DA}.mk small{display:block;font-size:12px;color:var(--cinza)}.mk b{font-size:16px}.mk.y{background:#F6E7B9}.mk.s{background:var(--carvao);color:#fff}.mk.s small{color:#ddd}
 @media (max-width:860px){.mock{justify-self:start}}
 .mbx div{background:#fff}
+#feito .vids figcaption b{color:var(--carvao)}#feito .vids figcaption span{color:#4A4543}
 .diag{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}.diag div{background:#fff;border-radius:6px;padding:20px}.diag b{display:block;font-size:34px;line-height:1}.diag span{display:block;margin-top:8px;font-size:15px;color:#4A4543}
 @media (max-width:860px){.diag{grid-template-columns:1fr 1fr}}
 """
