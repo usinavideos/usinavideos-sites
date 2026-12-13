@@ -66,6 +66,7 @@ EXTRA = """
 .cta-end p{font-size:18px;margin:0 0 24px;max-width:60ch}
 .cta-end .acts{display:flex;flex-wrap:wrap;gap:12px}
 .cta-end .btn-dark{background:var(--carvao);color:#F4F4F1;border-color:var(--carvao)}
+footer .wrap>div{display:flex;flex-wrap:wrap;gap:8px 18px}footer .wrap>div a{margin-right:0}
 .rel{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
 .rel a{display:inline-block;padding:10px 16px;border:1px solid var(--carvao);border-radius:999px;color:var(--carvao);text-decoration:none;font-weight:600}
 """
@@ -158,8 +159,7 @@ def page(p, css):
     ytb = (f'<div class="yt"><button type="button" data-yt="{vid}" aria-label="Ver o vídeo: {e(vtit)}"><img src="{poster}" alt="{e(vtit)}" loading="lazy"><span></span></button></div>' if vid else '')
     tst = ''.join(f'<blockquote>«{e(t)}»<cite>{e(n)} · {e(f)}</cite></blockquote>' for t, n, f in p['testemunhos'])
     if not tst and PREVIEW:
-        ytb = (f'<div class="yt"><button type="button" data-yt="{vid}" aria-label="Ver o vídeo: {e(vtit)}"><img src="{poster}" alt="{e(vtit)}" loading="lazy"><span></span></button></div>' if vid else '')
-    tst = ''.join(f'<blockquote class="falta">Testemunho por recolher<cite>{e(n)}</cite></blockquote>' for n in p['faltam'])
+        tst = ''.join(f'<blockquote class="falta">Testemunho por recolher<cite>{e(n)}</cite></blockquote>' for n in p['faltam'])
     tst_sec = (f'<section class="sv"><div class="wrap"><h2>{e(p.get('tst_h2','O que dizem os clientes'))}</h2><div class="tst">{tst}</div></div></section>'
                if tst else '<!-- testemunhos: aguardam textos reais e autorizados -->')
     faq = ''.join(f'<h3>{e(q)}</h3><p>{e(a)}</p>' for q, a in p['faq'])
@@ -184,7 +184,7 @@ def page(p, css):
 <body>
 <nav class="nav solid" id="nav" aria-label="Menu">
   <a class="logo" href="/" aria-label="Usina Vídeos, início"><img class="light" src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"><img class="dark" src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="/servicos/">Serviços</a><a href="/portefolio/">Portefólio</a><a href="/blog/">Blog</a><a href="/#contacto">Contacto</a></div>
+  <div class="links"><a href="/servicos/">Serviços</a><a href="/portefolio/">Portefólio</a><a href="/sobre/">Sobre</a><a href="/blog/">Blog</a><a href="/contacto/">Contacto</a></div>
   <a class="btn btn-y" href="{wam}">Peça orçamento</a>
 </nav>
 <header class="sv-hero"><div class="wrap">
@@ -209,7 +209,7 @@ def page(p, css):
 </main>
 <footer><div class="wrap">
   <img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" style="height:28px">
-  <div><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/blog/">Blog</a><a href="/cookies/">Cookies</a></div>
+  <div><a href="/servicos/">Serviços</a><a href="/sobre/">Sobre</a><a href="/perguntas-frequentes/">Perguntas frequentes</a><a href="/contacto/">Contacto</a><a href="https://www.instagram.com/usina.videos/">Instagram</a><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a><a href="/cookies/">Cookies</a></div>
   <span>© 2002–2026 Usina Vídeos · Vila do Conde, Porto</span>
 </div></footer>
 <script>(function(){{var b=document.querySelector('.yt button[data-yt]');if(!b)return;b.addEventListener('click',function(){{var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.getAttribute('data-yt')+'?autoplay=1&rel=0';f.title=b.getAttribute('aria-label');f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.parentNode.replaceChild(f,b);}});}})();</script>
@@ -253,7 +253,7 @@ def index_page(css):
   <p class="tel">Telefone: <a href="tel:+351912988971">{TEL}</a> (chamada para a rede móvel nacional)</p>
 </div></header>
 <main><section class="sv"><div class="wrap"><h2>Escolha o serviço</h2><div class="ex">{cards}</div></div></section>
-<section class="sv alt"><div class="wrap"><h2>Veja também</h2><ul class="rel"><li><a href="/portefolio/">Portefólio</a></li><li><a href="/blog/">Blog</a></li><li><a href="/#contacto">Contacto</a></li></ul></div></section>
+<section class="sv alt"><div class="wrap"><h2>Veja também</h2><ul class="rel"><li><a href="/portefolio/">Portefólio</a></li><li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li><li><a href="/sobre/">Sobre</a></li><li><a href="/contacto/">Contacto</a></li></ul></div></section>
 </main>''', h, flags=re.S)
     return h
 
