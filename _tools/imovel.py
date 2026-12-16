@@ -970,7 +970,7 @@ IMOVEIS = {
         loc_txt='Na Av. João XXI, no Areeiro, a cerca de 150 m do metro e perto da interface multimodal do Areeiro, com acesso rápido ao centro histórico, às zonas de negócios e às principais saídas da cidade.',
         maps='Av. João XXI, Lisboa', geo=(38.7422, -9.1357),
         legal='Informação sujeita a confirmação; dados segundo a ficha CENTURY 21. Venda da nua-propriedade com usufruto reservado por 10 anos: o comprador não pode usar o imóvel durante esse prazo. Condições, impostos e escritura a confirmar com o consultor e com um advogado. Certificado energético C.',
-        video=None, tour=None,
+        video='V6wMPrVGOZY', video_img='jx-41', video_h2='O T3 e o terraço em vídeo', tour=None,
     ),
     'senhoradahora': dict(
         ag=dict(nome='José Bacelar', curto='Bacelar', num='351917103516', tel='+351 917 103 516', mail='josembacelar@century21.pt',
