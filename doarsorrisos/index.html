@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doar Sorrisos · projeto voluntário em preparação</title>
+<meta name="description" content="Doar Sorrisos: um sorriso, uma mensagem ou um abraço para quem precisa. Projeto voluntário e gratuito, em preparação.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://usinavideos.pt/doarsorrisos/">
+<meta property="og:title" content="Doar Sorrisos · projeto voluntário em preparação">
+<meta property="og:description" content="Um sorriso, uma mensagem ou um abraço para quem precisa. Projeto voluntário e gratuito.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://usinavideos.pt/doarsorrisos/"><meta property="og:image" content="https://usinavideos.pt/doarsorrisos/img/doar-sorrisos-og.png"><meta property="og:locale" content="pt_PT">
+<link rel="icon" href="/doarsorrisos/img/simbolo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#17324D">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#17324D;    /* azul do logótipo: texto e fundos escuros */
+  --sol:#F5B324;      /* amarelo do sorriso: só a ação principal e o símbolo */
+  --papel:#FFFCF5;
+  --ceu:#E4EEF3;
+  --texto:#33475B;
+  --linha:#D5DEE4;
+  --pad:clamp(20px,4vw,56px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--tinta);font-family:Archivo,system-ui,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+h1,h2,h3{font-stretch:118%;font-variation-settings:"wdth" 118;font-weight:800;letter-spacing:-.02em;line-height:1.04;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--pad)}
+.btn{display:inline-flex;align-items:center;padding:16px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;line-height:1;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-sol{background:var(--sol);color:var(--tinta)}
+.btn-linha{border:1.5px solid currentColor}
+.nota{font-size:14px;color:var(--texto);margin-top:12px}
+
+.topo{display:flex;align-items:center;gap:12px;padding:18px var(--pad);max-width:1160px;margin:0 auto}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:118%;font-variation-settings:"wdth" 118;font-size:19px;letter-spacing:-.01em}
+.marca img{width:36px;height:36px}
+.topo .btn{margin-left:auto;padding:11px 18px;font-size:14px}
+
+.aviso{background:var(--ceu);font-size:15px;padding:10px 0}
+.aviso b{font-weight:700}
+
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(56px,8vw,112px)}
+.hero .grid{display:grid;grid-template-columns:1.7fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(34px,4.7vw,64px);max-width:19ch}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);color:var(--texto);max-width:50ch;margin:24px 0 30px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap}
+.hero .sim{width:min(100%,340px);height:auto;justify-self:center}
+@media (max-width:820px){.hero .grid{grid-template-columns:1fr}.hero .sim{width:88px;justify-self:start;order:-1}}
+
+.frase{background:var(--tinta);color:var(--papel);padding:clamp(64px,9vw,120px) 0}
+.frase blockquote{margin:0;font-size:clamp(24px,3.4vw,44px);font-weight:700;font-stretch:112%;font-variation-settings:"wdth" 112;line-height:1.18;letter-spacing:-.015em;max-width:22ch;text-wrap:balance}
+.frase .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,88px);align-items:end}
+.frase p{color:#C9D6DF;max-width:46ch}
+.frase p+p{margin-top:16px}
+@media (max-width:820px){.frase .grid{grid-template-columns:1fr}}
+
+section{padding:clamp(64px,9vw,120px) 0}
+.h2{font-size:clamp(30px,4.2vw,52px);max-width:18ch;margin-bottom:16px}
+.lead{font-size:19px;color:var(--texto);max-width:56ch}
+
+.passos{list-style:none;margin:48px 0 0;padding:0;counter-reset:p;border-top:1px solid var(--linha)}
+.passos li{counter-increment:p;display:grid;grid-template-columns:64px 1fr 1.3fr;gap:8px 32px;padding:26px 0;border-bottom:1px solid var(--linha);align-items:baseline}
+.passos li::before{content:counter(p);font-weight:800;font-size:28px;font-stretch:118%;font-variant-numeric:tabular-nums}
+.passos h3{font-size:22px}
+.passos p{color:var(--texto);max-width:52ch}
+@media (max-width:820px){.passos li{grid-template-columns:40px 1fr}.passos p{grid-column:2}}
+
+.gestos{background:var(--ceu)}
+.gestos .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(28px,6vw,88px)}
+.gestos ul{list-style:none;margin:0;padding:0}
+.gestos li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #C3D3DC;font-weight:700;font-size:20px}
+.gestos li span{font-weight:400;font-size:15px;color:var(--texto);text-align:right}
+.tons{margin-top:28px;color:var(--texto);max-width:48ch}
+@media (max-width:820px){.gestos .grid{grid-template-columns:1fr}}
+
+.cuidados .cols{display:grid;grid-template-columns:repeat(2,1fr);gap:36px clamp(28px,6vw,88px);margin-top:44px}
+.cuidados h3{font-size:21px;margin-bottom:8px}
+.cuidados p{color:var(--texto);max-width:46ch}
+@media (max-width:700px){.cuidados .cols{grid-template-columns:1fr}}
+.agora{margin-top:56px;border:2px solid var(--tinta);border-radius:12px;padding:24px 28px;max-width:760px}
+.agora h3{font-size:21px;margin-bottom:8px}
+.agora a{font-weight:700;white-space:nowrap}
+
+.ajudar{background:var(--sol);padding:clamp(64px,9vw,112px) 0}
+.ajudar .h2{max-width:16ch}
+.ajudar .lead{color:var(--tinta)}
+.ajudar .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.ajudar .btn-tinta{background:var(--tinta);color:var(--papel)}
+.ajudar .nota{color:var(--tinta)}
+
+footer{background:var(--tinta);color:#C9D6DF;padding:36px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+footer img{width:32px;height:32px}
+footer a{color:#fff}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+<script src="/consent.js"></script>
+<!-- Google tag (gtag.js) - Usina Vídeos -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2SJMFPJ10"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q2SJMFPJ10');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly/.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{link_url:h,page_path:location.pathname});});</script>
+<!-- Meta Pixel - Usina Vídeos -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');fbq('init','2965321207157558');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly/.test(h))fbq('track','Schedule');});</script>
+<!-- Metricool (sem cookies) -->
+<script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}uvMc(function(){beTracker.t({hash:"fb85af0c82082f3bec502cc6a95971e1"})});</script>
+<style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style></head>
+<body>
+<header class="topo">
+  <a class="marca" href="/doarsorrisos/"><img src="img/simbolo.svg" alt="" width="36" height="36">Doar Sorrisos</a>
+  <a class="btn btn-linha" href="#ajudar">Quero ajudar</a>
+</header>
+<div class="aviso"><div class="wrap"><b>Página provisória.</b> O projeto está em preparação e ainda não recebe pedidos.</div></div>
+
+<main>
+<div class="hero"><div class="wrap grid">
+  <div>
+    <h1>Um sorriso, uma mensagem ou um abraço para quem precisa</h1>
+    <p class="sub">Projeto voluntário e gratuito. Quem se sente sozinho, ou conhece alguém que esteja, vai poder pedir um gesto de carinho na forma que preferir.</p>
+    <div class="acts">
+      <a class="btn btn-sol" href="https://wa.me/351912988971?text=Ol%C3%A1%2C%20quero%20ajudar%20no%20Doar%20Sorrisos.">Quero ser voluntário</a>
+      <a class="btn btn-linha" href="#como">Ver como vai funcionar</a>
+    </div>
+    <p class="nota">Abre uma conversa no WhatsApp com Freire Neto, que coordena o projeto.</p>
+  </div>
+  <img class="sim" src="img/simbolo.svg" alt="Símbolo do Doar Sorrisos: dois olhos e um sorriso que se propaga em ondas" width="380" height="380">
+</div></div>
+
+<div class="frase"><div class="wrap grid">
+  <blockquote>Vamos doar sorrisos e pensamentos positivos. Vamos ressonar na mesma frequência.</blockquote>
+  <div>
+    <p>Todos temos problemas, desafios e obstáculos a superar. Há cada vez mais pessoas sozinhas e isoladas, e muitas só precisam de ser lembradas.</p>
+    <p>O Doar Sorrisos organiza esse gesto para que chegue a quem precisa, na altura certa e pelo meio que a pessoa escolher.</p>
+  </div>
+</div></div>
+
+<section id="como"><div class="wrap">
+  <h2 class="h2">Como vai funcionar</h2>
+  <p class="lead">Quatro passos, do pedido ao gesto. Nada avança sem a pessoa aceitar.</p>
+  <ol class="passos">
+    <li><h3>Pedir ou indicar</h3><p>Um formulário curto ou uma mensagem de WhatsApp, para si ou para alguém que conhece.</p></li>
+    <li><h3>Escolher o gesto e o tom</h3><p>A pessoa diz como gostava de receber e que tipo de palavras a confortam.</p></li>
+    <li><h3>Confirmar</h3><p>Quem foi indicado por outra pessoa recebe primeiro um convite e só continua se aceitar.</p></li>
+    <li><h3>Receber</h3><p>Um voluntário responde no formato pedido. A pessoa pode pedir de novo ou sair quando quiser.</p></li>
+  </ol>
+</div></section>
+
+<section class="gestos"><div class="wrap grid">
+  <div>
+    <h2 class="h2">Cada pessoa escolhe o seu gesto</h2>
+    <p class="tons">O tom também é escolha de quem recebe: laico, bíblico, evangélico ou espírita. Nenhum voluntário procura converter ninguém.</p>
+  </div>
+  <ul>
+    <li>Mensagem escrita <span>uma frase, um texto, uma passagem</span></li>
+    <li>Áudio <span>uma voz amiga para ouvir</span></li>
+    <li>Telefonema <span>alguns minutos de conversa</span></li>
+    <li>Carta <span>escrita à mão, pelo correio</span></li>
+    <li>Abraço <span>presencial, numa fase seguinte</span></li>
+  </ul>
+</div></section>
+
+<section class="cuidados"><div class="wrap">
+  <h2 class="h2">Os cuidados que assumimos</h2>
+  <div class="cols">
+    <div><h3>Consentimento</h3><p>Ninguém recebe mensagens sem aceitar primeiro. Quem indica outra pessoa dá apenas o contacto e o primeiro nome.</p></div>
+    <div><h3>Sigilo</h3><p>O que a pessoa conta fica entre ela e o voluntário. Os dados servem só para este fim e apagam-se a pedido.</p></div>
+    <div><h3>Escuta, e não terapia</h3><p>Os voluntários dão conforto. Não diagnosticam nem aconselham sobre tratamentos.</p></div>
+    <div><h3>Encaminhar quando é preciso</h3><p>Perante sofrimento sério, o voluntário indica ajuda profissional e avisa a coordenação.</p></div>
+  </div>
+  <div class="agora">
+    <h3>Precisa de ajuda agora?</h3>
+    <p>Este projeto não é um serviço de emergência. Ligue para o SNS 24, <a href="tel:808242424">808 24 24 24</a>, ou para o <a href="tel:112">112</a>.</p>
+  </div>
+</div></section>
+
+<div class="ajudar" id="ajudar"><div class="wrap">
+  <h2 class="h2">Quer doar sorrisos connosco?</h2>
+  <p class="lead">Procuramos voluntários para escrever, gravar, telefonar e ouvir, e casas e associações que queiram ser parceiras. Todo o trabalho é voluntário e não pedimos dinheiro.</p>
+  <div class="acts">
+    <a class="btn btn-tinta" href="https://wa.me/351912988971?text=Ol%C3%A1%2C%20quero%20ajudar%20no%20Doar%20Sorrisos.">Falar por WhatsApp</a>
+    <a class="btn btn-linha" href="mailto:freireneto@me.com?subject=Doar%20Sorrisos">Escrever por e-mail</a>
+  </div>
+  <p class="nota">Freire Neto · +351 912 988 971 · freireneto@me.com</p>
+</div></div>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/simbolo-claro.svg" alt="" width="32" height="32">
+  <span>Doar Sorrisos · projeto voluntário em preparação. Nome provisório.</span>
+  <span>Com o apoio da <a href="https://usinavideos.pt/">Usina Vídeos</a></span>
+</div><p class="uvck-l" style="margin:18px 0 0;font-size:13px;text-align:center;opacity:.8"><a href="/cookies/" style="color:inherit">Política de cookies</a> · <a href="/cookies/" data-cookies style="color:inherit">Preferências de cookies</a></p>
+</footer>
+</body>
+</html>

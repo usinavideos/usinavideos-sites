@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Doar Sorrisos">
+<circle cx="43" cy="30" r="7" fill="#FFFCF5"/>
+<circle cx="77" cy="30" r="7" fill="#FFFCF5"/>
+<g fill="none" stroke="#F5B324" stroke-linecap="round">
+<path d="M34 50 Q60 76 86 50" stroke-width="11"/>
+<path d="M21 64 Q60 104 99 64" stroke-width="8" opacity=".6"/>
+<path d="M10 80 Q60 132 110 80" stroke-width="6" opacity=".3"/>
+</g>
+</svg>
