@@ -559,6 +559,7 @@ FOZ_G = [
 
 IMOVEIS = {
     't3leca': dict(
+        ficha_url='https://century21.pt/ref/C0393-01659', prest='Simulação personalizada', bar_tel=True,
         ref='C0393-01659', curto='T3 Leça da Palmeira',
         title='T3 com 2 lugares de garagem em Leça da Palmeira · Cordial Level',
         desc='T3 com 138 m², sala de 41,91 m², suíte, orientação Norte/Sul e 2 lugares de garagem em Leça da Palmeira. 550 000 €.',
@@ -606,6 +607,7 @@ IMOVEIS = {
         video_h2='Leça da Palmeira, junto às Piscinas das Marés', tour=None,
     ),
     'casaraofoz': dict(
+        ficha_url='https://century21.pt/ref/C0393-01661', prest='Simulação personalizada', bar_tel=True,
         ref='C0393-01661', curto='Moradia T4 Foz do Douro',
         title='Moradia T4 com vista de mar na Foz do Douro · Cordial Level',
         desc='Moradia T4 com vista de mar na Foz do Douro, para renovar. Rua Senhora da Luz, Porto. 875 000 €.',
@@ -630,6 +632,7 @@ IMOVEIS = {
         video='zno11IhgXtE', tour='https://realsee.ai/xGWWkzlx', tour_img='foz-f2', video_img='foz-f79',
     ),
     'bosquepicua': dict(
+        ficha_url='https://century21.pt/ref/C0393-01555', prest='Simulação personalizada', bar_tel=True,
         ref='C0393-01555', curto='T2+1 Bosque da Pícua',
         title='T2+1 com terraço e box no Bosque da Pícua · Cordial Level',
         desc='T2+1 em construção no Bosque, Parque da Pícua, Águas Santas, com entrega prevista em 2028: 92,30 m², terraço de 26,65 m², box de 33 m² para 2 carros e certificado energético A.',
@@ -676,6 +679,7 @@ IMOVEIS = {
     ),
 
     'anteroquental': dict(
+        ficha_url='https://century21.pt/ref/C0393-01689', prest='Simulação personalizada', bar_tel=True,
         ref='C0393-01689', curto='T2 Antero de Quental',
         title='T2 remodelado na Rua Antero de Quental, Porto · Cordial Level',
         desc='T2 com 77,30 m², totalmente remodelado e com cozinha equipada, na Rua Antero de Quental, no Porto. Pronto a habitar. 349 000 €.',
@@ -724,6 +728,7 @@ IMOVEIS = {
         video=None, tour='https://realsee.ai/bbEEVDWB', tour_img='aq-22',
     ),
     'cedofeita': dict(
+        ficha_url='https://century21.pt/ref/C0393-01583', prest='Simulação personalizada', bar_tel=True,
         ref='C0393-01583', curto='T1 duplex Cedofeita',
         title='T1 duplex quase novo em Cedofeita, Porto · Cordial Level',
         desc='T1 duplex de 2022 em Cedofeita, no centro do Porto, com garagem, elevador e ar condicionado. 59 m² úteis. 289 000 €.',
@@ -772,6 +777,7 @@ IMOVEIS = {
         video='07GUVT6ILno', video_img='cf-sala', tour=None,
     ),
     'moncao': dict(
+        bar_tel=True,
         ref='C0393-01441 · C0393-01442', refs=['C0393-01441', 'C0393-01442'], curto='Terrenos em Monção',
         title='Dois terrenos junto ao Rio Minho, em Monção · Cordial Level',
         desc='Dois terrenos de cultura e vinha em São Bento (Bela), Monção, na Região Demarcada do Alvarinho, perto do Rio Minho e das Termas: 3600 m² por 75 000 € e 1350 m² por 35 000 €.',
@@ -837,6 +843,7 @@ IMOVEIS = {
         video='yo7RN7u6JJY', video_img='t1-d4', video_h2='Monção: dois terrenos entre o Minho e a Galiza', tour=None,
     ),
     'perafita': dict(
+        bar_tel=True,
         ref='C0393-01754', curto='T2 em Perafita', ficha_url='https://century21.pt/ref/C0393-01754', prest='Cerca de 716 €/mês*',
         title='T2 remodelado em Perafita, com garagem e arrumos · 258 000 € · Cordial Level',
         desc='T2 remodelado em Perafita, Matosinhos: 83 m² úteis, cozinha remodelada, lugar de garagem grande e arrumos, junto à A28. 258 000 €. Vídeo e visita virtual 3D.',
@@ -878,6 +885,7 @@ IMOVEIS = {
         video='shp7XDfpkHM', video_img='pfn-01', video_vertical=True, video_h2='O Francisco Medeiros apresenta o T2', tour='https://realsee.ai/JVLLgJmB', tour_img='pfn-03',
     ),
     'foco': dict(
+        bar_tel=True,
         ref='C0393-01634', curto='T3 mobilado no Foco', ficha_url='https://century21.pt/ref/C0393-01634', prest='2 rendas + 1 caução + fiador', rent=True,
         title='T3 mobilado para arrendar no Foco, Porto · 1 400 €/mês · Cordial Level',
         desc='T3 mobilado para arrendamento na Rua Professor Damião Peres, zona do Foco e do Bessa, no Porto: 120 m² úteis, 2 casas de banho remodeladas, cozinha equipada, lugar de garagem, prédio com 3 elevadores. 1 400 €/mês, a 450 m da Avenida da Boavista.',
@@ -924,6 +932,7 @@ IMOVEIS = {
         video=None, tour=None,
     ),
     'joaoxxi': dict(
+        bar_tel=True,
         ref='C0393-01727', curto='T3 na Av. João XXI', ficha_url='https://century21.pt/ref/C0393-01727', prest='Simulação personalizada',
         title='T3 em nua-propriedade na Av. João XXI, Areeiro, Lisboa · 540 000 € · Cordial Level',
         desc='T3 com terraço privado de cerca de 80 m² na Av. João XXI, Areeiro, Lisboa, vendido em nua-propriedade com usufruto reservado por 10 anos: 540 000 € (valor pleno 750 000 €). 110 m² úteis, 6.º andar com 2 elevadores, metro a 150 m.',
