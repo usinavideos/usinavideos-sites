@@ -127,9 +127,16 @@ footer{background:var(--carvao);color:#A9A3A0;padding:44px 0;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}footer img{height:28px;width:auto}
 @media (prefers-reduced-motion:reduce){.ui .rec i{animation:none}.ims img,.grid img{transition:none}}
 
-.vf .cred{position:absolute;right:44px;bottom:6px;font-weight:500;font-size:12px;opacity:.85}
-.copy h1{max-width:17ch}
-@media (max-width:700px){.vf .cred{right:36px;bottom:4px;font-size:11px}}
+.vf{display:block;min-height:0;background:#171516}
+.vf::after{display:none}
+.vf .im{position:relative;aspect-ratio:3.4/1;overflow:hidden}
+.vf .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%}
+.vf .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,22,.4),rgba(23,21,22,0) 28%,rgba(23,21,22,0) 72%,#171516)}
+.vf .im small{position:absolute;right:52px;bottom:14px;z-index:2;color:#fff;font-size:12px;opacity:.85}
+.copy{max-width:none;padding:4px clamp(28px,5vw,72px) clamp(40px,4.5vw,60px)}
+.copy h1{font-size:clamp(32px,4.4vw,60px);max-width:24ch}
+.copy p.in{margin:18px 0 24px}
+@media (max-width:700px){.vf{padding-top:0}.vf .im{aspect-ratio:3/2}.vf .im img{object-position:center 50%}.vf .im small{right:14px;bottom:8px;font-size:11px}.copy{padding:6px 22px 34px}.copy h1{font-size:31px}}
 .quem{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
 .quem p{max-width:62ch;margin:0 0 16px}
 .quem .casos{margin:22px 0 0;padding:0;list-style:none;border-top:2px solid var(--carvao)}
@@ -221,12 +228,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 
 <header class="hero">
   <div class="vf">
-    <img src="https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-3-1536x1024.jpg" srcset="https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-3-1024x683.jpg 1024w, https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-3-1536x1024.jpg 1536w, https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-3-2048x1365.jpg 2048w" sizes="100vw" alt="Volkswagen ID. Polo branco em estrada" fetchpriority="high">
-    <div class="ui" aria-hidden="true"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span><span class="cred">Foto: Volkswagen/Divulgação</span></div>
+    <div class="im"><img src="https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-8-1536x1024.jpg" srcset="https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-8-1024x683.jpg 1024w, https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-8-1536x1024.jpg 1536w, https://motoreseacao.com/wp-content/uploads/2026/11/vw-id-polo-premios-2026-8-2048x1365.jpg 2048w" sizes="100vw" alt="Volkswagen ID. Polo branco, de perfil, numa estrada entre campos" fetchpriority="high" width="1536" height="1024"><small>Foto: Volkswagen/Divulgação</small></div>
+    <div class="ui" aria-hidden="true"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
     <div class="copy">
       <p class="para">Proposta para a EMAC Volkswagen · Motores e Ação · dezembro de 2026</p>
       <h1 class="wide">A gama Volkswagen da EMAC em vídeo, já em dezembro.</h1>
-      <p class="in">Um mês de conteúdo de cortesia: duas reviews, um test drive com a vossa oferta e divulgação no site, no YouTube e nas redes do Motores e Ação. Sem custos para a EMAC.</p>
+      <p class="in">Um mês de conteúdo de cortesia: duas reviews, um test drive com a vossa oferta e divulgação no site, no YouTube e nas redes. Sem custos para a EMAC.</p>
       <div class="acts"><a class="btn btn-y" href="#fase1">Ver o mês de cortesia</a><a class="btn btn-line" href="#fase2">Ver o que vem depois</a></div>
     </div>
   </div>

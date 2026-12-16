@@ -15,6 +15,7 @@ OUT = os.path.join(ROOT, 'proposta', 'emac-volkswagen', 'index.html')
 WA = 'https://wa.me/351912988971?text=' + up.quote('Olá Freire, vi a proposta para a EMAC Volkswagen e quero combinar o arranque.')
 MEA = 'https://motoreseacao.com/wp-content/uploads/'
 POLO = MEA + '2026/11/vw-id-polo-premios-2026-3'      # frente 3/4, em estrada
+HERO = MEA + '2026/11/vw-id-polo-premios-2026-8'           # perfil, carro inteiro, sem matrícula
 POLO_LADO = MEA + '2026/11/vw-id-polo-premios-2026-7'  # lateral em movimento
 POLO_BN = MEA + '2026/11/vw-id-polo-volante-de-ouro-5'
 CROSS = MEA + '2026/12/vw-id-cross-2026-portugal'
@@ -22,9 +23,16 @@ TROC = MEA + '2026/11/vw-t-roc-hybrid-2027-dianteira'
 CRED = 'Foto: Volkswagen/Divulgação'
 
 CSS_X = """
-.vf .cred{position:absolute;right:44px;bottom:6px;font-weight:500;font-size:12px;opacity:.85}
-.copy h1{max-width:17ch}
-@media (max-width:700px){.vf .cred{right:36px;bottom:4px;font-size:11px}}
+.vf{display:block;min-height:0;background:#171516}
+.vf::after{display:none}
+.vf .im{position:relative;aspect-ratio:3.4/1;overflow:hidden}
+.vf .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%}
+.vf .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,22,.4),rgba(23,21,22,0) 28%,rgba(23,21,22,0) 72%,#171516)}
+.vf .im small{position:absolute;right:52px;bottom:14px;z-index:2;color:#fff;font-size:12px;opacity:.85}
+.copy{max-width:none;padding:4px clamp(28px,5vw,72px) clamp(40px,4.5vw,60px)}
+.copy h1{font-size:clamp(32px,4.4vw,60px);max-width:24ch}
+.copy p.in{margin:18px 0 24px}
+@media (max-width:700px){.vf{padding-top:0}.vf .im{aspect-ratio:3/2}.vf .im img{object-position:center 50%}.vf .im small{right:14px;bottom:8px;font-size:11px}.copy{padding:6px 22px 34px}.copy h1{font-size:31px}}
 .quem{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
 .quem p{max-width:62ch;margin:0 0 16px}
 .quem .casos{margin:22px 0 0;padding:0;list-style:none;border-top:2px solid var(--carvao)}
@@ -125,12 +133,12 @@ HTML = f'''<!doctype html>
 
 <header class="hero">
   <div class="vf">
-    <img src="{POLO}-1536x1024.jpg" srcset="{POLO}-1024x683.jpg 1024w, {POLO}-1536x1024.jpg 1536w, {POLO}-2048x1365.jpg 2048w" sizes="100vw" alt="Volkswagen ID. Polo branco em estrada" fetchpriority="high">
-    <div class="ui" aria-hidden="true"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span><span class="cred">{CRED}</span></div>
+    <div class="im"><img src="{HERO}-1536x1024.jpg" srcset="{HERO}-1024x683.jpg 1024w, {HERO}-1536x1024.jpg 1536w, {HERO}-2048x1365.jpg 2048w" sizes="100vw" alt="Volkswagen ID. Polo branco, de perfil, numa estrada entre campos" fetchpriority="high" width="1536" height="1024"><small>{CRED}</small></div>
+    <div class="ui" aria-hidden="true"><span class="c tl"></span><span class="c tr"></span><span class="c bl"></span><span class="c br"></span><span class="rec"><i></i>REC</span><span class="tc" id="tc">00:00:00:00</span></div>
     <div class="copy">
       <p class="para">Proposta para a EMAC Volkswagen · Motores e Ação · dezembro de 2026</p>
       <h1 class="wide">A gama Volkswagen da EMAC em vídeo, já em dezembro.</h1>
-      <p class="in">Um mês de conteúdo de cortesia: duas reviews, um test drive com a vossa oferta e divulgação no site, no YouTube e nas redes do Motores e Ação. Sem custos para a EMAC.</p>
+      <p class="in">Um mês de conteúdo de cortesia: duas reviews, um test drive com a vossa oferta e divulgação no site, no YouTube e nas redes. Sem custos para a EMAC.</p>
       <div class="acts"><a class="btn btn-y" href="#fase1">Ver o mês de cortesia</a><a class="btn btn-line" href="#fase2">Ver o que vem depois</a></div>
     </div>
   </div>
