@@ -16,6 +16,7 @@ WA = 'https://wa.me/351912988971?text=' + up.quote('Olá Freire, vi a proposta p
 MEA = 'https://motoreseacao.com/wp-content/uploads/'
 POLO = MEA + '2026/11/vw-id-polo-premios-2026-3'      # frente 3/4, em estrada
 HERO = MEA + '2026/11/vw-id-polo-premios-2026-8'           # perfil, carro inteiro, sem matrícula
+POLO_EX = MEA + '2026/11/vw-id-polo-volante-de-ouro-8'
 POLO_LADO = MEA + '2026/11/vw-id-polo-premios-2026-7'  # lateral em movimento
 POLO_BN = MEA + '2026/11/vw-id-polo-volante-de-ouro-5'
 CROSS = MEA + '2026/12/vw-id-cross-2026-portugal'
@@ -25,13 +26,14 @@ CRED = 'Foto: Volkswagen/Divulgação'
 CSS_X = """
 .vf{display:block;min-height:0;background:#171516}
 .vf::after{display:none}
-.vf .im{position:relative;aspect-ratio:3.9/1;overflow:hidden}
-.vf .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%}
+.hero{padding-top:clamp(10px,2vw,24px)}
+.vf .im{position:relative;aspect-ratio:3.3/1;overflow:hidden}
+.vf .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 53%}
 .vf .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,22,.4),rgba(23,21,22,0) 28%,rgba(23,21,22,0) 72%,#171516)}
 .vf .im small{position:absolute;right:52px;bottom:14px;z-index:2;color:#fff;font-size:12px;opacity:.85}
-.copy{max-width:none;padding:4px clamp(28px,5vw,72px) clamp(40px,4.5vw,60px)}
+.copy{max-width:none;padding:0 clamp(28px,5vw,72px) clamp(40px,4.5vw,60px)}
 .copy h1{font-size:clamp(32px,4.4vw,60px);max-width:24ch}
-.copy p.in{margin:18px 0 24px}
+.copy .para{margin-bottom:10px}.copy p.in{margin:14px 0 20px}
 @media (max-width:700px){.vf{padding-top:0}.vf .im{aspect-ratio:3/2}.vf .im img{object-position:center 50%}.vf .im small{right:14px;bottom:8px;font-size:11px}.copy{padding:6px 22px 34px}.copy h1{font-size:31px}}
 .quem{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}
 .quem p{max-width:62ch;margin:0 0 16px}
@@ -245,7 +247,7 @@ HTML = f'''<!doctype html>
       <div>
         <div class="ex">
           <div class="tag"><span>Exemplo da página</span><span>motoreseacao.com</span></div>
-          <div class="ph">{img(POLO, 'Volkswagen ID. Polo em estrada', '(max-width:900px) 100vw, 560px', True)}<small>{CRED}</small></div>
+          <div class="ph">{img(POLO_EX, 'Volkswagen ID. Polo de perfil', '(max-width:900px) 100vw, 560px', True)}<small>{CRED}</small></div>
           <div class="bd"><h4 class="wide">EMAC Volkswagen: ofertas, novos e usados</h4>
             <p>Conteúdo patrocinado · atualizado todos os meses</p>
             <div class="of"><b>Oferta do mês</b>Modelo, preço e condições exatas da EMAC, conferidos convosco antes de publicar.</div>
