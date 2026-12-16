@@ -141,9 +141,12 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justif
 .inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
 .inc div{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:20px}.inc h3{margin:0 0 8px;font-size:19px}.inc ul{margin:0;padding-left:18px;color:#4A4543;font-size:15px}.inc li{margin:4px 0}
 .mbx div{background:#fff}.dark .ideias b{color:var(--carvao)}
+.dep{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}.dep ul{margin:18px 0 0;padding-left:18px;color:#4A4543}.dep li{margin:5px 0}@media (max-width:860px){.dep{grid-template-columns:1fr}}
+.mock{background:#fff;border:2px solid var(--carvao);border-radius:10px;overflow:hidden;max-width:420px;width:100%;justify-self:end}.mock .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:var(--carvao);color:#fff;font-size:13px;font-weight:700}.mock .bar i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5}
+.mock img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.mk{padding:12px 16px;border-top:1px solid #E6E1DA}.mk small{display:block;font-size:12px;color:var(--cinza)}.mk b{font-size:16px}.mk.y{background:#F6E7B9}.mk.s{background:var(--carvao);color:#fff}.mk.s small{color:#ddd}@media (max-width:860px){.mock{justify-self:start}}
 .club{display:inline-block;border-bottom:3px solid var(--amarelo)}
 .hero .vf>img{filter:brightness(.5) saturate(.9)}
-#start .leads{grid-template-columns:1fr;margin-top:28px}#start .leads ul{font-size:17px}
+#start .leads ul{font-size:16px}
 </style>
 <script src="/consent.js"></script>
 <!-- Google tag (gtag.js) - Usina Vídeos -->
@@ -160,7 +163,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body>
 <nav class="nav" aria-label="Menu">
   <a href="/" aria-label="Usina Vídeos"><img src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="#how">Cómo funciona</a><a href="#plan1">Plan 1</a><a href="#plan2">Plan 2</a><a href="#work">Trabajos</a><a href="#start">Cómo empezamos</a><a href="/proposta/matchball-en/" hreflang="en">EN</a></div>
+  <div class="links"><a href="#how">Cómo funciona</a><a href="#plan1">Plan 1</a><a href="#plan2">Plan 2</a><a href="#sponsors">Patrocinadores</a><a href="#page">Página del club</a><a href="#work">Trabajos</a><a href="/proposta/matchball-en/" hreflang="en">EN</a></div>
   <a class="btn btn-dark" href="https://wa.me/351912988971?text=Hola%20Freire%2C%20he%20visto%20la%20propuesta%20MatchBall%20%C3%97%20Usina%20V%C3%ADdeos%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s." target="_blank" rel="noopener">Hablemos</a>
 </nav>
 <header class="hero">
@@ -202,14 +205,35 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <p class="note">Ejemplo ilustrativo: no prometemos importes de patrocinio. Las condiciones se formalizan por escrito entre el club, MatchBall y Usina Vídeos. Importes sin IVA.</p></div>
 </section>
 
+<section id="sponsors" class="dark">
+  <div class="wrap"><p class="kick">Para los patrocinadores</p><h2 class="h2 wide">Quien apoya al club, se ve.</h2>
+    <p class="lead">Con vídeo e informe mensual, cada patrocinador ve dónde aparece y cuántas personas lo vieron. Ayuda a renovar y a conseguir nuevos apoyos.</p><div class="ideias"><div><span>Visibilidad</span><b>Logotipos que se ven</b><em>Tarjeta de patrocinadores al final de cada vídeo y un carrusel mensual solo para ellos.</em></div><div><span>Prueba</span><b>Números para enseñar</b><em>El informe mensual dice cuántas personas vieron los contenidos.</em></div><div><span>Ciudad</span><b>La afición vuelve a la grada</b><em>Los resúmenes llevan el pabellón a las redes y la gente a los partidos.</em></div><div><span>Jugadores</span><b>Un escaparate para los jugadores</b><em>Resúmenes y retratos que los jugadores comparten, y que también ayudan a fichar.</em></div></div>
+    <h3 style="margin:48px 0 0;font-size:clamp(22px,2.6vw,30px)">Contenido patrocinado</h3>
+    <p class="lead">Los vídeos y las publicaciones pueden llevar la firma de un patrocinador. Es un ingreso nuevo para el club, sin coste para el club.</p><div class="ideias"><div><span>Todos los patrocinadores</span><b>Incluido</b><em>Tarjeta con los logotipos al final de cada vídeo y un carrusel mensual de patrocinadores.</em></div><div><span>Patrocinador principal</span><b>Precio a acordar con el club</b><em>Firma «presentado por» en todos los vídeos, Reels y publicaciones. Uno por temporada.</em></div><div><span>Patrocinador de sección</span><b>Precio a acordar con el club</b><em>Da nombre a una sección: resumen, jugador del mes, canasta de la semana o análisis del entrenador.</em></div><div><span>Quién paga</span><b>El patrocinador</b><em>Estos importes los pagan los patrocinadores, no el club. En el Plan 2, los nuevos patrocinios que consigamos se reparten 60% club y 40% MatchBall y Usina.</em></div></div></div>
+</section>
+
+<section id="page">
+  <div class="wrap dep">
+    <div><p class="kick">Incluida · La página del club</p><h2 class="h2 wide">Todo lo que pasa, en una sola dirección.</h2>
+      <p class="lead">Una página propia, tipo blog, con el contenido que hacemos cada mes. Para la afición, los jugadores y los patrocinadores.</p><ul><li>Último resultado y próximo partido, con hora y pabellón</li><li>Resúmenes, Reels y entrevistas en vídeo</li><li>Noticias de cada jornada</li><li>Análisis del entrenador y crónicas de la temporada</li><li>Plantilla con perfiles de jugadores y clasificación</li><li>Patrocinadores con logotipo y enlace a su web</li></ul><p class="note">Incluida en la propuesta, alojada por Usina Vídeos, con una dirección propia para compartir.</p></div>
+    <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>Club Baloncesto</span></div><div class="mk"><small>Último partido</small><b>Local 78-71 Visitante</b></div><div class="mk y"><small>Próximo partido · Sáb 19:00</small><b>Tu club vs Rival</b></div><img src="/cdjregio/img/taca-naval-43-t.jpg" alt=""><div class="mk"><small>Noticia</small><b>Gran victoria en casa, líderes de la liga</b></div><div class="mk"><small>Análisis del entrenador</small><b>«Lo que cambió desde la semana pasada»</b></div><div class="mk s"><small>Resumen presentado por</small><b>Tu patrocinador</b></div></div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap"><p class="kick">Opcionales</p><h2 class="h2 wide">Para cuando tenga sentido.</h2>
+    <div class="ideias" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"><div><span>Entrevistas extra</span><b>A consultar</b><em>Otro jugador o el entrenador después del partido, con subtítulos en español e inglés.</em></div><div><span>Anuncios</span><b>Presupuesto pagado a Meta</b><em>Para llenar el pabellón en los partidos grandes. Pagados por el club directamente a Meta, sin margen para nosotros.</em></div><div><span>Cantera</span><b>Más adelante</b><em>Cuando el club lo quiera, con autorización de los padres para imágenes de menores.</em></div></div></div>
+</section>
+
 <section id="work" class="dark">
   <div class="wrap"><p class="kick">Nuestro trabajo</p><h2 class="h2 wide">Baloncesto que ya hemos producido.</h2>
     <p class="lead">Historias de jugadores de MatchBall y cobertura de partidos en Portugal, editadas por Usina Vídeos.</p><div class="vids n3"><figure><div class="lvid"><video src="/nortebasket/video/matchball-player-story-harrison-naval-reel.mp4" poster="/nortebasket/video/matchball-player-story-harrison-naval.jpg" controls preload="none" playsinline></video></div><figcaption><b>Historia de jugador · Harrison</b><span>MatchBall × Usina</span></figcaption></figure><figure><div class="lvid"><video src="/nortebasket/video/matchball-player-story-montoya-naval-reel.mp4" poster="/nortebasket/video/matchball-player-story-montoya-naval.jpg" controls preload="none" playsinline></video></div><figcaption><b>Historia de jugador · Montoya</b><span>MatchBall × Usina</span></figcaption></figure><figure><div class="lvid"><video src="/nortebasket/video/regio-aves-reel.mp4" poster="/nortebasket/video/regio-aves-reel.jpg" controls preload="none" playsinline></video></div><figcaption><b>Reel de partido</b><span>Resumen con marcador</span></figcaption></figure></div></div>
 </section>
 
 <section id="start" class="dark">
-  <div class="wrap"><p class="kick">Cómo empezamos</p><h2 class="h2 wide">Lo que necesitamos del club.</h2>
-    <div class="leads"><ul><li>Acceso a las imágenes del partido (archivo o enlace) en las 24 horas siguientes</li><li>Acceso a Instagram y Facebook, o añadir a Usina Vídeos como colaborador</li><li>Los logotipos de los patrocinadores en buena calidad</li><li>La plantilla con dorsales y posiciones, y un contacto del club para cada partido</li><li>Autorización para imágenes de los jugadores, y de los padres para menores de 18 años</li><li>En el Plan 2: la lista de patrocinadores actuales, para distinguirlos de los nuevos</li></ul></div></div>
+  <div class="wrap"><p class="kick">Cómo empezamos</p><h2 class="h2 wide">Vuestro próximo partido en casa puede ser el primero.</h2>
+    <div class="steps"><div class="step"><h3>Semana 1</h3><p><b>Reunión de arranque</b><br>Nos reunimos por videollamada, configuramos los accesos y acordamos partidos y formatos.</p></div><div class="step"><h3>Semana 2</h3><p><b>Primer partido publicado</b><br>Nos enviáis las imágenes y entregamos resumen, Reels y las primeras publicaciones en 72 horas.</p></div><div class="step"><h3>Mes 1</h3><p><b>Patrocinadores (Plan 2)</b><br>MatchBall prepara la lista de empresas y el dosier de patrocinio del club.</p></div></div>
+    <div class="leads"><h3>Lo que necesitamos del club.</h3><ul><li>Acceso a las imágenes del partido (archivo o enlace) en las 24 horas siguientes</li><li>Acceso a Instagram y Facebook, o añadir a Usina Vídeos como colaborador</li><li>Los logotipos de los patrocinadores en buena calidad</li><li>La plantilla con dorsales y posiciones, y un contacto del club para cada partido</li><li>Autorización para imágenes de los jugadores, y de los padres para menores de 18 años</li><li>En el Plan 2: la lista de patrocinadores actuales, para distinguirlos de los nuevos</li></ul></div></div>
 </section>
 
 <section class="cta">

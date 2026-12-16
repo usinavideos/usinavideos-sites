@@ -29,9 +29,12 @@ EXTRA = """
 .inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:28px}
 .inc div{background:#fff;border:1px solid var(--linha);border-radius:8px;padding:20px}.inc h3{margin:0 0 8px;font-size:19px}.inc ul{margin:0;padding-left:18px;color:#4A4543;font-size:15px}.inc li{margin:4px 0}
 .mbx div{background:#fff}.dark .ideias b{color:var(--carvao)}
+.dep{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,5vw,80px);align-items:start}.dep ul{margin:18px 0 0;padding-left:18px;color:#4A4543}.dep li{margin:5px 0}@media (max-width:860px){.dep{grid-template-columns:1fr}}
+.mock{background:#fff;border:2px solid var(--carvao);border-radius:10px;overflow:hidden;max-width:420px;width:100%;justify-self:end}.mock .bar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:var(--carvao);color:#fff;font-size:13px;font-weight:700}.mock .bar i{width:8px;height:8px;border-radius:50%;background:#fff;opacity:.5}
+.mock img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.mk{padding:12px 16px;border-top:1px solid #E6E1DA}.mk small{display:block;font-size:12px;color:var(--cinza)}.mk b{font-size:16px}.mk.y{background:#F6E7B9}.mk.s{background:var(--carvao);color:#fff}.mk.s small{color:#ddd}@media (max-width:860px){.mock{justify-self:start}}
 .club{display:inline-block;border-bottom:3px solid var(--amarelo)}
 .hero .vf>img{filter:brightness(.5) saturate(.9)}
-#start .leads{grid-template-columns:1fr;margin-top:28px}#start .leads ul{font-size:17px}
+#start .leads ul{font-size:16px}
 """
 
 T = {
@@ -40,7 +43,7 @@ T = {
   title='MatchBall × Usina Vídeos · Content, social media and sponsorship for basketball clubs',
   desc='A remote content and social media service for basketball clubs: game highlights, Reels, player stories, YouTube and sponsor activation, from $350 a month.',
   wa_msg='Hi Freire, I saw the MatchBall × Usina Vídeos proposal and I would like to know more.',
-  nav=[('#how', 'How it works'), ('#plan1', 'Plan 1'), ('#plan2', 'Plan 2'), ('#work', 'Our work'), ('#start', 'Getting started')],
+  nav=[('#how', 'How it works'), ('#plan1', 'Plan 1'), ('#plan2', 'Plan 2'), ('#sponsors', 'Sponsors'), ('#page', 'Club page'), ('#work', 'Our work')],
   accept='Talk to us', para='MatchBall × Usina Vídeos · Proposal for [Club name] · Basketball',
   h1='Your games, turned into content your fans and sponsors will see.',
   intro='You send us the game footage. We edit highlights, Reels, player stories and YouTube videos, run your Instagram and Facebook, and report to your board and sponsors every month. With MatchBall, we also help you find new sponsors.',
@@ -79,13 +82,38 @@ T = {
   cta_b1='Talk to us on WhatsApp', cta_b2='Email us',
   on='Freire Neto · Usina Vídeos · +351 912 988 971 · with João Silva · MatchBall',
   foot='MatchBall × Usina Vídeos · Your standard, our signature.',
+
+  sp_k='For sponsors', sp_h='Whoever backs the club gets seen.',
+  sp_l='With video and a monthly report, every sponsor sees where they appear and how many people saw them. That helps renew deals and win new ones.',
+  sp=[('Visibility', 'Logos people actually see', 'Sponsor end card on every video and a monthly carousel just for them.'),
+      ('Proof', 'Numbers to show', 'The monthly report shows how many people saw the content.'),
+      ('Community', 'The town back in the stands', 'Highlights bring the gym to social media and bring fans to the games.'),
+      ('Players', 'A showcase for athletes', 'Highlights and portraits the players share, which also helps recruiting.')],
+  tiers_h='Sponsored content', tiers_l='Videos and posts can carry a sponsor signature. It is new revenue for the club, at no cost to the club.',
+  tiers=[('All sponsors', 'Included', 'End card with logos on every video and a monthly sponsor carousel.'),
+         ('Main sponsor', 'Price set with the club', '"Presented by" signature on every video, Reel and post. One per season.'),
+         ('Segment sponsor', 'Price set with the club', 'Names one segment: highlights, player of the month, play of the week or the coach analysis.'),
+         ('Who pays', 'The sponsor', 'These amounts are paid by sponsors, not by the club. In Plan 2, new sponsorships we bring in are split 60% club, 40% MatchBall and Usina.')],
+  pg_k='Included · The club page', pg_h='Everything that happens, at one address.',
+  pg_l='A page of its own, like a blog, with the content we make every month. For fans, players and sponsors.',
+  pg=['Last result and next game, with time and venue', 'Highlights, Reels and video interviews', 'News from every game day', 'Coach analysis and season stories', 'Roster with player profiles and standings', 'Sponsors with logo and a link to their website'],
+  pg_note='Included in the proposal, hosted by Usina Vídeos, with its own address to share.',
+  mk=[('Last game', 'Home 78-71 Visitors'), ('Next game · Sat 7:00 pm', 'Your club vs Rival'), ('News', 'Big win at home, top of the table'), ('Coach analysis', '"What changed since last week"'), ('Highlights presented by', 'Your sponsor')],
+  op_k='Optional', op_h='When it makes sense.',
+  op=[('Extra interviews', 'On request', 'Another player or the coach after the game, with captions in English and Spanish.'),
+      ('Paid ads', 'Budget paid to Meta', 'To fill the gym for big games. Paid by the club directly to Meta, with no margin for us.'),
+      ('Youth teams', 'Later', 'When the club wants it, with parental consent for images of minors.')],
+  steps_k='How we start', steps_h='Your next home game can be the first.',
+  steps=[('Week 1', 'Kick-off call', 'We meet by video call, set up access and agree the games and the formats.'),
+         ('Week 2', 'First game online', 'You send the footage, we deliver highlights, Reels and the first posts within 72 hours.'),
+         ('Month 1', 'Sponsors (Plan 2)', 'MatchBall lists the companies to approach and prepares the club sponsorship deck.')],
   alt_hero='Basketball players celebrating a cup win, photographed by Usina Vídeos'),
  'es': dict(
   lang='es', slug='matchball-es', cur_big='250 €', cur_small='+ IVA / mes', tax='IVA no incluido',
   title='MatchBall × Usina Vídeos · Contenido, redes sociales y patrocinio para clubes de baloncesto',
   desc='Servicio a distancia de contenido y redes sociales para clubes de baloncesto: resúmenes, Reels, historias de jugadores, YouTube y activación de patrocinadores, desde 250 € + IVA al mes.',
   wa_msg='Hola Freire, he visto la propuesta MatchBall × Usina Vídeos y me gustaría saber más.',
-  nav=[('#how', 'Cómo funciona'), ('#plan1', 'Plan 1'), ('#plan2', 'Plan 2'), ('#work', 'Trabajos'), ('#start', 'Cómo empezamos')],
+  nav=[('#how', 'Cómo funciona'), ('#plan1', 'Plan 1'), ('#plan2', 'Plan 2'), ('#sponsors', 'Patrocinadores'), ('#page', 'Página del club'), ('#work', 'Trabajos')],
   accept='Hablemos', para='MatchBall × Usina Vídeos · Propuesta para [Nombre del club] · Baloncesto',
   h1='Tus partidos, convertidos en contenido que ven tus aficionados y tus patrocinadores.',
   intro='Nos envías las imágenes del partido. Editamos resúmenes, Reels, historias de jugadores y vídeos para YouTube, gestionamos Instagram y Facebook e informamos cada mes a la directiva y a los patrocinadores. Con MatchBall, también te ayudamos a conseguir nuevos patrocinadores.',
@@ -124,6 +152,31 @@ T = {
   cta_b1='Hablar por WhatsApp', cta_b2='Enviar un email',
   on='Freire Neto · Usina Vídeos · +351 912 988 971 · con João Silva · MatchBall',
   foot='MatchBall × Usina Vídeos · Tu exigencia, nuestra firma.',
+
+  sp_k='Para los patrocinadores', sp_h='Quien apoya al club, se ve.',
+  sp_l='Con vídeo e informe mensual, cada patrocinador ve dónde aparece y cuántas personas lo vieron. Ayuda a renovar y a conseguir nuevos apoyos.',
+  sp=[('Visibilidad', 'Logotipos que se ven', 'Tarjeta de patrocinadores al final de cada vídeo y un carrusel mensual solo para ellos.'),
+      ('Prueba', 'Números para enseñar', 'El informe mensual dice cuántas personas vieron los contenidos.'),
+      ('Ciudad', 'La afición vuelve a la grada', 'Los resúmenes llevan el pabellón a las redes y la gente a los partidos.'),
+      ('Jugadores', 'Un escaparate para los jugadores', 'Resúmenes y retratos que los jugadores comparten, y que también ayudan a fichar.')],
+  tiers_h='Contenido patrocinado', tiers_l='Los vídeos y las publicaciones pueden llevar la firma de un patrocinador. Es un ingreso nuevo para el club, sin coste para el club.',
+  tiers=[('Todos los patrocinadores', 'Incluido', 'Tarjeta con los logotipos al final de cada vídeo y un carrusel mensual de patrocinadores.'),
+         ('Patrocinador principal', 'Precio a acordar con el club', 'Firma «presentado por» en todos los vídeos, Reels y publicaciones. Uno por temporada.'),
+         ('Patrocinador de sección', 'Precio a acordar con el club', 'Da nombre a una sección: resumen, jugador del mes, canasta de la semana o análisis del entrenador.'),
+         ('Quién paga', 'El patrocinador', 'Estos importes los pagan los patrocinadores, no el club. En el Plan 2, los nuevos patrocinios que consigamos se reparten 60% club y 40% MatchBall y Usina.')],
+  pg_k='Incluida · La página del club', pg_h='Todo lo que pasa, en una sola dirección.',
+  pg_l='Una página propia, tipo blog, con el contenido que hacemos cada mes. Para la afición, los jugadores y los patrocinadores.',
+  pg=['Último resultado y próximo partido, con hora y pabellón', 'Resúmenes, Reels y entrevistas en vídeo', 'Noticias de cada jornada', 'Análisis del entrenador y crónicas de la temporada', 'Plantilla con perfiles de jugadores y clasificación', 'Patrocinadores con logotipo y enlace a su web'],
+  pg_note='Incluida en la propuesta, alojada por Usina Vídeos, con una dirección propia para compartir.',
+  mk=[('Último partido', 'Local 78-71 Visitante'), ('Próximo partido · Sáb 19:00', 'Tu club vs Rival'), ('Noticia', 'Gran victoria en casa, líderes de la liga'), ('Análisis del entrenador', '«Lo que cambió desde la semana pasada»'), ('Resumen presentado por', 'Tu patrocinador')],
+  op_k='Opcionales', op_h='Para cuando tenga sentido.',
+  op=[('Entrevistas extra', 'A consultar', 'Otro jugador o el entrenador después del partido, con subtítulos en español e inglés.'),
+      ('Anuncios', 'Presupuesto pagado a Meta', 'Para llenar el pabellón en los partidos grandes. Pagados por el club directamente a Meta, sin margen para nosotros.'),
+      ('Cantera', 'Más adelante', 'Cuando el club lo quiera, con autorización de los padres para imágenes de menores.')],
+  steps_k='Cómo empezamos', steps_h='Vuestro próximo partido en casa puede ser el primero.',
+  steps=[('Semana 1', 'Reunión de arranque', 'Nos reunimos por videollamada, configuramos los accesos y acordamos partidos y formatos.'),
+         ('Semana 2', 'Primer partido publicado', 'Nos enviáis las imágenes y entregamos resumen, Reels y las primeras publicaciones en 72 horas.'),
+         ('Mes 1', 'Patrocinadores (Plan 2)', 'MatchBall prepara la lista de empresas y el dosier de patrocinio del club.')],
   alt_hero='Jugadores de baloncesto celebran una victoria en la copa, fotografiados por Usina Vídeos'),
 }
 
@@ -137,6 +190,9 @@ def build(t):
     inc = ''.join(f'<div><h3>{e(h)}</h3><ul>{li(xs)}</ul></div>' for h, xs in t['inc'])
     mb = ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in t['mb'])
     vids = ''.join(f'<figure><div class="lvid"><video src="{VID}{v}" poster="{VID}{p}" controls preload="none" playsinline></video></div><figcaption><b>{e(a)}</b><span>{e(b)}</span></figcaption></figure>' for v, p, a, b in t['vids'])
+    trio = lambda xs: ''.join(f'<div><span>{e(k)}</span><b>{e(n)}</b><em>{e(d)}</em></div>' for k, n, d in xs)
+    mk = ''.join(f'<div class="mk{" y" if i==1 else (" s" if i==4 else "")}"><small>{e(a)}</small><b>{e(b)}</b></div>' + (f'<img src="{IMG}taca-naval-43-t.jpg" alt="">' if i==1 else '') for i,(a,b) in enumerate(t['mk']))
+    steps = ''.join(f'<div class="step"><h3>{e(a)}</h3><p><b>{e(b)}</b><br>{e(c)}</p></div>' for a, b, c in t['steps'])
     price = lambda tag, txt: f'<div class="price" style="max-width:520px"><b>{t["cur_big"]} <small>{t["cur_small"]}</small></b><span class="poup">{e(tag)}</span><p>{e(txt)}</p></div>'
     return f"""<!doctype html>
 <html lang="{t['lang']}">
@@ -201,14 +257,35 @@ def build(t):
     <p class="note">{e(t['p2_note'])}</p></div>
 </section>
 
+<section id="sponsors" class="dark">
+  <div class="wrap"><p class="kick">{e(t['sp_k'])}</p><h2 class="h2 wide">{e(t['sp_h'])}</h2>
+    <p class="lead">{e(t['sp_l'])}</p><div class="ideias">{trio(t['sp'])}</div>
+    <h3 style="margin:48px 0 0;font-size:clamp(22px,2.6vw,30px)">{e(t['tiers_h'])}</h3>
+    <p class="lead">{e(t['tiers_l'])}</p><div class="ideias">{trio(t['tiers'])}</div></div>
+</section>
+
+<section id="page">
+  <div class="wrap dep">
+    <div><p class="kick">{e(t['pg_k'])}</p><h2 class="h2 wide">{e(t['pg_h'])}</h2>
+      <p class="lead">{e(t['pg_l'])}</p><ul>{li(t['pg'])}</ul><p class="note">{e(t['pg_note'])}</p></div>
+    <div class="mock" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>{'Club Basketball' if t['lang']=='en' else 'Club Baloncesto'}</span></div>{mk}</div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap"><p class="kick">{e(t['op_k'])}</p><h2 class="h2 wide">{e(t['op_h'])}</h2>
+    <div class="ideias" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">{trio(t['op'])}</div></div>
+</section>
+
 <section id="work" class="dark">
   <div class="wrap"><p class="kick">{e(t['work_k'])}</p><h2 class="h2 wide">{e(t['work_h'])}</h2>
     <p class="lead">{e(t['work_l'])}</p><div class="vids n3">{vids}</div></div>
 </section>
 
 <section id="start" class="dark">
-  <div class="wrap"><p class="kick">{e(t['need_k'])}</p><h2 class="h2 wide">{e(t['need_h'])}</h2>
-    <div class="leads"><ul>{li(t['need'])}</ul></div></div>
+  <div class="wrap"><p class="kick">{e(t['steps_k'])}</p><h2 class="h2 wide">{e(t['steps_h'])}</h2>
+    <div class="steps">{steps}</div>
+    <div class="leads"><h3>{e(t['need_h'])}</h3><ul>{li(t['need'])}</ul></div></div>
 </section>
 
 <section class="cta">
