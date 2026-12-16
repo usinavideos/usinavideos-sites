@@ -25,7 +25,7 @@ CRED = 'Foto: Volkswagen/Divulgação'
 CSS_X = """
 .vf{display:block;min-height:0;background:#171516}
 .vf::after{display:none}
-.vf .im{position:relative;aspect-ratio:3.4/1;overflow:hidden}
+.vf .im{position:relative;aspect-ratio:3.9/1;overflow:hidden}
 .vf .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 57%}
 .vf .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,22,.4),rgba(23,21,22,0) 28%,rgba(23,21,22,0) 72%,#171516)}
 .vf .im small{position:absolute;right:52px;bottom:14px;z-index:2;color:#fff;font-size:12px;opacity:.85}
