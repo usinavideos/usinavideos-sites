@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Doe Sorrisos">
+<g transform="translate(9 2) scale(.85)">
+<circle cx="44" cy="27" r="8" fill="#FFFCF5"/>
+<circle cx="76" cy="27" r="8" fill="#FFFCF5"/>
+<path d="M26 52 H94 A34 34 0 0 1 26 52 Z" fill="#F5B324" stroke="#F5B324" stroke-width="8" stroke-linejoin="round"/>
+<g fill="none" stroke="#F5B324" stroke-linecap="round">
+<path d="M12.6 73 A52 52 0 0 0 107.4 73" stroke-width="9" opacity=".7"/>
+<path d="M-1.4 80 A68 68 0 0 0 121.4 80" stroke-width="7" opacity=".42"/>
+</g>
+</g>
+</svg>
