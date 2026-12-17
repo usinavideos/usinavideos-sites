@@ -129,7 +129,7 @@ HTML = f'''<!doctype html>
 <body>
 <nav class="nav" aria-label="Menu">
   <a href="/" aria-label="Usina Vídeos, início"><img src="/img/logo/usina-horizontal.svg" alt="Usina Vídeos"></a>
-  <div class="links"><a href="#canais">Os vossos canais</a><a href="#fase1">Mês de cortesia</a><a href="#calendario">Calendário</a><a href="#fase2">A partir de janeiro</a></div>
+  <div class="links"><a href="#canais">Os vossos canais</a><a href="#fase1">Período de teste</a><a href="#calendario">Calendário</a><a href="#fase2">A partir de fevereiro</a></div>
   <a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Combinar por WhatsApp</a>
 </nav>
 
@@ -145,7 +145,7 @@ HTML = f'''<!doctype html>
     </div>
   </div>
 </header>
-<div class="trust"><div class="wrap"><span><b>Sem custos</b> na fase 1</span><span><b>De 17/12 a 7/1</b> mês de cortesia</span><span><b>Desde 2002</b> em jornalismo automóvel</span><span><b>Números reais</b> no relatório final</span></div></div>
+<div class="trust"><div class="wrap"><span><b>Sem custos</b> na fase 1</span><span><b>Dezembro e janeiro</b> período de teste</span><span><b>Desde 2002</b> em jornalismo automóvel</span><span><b>Números reais</b> no relatório final</span></div></div>
 
 <section id="quem">
   <div class="wrap"><h2 class="h2 wide">Quem está a propor.</h2>
@@ -186,14 +186,14 @@ HTML = f'''<!doctype html>
 <section id="fase1">
   <div class="wrap">
     <div class="opt-head">
-      <div><p class="kick">Fase 1 · de 17 de dezembro a 7 de janeiro</p><h2 class="h2 wide">Um mês de cortesia para mostrar trabalho.</h2>
+      <div><p class="kick">Fase 1 · dezembro e janeiro</p><h2 class="h2 wide">Dois meses de teste para mostrar trabalho.</h2>
         <p class="lead">Fazemos o conteúdo, publicamos nos nossos canais e nos vossos, e no fim entregamos um relatório. A EMAC escolhe os carros e a oferta.</p></div>
       <div class="price"><div class="tab">Fase 1, mês de cortesia</div><b>0 € <small>sem custos</small></b><span class="poup">Sem contrato nem fidelização</span>
         <p>No fim do mês decidem, com os números à frente, se faz sentido continuar.</p></div>
     </div>
     <div class="shots">
       <div class="shot s2"><h3>Duas reviews</h3><p>Dois modelos Volkswagen escolhidos pela EMAC, gravados no stand e na estrada, publicados no YouTube e no site do Motores e Ação.</p></div>
-      <div class="shot s2"><h3>Um test drive com a oferta</h3><p>Vídeo curto ao volante, com a oferta de dezembro e o convite para visitar o stand.</p></div>
+      <div class="shot s2"><h3>Um test drive com a oferta</h3><p>Vídeo curto ao volante, com a oferta do mês e o convite para visitar o stand.</p></div>
       <div class="shot s2"><h3>Divulgação de uma oferta</h3><p>No site, no YouTube, no Instagram, no Facebook e na live de sexta, com um Reel em colaboração com @emac.auto.</p></div>
       <div class="shot s2"><h3>Extra: vídeo de Natal Volkswagen</h3><p>Com humor, na linha do vosso Touareg, gravado antes de 25 de dezembro.</p></div>
     </div>
@@ -210,15 +210,13 @@ HTML = f'''<!doctype html>
 <section id="calendario" class="opt">
   <div class="wrap"><h2 class="h2 wide">O calendário, dia a dia.</h2>
     <table class="cal"><thead><tr><th>Data</th><th>O que acontece</th></tr></thead><tbody>
-      <tr><td>Qua 17/12</td><td>Reunião no stand e gravação do test drive, se houver carro</td></tr>
-      <tr><td>Qui 18/12</td><td>Gravação da review 1. A página da oferta fica pronta, privada, para a EMAC aprovar</td></tr>
-      <tr><td>Sex 19/12</td><td>Test drive no ar, Reel em colaboração e destaque na live SEXTOU</td></tr>
-      <tr><td>Sáb 20/12</td><td>Stories «passe hoje no stand»</td></tr>
-      <tr><td>Seg 22/12</td><td>Gravação da review 2 e, se quiserem, um direto curto do stand</td></tr>
-      <tr><td>Ter 23/12</td><td>Review 2 no ar</td></tr>
-      <tr><td>Sáb 27/12</td><td>Reforço «últimos dias da oferta»</td></tr>
-      <tr><td>29 e 30/12</td><td>Lembrete final</td></tr>
-      <tr class="hl"><td>Até 7/1</td><td>Relatório para a EMAC e proposta para 2027</td></tr></tbody></table>
+      <tr><td>Qui 17/12</td><td>Reunião no stand: escolha dos carros e das ofertas</td></tr>
+      <tr><td>Ter 22/12, de manhã</td><td>Gravação do test drive com a oferta e da review 1</td></tr>
+      <tr><td>23 e 24/12</td><td>Edição. A página da oferta fica pronta, privada, para a EMAC aprovar</td></tr>
+      <tr><td>Última semana de dezembro</td><td>Test drive no ar, Reel em colaboração, destaque na live SEXTOU e stories «passe no stand»</td></tr>
+      <tr><td>Janeiro</td><td>Review 2 (data a combinar), divulgação da oferta de janeiro e lembretes</td></tr>
+      <tr><td>Até 31/1</td><td>Medição: visualizações, cliques, contactos e test drives marcados</td></tr>
+      <tr class="hl"><td>1.ª semana de fevereiro</td><td>Relatório para a EMAC e proposta mensal a partir de fevereiro</td></tr></tbody></table></tbody></table>
     <h3 style="margin:56px 0 0;font-size:24px">Como medimos</h3>
     <div class="mede">
       <div><b>Origem de cada visita</b><span>Todos os links levam identificação de origem (UTM).</span></div>
@@ -232,7 +230,7 @@ HTML = f'''<!doctype html>
 </section>
 
 <section id="fase2" class="dark">
-  <div class="wrap"><p class="kick">Fase 2 · proposta em janeiro, se o mês der resultado</p><h2 class="h2 wide">A EMAC com casa própria no Motores e Ação.</h2>
+  <div class="wrap"><p class="kick">Fase 2 · a partir de fevereiro, se o teste der resultado</p><h2 class="h2 wide">A EMAC com casa própria no Motores e Ação.</h2>
     <p class="lead">Uma página da EMAC Volkswagen no site, banners nas notícias de Portugal e conteúdo todos os meses.</p>
     <div class="f2">
       <div>
@@ -264,14 +262,14 @@ HTML = f'''<!doctype html>
   <div class="wrap"><h2 class="h2 wide">O que precisamos da EMAC.</h2>
     <div class="prec">
       <div><b>Os carros</b><span>Para as duas reviews e para o test drive.</span></div>
-      <div><b>A oferta de dezembro</b><span>Preço, validade e letras pequenas, por escrito.</span></div>
+      <div><b>As ofertas de dezembro e janeiro</b><span>Preço, validade e letras pequenas, por escrito.</span></div>
       <div><b>Quem recebe os contactos</b><span>O WhatsApp e o telefone do stand.</span></div>
       <div><b>Logótipos e imagem</b><span>Os ficheiros e a autorização para os usar.</span></div>
     </div>
     <h2 class="h2 wide" style="margin-top:clamp(64px,9vw,110px)">Investimento.</h2>
     <div class="inv">
-      <div><span>Fase 1 · dezembro</span><b>Sem custos</b><p>Mês de cortesia, de 17 de dezembro a 7 de janeiro.</p></div>
-      <div><span>Fase 2 · a partir de janeiro</span><b>Proposta até 7/1</b><p>Apresentada com os números reais do mês. Valores sempre + IVA.</p></div>
+      <div><span>Fase 1 · dezembro e janeiro</span><b>Sem custos</b><p>Período de teste, com gravação a 22 de dezembro.</p></div>
+      <div><span>Fase 2 · a partir de fevereiro</span><b>Proposta na 1.ª semana de fevereiro</b><p>Apresentada com os números reais do teste. Valores sempre + IVA.</p></div>
     </div>
   </div>
 </section>
@@ -282,7 +280,7 @@ HTML = f'''<!doctype html>
     <div class="row"><a class="btn btn-dark" href="{WA}" target="_blank" rel="noopener">Combinar por WhatsApp</a><a class="btn btn-line" href="tel:+351912988971">Ligar +351 912 988 971</a><a class="btn btn-line" href="mailto:freireneto@me.com">freireneto@me.com</a></div>
     <p class="sub">Fala diretamente com o Freire Neto. Resposta no próprio dia.</p>
     <p class="on"><i></i>Freire Neto · Motores e Ação · Usina Vídeos</p>
-    <p class="note" style="color:#4A3A10">Não prometemos vendas nem resultados: o relatório mostra os números reais do mês. O conteúdo pago é identificado como tal. Fotografias dos modelos: Volkswagen/Divulgação. Dados dos canais da EMAC consultados a 16 de dezembro de 2026.</p></div>
+    <p class="note" style="color:#4A3A10">Não prometemos vendas nem resultados: o relatório mostra os números reais do período de teste. O conteúdo pago é identificado como tal. Fotografias dos modelos: Volkswagen/Divulgação. Dados dos canais da EMAC consultados a 16 de dezembro de 2026.</p></div>
 </section>
 
 <footer><div class="wrap"><a href="/"><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos"></a><span class="ass">Atitude fala mais alto. Freire Neto · Motores e Ação desde 2002</span></div></footer>
