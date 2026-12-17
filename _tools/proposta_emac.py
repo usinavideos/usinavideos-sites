@@ -216,7 +216,7 @@ HTML = f'''<!doctype html>
       <tr><td>Última semana de dezembro</td><td>Test drive no ar, Reel em colaboração, destaque na live SEXTOU e stories «passe no stand»</td></tr>
       <tr><td>Janeiro</td><td>Review 2 (data a combinar), divulgação da oferta de janeiro e lembretes</td></tr>
       <tr><td>Até 31/1</td><td>Medição: visualizações, cliques, contactos e test drives marcados</td></tr>
-      <tr class="hl"><td>1.ª semana de fevereiro</td><td>Relatório para a EMAC e proposta mensal a partir de fevereiro</td></tr></tbody></table></tbody></table>
+      <tr class="hl"><td>1.ª semana de fevereiro</td><td>Relatório para a EMAC e proposta mensal a partir de fevereiro</td></tr></tbody></table>
     <h3 style="margin:56px 0 0;font-size:24px">Como medimos</h3>
     <div class="mede">
       <div><b>Origem de cada visita</b><span>Todos os links levam identificação de origem (UTM).</span></div>
@@ -231,7 +231,7 @@ HTML = f'''<!doctype html>
 
 <section id="fase2" class="dark">
   <div class="wrap"><p class="kick">Fase 2 · a partir de fevereiro, se o teste der resultado</p><h2 class="h2 wide">A EMAC com casa própria no Motores e Ação.</h2>
-    <p class="lead">Uma página da EMAC Volkswagen no site, banners nas notícias de Portugal e conteúdo todos os meses.</p>
+    <p class="lead">Reviews frequentes, test drives e as ofertas em destaque da EMAC, para atrair contactos e novos clientes. Uma página própria no site, banners nas notícias de Portugal e conteúdo pronto para os vossos canais.</p>
     <div class="f2">
       <div>
         <h3>Página EMAC Volkswagen</h3>
@@ -239,7 +239,9 @@ HTML = f'''<!doctype html>
         <h3>Banners nas notícias de Portugal</h3>
         <ul><li>No máximo dois por notícia, com a EMAC na posição do meio</li><li>Versão própria para telemóvel</li><li>Impressões e cliques no relatório mensal</li></ul>
         <h3>Conteúdo todos os meses</h3>
-        <ul><li>Reviews e test drives</li><li>Diretos a partir do stand</li><li>Ofertas de novos, seminovos e usados (EMAC Ocasião)</li></ul>
+        <ul><li>Reviews frequentes dos modelos que a EMAC quer destacar</li><li>Test drives com as ofertas em destaque</li><li>Diretos a partir do stand</li><li>Ofertas de novos, seminovos e usados (EMAC Ocasião), sempre com botão de contacto para gerar leads</li></ul>
+        <h3>O conteúdo também é vosso</h3>
+        <ul><li>Entregamos os vídeos, Reels e fotos para usarem no Instagram, no Facebook, no YouTube e no site da EMAC</li><li>Versões curtas e verticais, prontas a publicar, sempre que for preciso e possível</li><li>Publicações em colaboração, para chegar aos seguidores dos dois lados</li></ul>
         <p style="color:#BDB7B3;max-width:52ch;margin:0">Pode estender-se depois à Škoda, à Audi (BL Motor), à SEAT (BL Sport) e às outras marcas do grupo.</p>
       </div>
       <div>
