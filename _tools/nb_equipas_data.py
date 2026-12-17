@@ -1,11 +1,11 @@
-# data captured from FPB classificações, 14 dez 2026
+# data captured from FPB classificações, 17 dez 2026
 RAW = r'''
 @M|Liga Betclic Masculina|11440|Fase regular
 FC Porto|10|9|1|19
 SL Benfica|10|9|1|19
 Ovarense GAVEX|10|8|2|18
-UD Oliveirense|9|6|3|15
-Queluz | O Nosso Prego|9|6|3|15
+UD Oliveirense|10|7|3|17
+Queluz | O Nosso Prego|10|6|4|16
 SC Braga|10|5|5|15
 Sporting CP|10|5|5|15
 CD Póvoa ESC Online|10|4|6|14
