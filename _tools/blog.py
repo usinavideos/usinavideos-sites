@@ -698,6 +698,37 @@ PUB = {'@type': 'Organization', '@id': BASE + '/#usina', 'name': 'Usina Vídeos'
 AUTHOR = {'@type': 'Person', 'name': 'Freire Neto', 'url': 'https://www.linkedin.com/in/freireneto/'}
 
 
+
+def blog_latest_block(ps, n=3, cordial=False):
+    """Faixa «Novidades no blog» para as capas (atualizada automaticamente a cada build)."""
+    sel = [x for x in ps if (not cordial) or 'class="clb"' in x.get('cta', '')][:n]
+    nav, gold = ('#1B3A6B', '#B8962E') if cordial else ('#141213', '#E5AE29')
+    cards = ''.join(
+        f'<a class="bln" href="/blog/{x["slug"]}/?utm_source={"cordiallevel" if cordial else "usinavideos"}&amp;utm_medium=capa"><img src="{t_img(x["img"])}" alt="" loading="lazy" width="800" height="450">'
+        f'<span>{e(data_pt(x["date"]))}</span><b>{e(x["title"])}</b></a>' for x in sel)
+    return (f'<!--blog-latest--><section class="blx" style="padding:56px 0"><div class="wrap">'
+            f'<style>.blx .blg{{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}}.blx .bln{{display:block;text-decoration:none;color:inherit;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #E7E1D3;border-bottom:4px solid {gold}}}'
+            f'.blx .bln img{{width:100%;height:180px;object-fit:cover;display:block}}.blx .bln span{{display:block;font-size:12px;font-weight:700;color:{gold};margin:12px 14px 0;text-transform:uppercase;letter-spacing:.08em}}'
+            f'.blx .bln b{{display:block;font-size:17px;line-height:1.3;margin:6px 14px 16px;color:{nav}}}@media(max-width:760px){{.blx .blg{{grid-template-columns:1fr}}}}</style>'
+            f'<span style="font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:{gold}">Novidades no blog</span>'
+            f'<h2 style="margin-top:6px;color:{nav}">{"Mercado, crédito e imóveis: o que há de novo" if cordial else "Acabado de publicar"}</h2>'
+            f'<div class="blg">{cards}</div><p style="margin-top:16px"><a href="/blog/" style="font-weight:800;color:{nav}">Ver todos os artigos →</a></p></div></section><!--/blog-latest-->')
+
+
+def update_capas(ps):
+    import re as _re
+    for path, cordial in ((os.path.join(ROOT, 'cordiallevel/index.html'), True), (os.path.join(ROOT, 'index.html'), False)):
+        h = open(path).read()
+        blk = blog_latest_block(ps, 3, cordial)
+        if '<!--blog-latest-->' in h:
+            h = _re.sub(r'<!--blog-latest-->.*?<!--/blog-latest-->', lambda m: blk, h, flags=_re.S)
+        elif cordial:
+            h = h.replace('<section id="destaques" class="feat">', blk + '\n<section id="destaques" class="feat">', 1)
+        else:
+            h = h.replace('<!--clientes-->', blk + '\n<!--clientes-->', 1)
+        open(path, 'w').write(h)
+
+
 def t_img(src):
     t = src.replace('.jpg', '-t.jpg')
     return t if os.path.exists(os.path.join(ROOT, t.lstrip('/'))) else src
@@ -752,6 +783,7 @@ def build():
 ''' + FOOT)
     items = ''.join(f'<item><title>{e(p["title"])}</title><link>{BASE}/blog/{p["slug"]}/</link><guid>{BASE}/blog/{p["slug"]}/</guid><description>{e(p["desc"])}</description></item>' for p in ps)
     open(os.path.join(d, 'feed.xml'), 'w').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Blog Usina Vídeos</title><link>{BASE}/blog/</link><description>Bastidores, comunicação e marketing digital, mercados e cases.</description><language>pt-PT</language>{items}</channel></rss>\n')
+    update_capas(ps)
     print('ok blog', len(ps), 'artigos')
 
 
