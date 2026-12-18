@@ -20,7 +20,8 @@
   var T = {
     pt: ['Usamos cookies para medir as visitas e mostrar anúncios relevantes (Google Analytics e Meta). Só os ativamos com a sua autorização.', 'Aceitar', 'Recusar', 'Saber mais', '/cookies/', 'Preferências de cookies'],
     en: ['We use cookies to measure visits and show relevant ads (Google Analytics and Meta). We only turn them on with your permission.', 'Accept', 'Decline', 'Learn more', '/cookies/#en', 'Cookie preferences'],
-    es: ['Usamos cookies para medir las visitas y mostrar anuncios relevantes (Google Analytics y Meta). Solo las activamos con su permiso.', 'Aceptar', 'Rechazar', 'Más información', '/cookies/#es', 'Preferencias de cookies']
+    es: ['Usamos cookies para medir las visitas y mostrar anuncios relevantes (Google Analytics y Meta). Solo las activamos con su permiso.', 'Aceptar', 'Rechazar', 'Más información', '/cookies/#es', 'Preferencias de cookies'],
+    fr: ['Nous utilisons des cookies pour mesurer les visites et afficher des publicités pertinentes (Google Analytics et Meta). Nous ne les activons qu’avec votre accord.', 'Accepter', 'Refuser', 'En savoir plus', '/cookies/', 'Préférences de cookies']
   };
   T = T[L] || T.pt;
 
