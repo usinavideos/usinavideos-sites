@@ -146,6 +146,14 @@ if SO_PT:
     TR = {'en': {}, 'es': {}}
 
 
+def cordial_bloco():
+    """Destaques, serviços e diferenciais da Cordial Level (os mesmos do blog)."""
+    import blog
+    css = '.cdx{margin-top:30px;padding:24px;border:1px solid #E4DCC8;border-radius:18px;background:#FBF8F1}.cdk{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#9A7B22}.cdx h2{margin-top:10px!important}.cdg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}.cdc{display:block;text-decoration:none;color:#0F2438;background:#fff;border-radius:14px;overflow:hidden;border:1px solid #EEE6D3}.cdc img{width:100%!important;height:190px!important;max-height:190px!important;object-fit:cover;display:block;margin:0!important;border-radius:0!important}.cdc span{display:block;font-size:12px;font-weight:700;color:#9A7B22;margin:10px 12px 0}.cdc b{display:block;font-size:16px;line-height:1.3;margin:4px 12px 0}.cdc em{display:block;font-style:normal;font-weight:800;margin:6px 12px 12px;color:#1B3A6B}.cds{margin-top:10px}.cds li{margin:8px 0}.cdm{margin-top:12px!important;font-size:15px!important}@media(max-width:560px){.cdg{grid-template-columns:1fr}}'
+    h = blog.cordial_extra().replace('utm_source=blog', 'utm_source=servicos')
+    return f'<section class="sv"><div class="wrap"><style>{css}.cdx h2{{font-size:clamp(24px,2.6vw,34px)}}</style>{h}</div></section>'
+
+
 def path(slug, lang='pt'):
     """Endereço de uma página de serviço na língua pedida (None se não houver tradução)."""
     if lang == 'pt':
@@ -303,6 +311,7 @@ def page(p, css):
   <div class="ex">{ex}</div></div></section>
 {tst_sec}
 <section class="sv alt faq"><div class="wrap"><h2>{U['faq']}</h2>{faq}</div></section>
+{cordial_bloco() if p.get('cordial') else ''}
 <section class="cta-end"><div class="wrap"><h2>{e(p['cta_h2'])}</h2>
   <p>{e(p['cta_p'])}</p>
   <div class="acts"><a class="btn btn-dark" href="{wam}">{U['falar']}</a><a class="btn btn-line" href="{CAL}">{U['marcar']}</a><a class="btn btn-line" href="tel:+351912988971">{U['ligar']} {TEL}</a></div></div></section>
@@ -321,6 +330,8 @@ def page(p, css):
 
 
 RESUMO = {
+    'videomaker-imobiliario-porto': 'Videomakers especializados em imóveis: vídeo-reportagem, Reels com o consultor e fotografia, em 72 horas.',
+    'drone-imobiliario-porto': 'Fotografia e vídeo aéreo de imóveis, terrenos e condomínios, no Grande Porto e no Norte.',
     'video-fotografia-imoveis-porto': 'Fotografia, vídeo, drone e página própria para cada imóvel.',
     'pagina-especial-imovel': 'Uma página só para o seu imóvel, com vídeo, mapa e os seus contactos.',
     'video-stands-concessionarios': 'Reviews, ofertas, diretos e podcast no stand, com o Motores e Ação.',
