@@ -488,6 +488,8 @@ FICHA_14DEZ = ('<h2>Os outros resultados</h2><div class="grid2">'
     + '</tbody></table></div><p class="src">Fonte: fichas de jogo da FPB (pontos, ressaltos, assistências e valorização). '
       'Os jogos Boa Viagem × CD Póvoa, Maia Basket × SC Braga (F), BC Valença × UAA Aroso e CDJ Régio × CD Aves ainda não têm estatísticas individuais no site da FPB.</p>\n')
 
+FICHA_ANT1920 = '<h2>Classificação (8 primeiros)</h2><div style="overflow-x:auto"><table class="box"><thead><tr><th>#</th><th>Equipa</th><th>J</th><th style="white-space:nowrap">V-D</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>UAA Aroso / Empizinhos</td><td>11</td><td>11-0</td><td><b>22</b></td></tr><tr><td>2</td><td>BC Valença</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr><td>3</td><td>NCR Valongo</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr style=\\"font-weight:700\\"><td>4</td><td>CDJ Régio</td><td>11</td><td>8-3</td><td><b>19</b></td></tr><tr style=\\"font-weight:700\\"><td>5</td><td>Maia Basket B</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>6</td><td>CAAS Padaria Ribeiro</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>7</td><td>Monção BC</td><td>10</td><td>7-3</td><td><b>17</b></td></tr><tr><td>8</td><td>GDB Leça</td><td>11</td><td>6-5</td><td><b>17</b></td></tr></tbody></table></div><p class="src">Classificação FPB consultada a 19 dez. 2026, antes dos jogos do fim de semana. Vitória vale 2 pontos e derrota 1. Fonte: fpb.pt.</p>\n'
+
 NOTICIAS = [dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
@@ -521,6 +523,31 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
+), dict(
+    slug='antevisao-maia-basket-b-cdj-regio',
+    data='2026-12-19', data_txt='19 dez. 2026',
+    etiqueta='2.ª Divisão Masculina · Série A · Antevisão',
+    titulo='Antevisão: CDJ Régio visita o Maia Basket B no domingo, num duelo do topo da tabela',
+    resumo='O CDJ Régio joga no domingo, 20 de dezembro, às 20:30, no Pavilhão Municipal Nortecoope, com o Maia Basket B. É o 4.º contra o 5.º na tabela da FPB.',
+    lead=('O CDJ Régio joga no domingo, 20 de dezembro, às 20:30, no Pavilhão Municipal Nortecoope, na Maia, com o Maia Basket B. '
+          'Na classificação da FPB, o Régio é 4.º, com 8 vitórias e 3 derrotas, e o Maia Basket B é 5.º, com 7-4: é um jogo entre equipas separadas por um ponto.'),
+    corpo=[
+        ('Como chega o Régio', [
+            ('No último jogo, a 12 de dezembro, o CDJ Régio venceu o CD Aves por 70-56, em Vila do Conde. Diego Sousa marcou 18 pontos, Diogo Mendes 14 e Afonso Gonçalves 10. '
+             'Diogo Mendes aparece em 1.º na valorização no Top 5 de estatísticas da FPB.', D_RA + '24')]),
+        ('Os outros jogos da jornada', [
+            'No sábado, o UAA Aroso / Empizinhos, 1.º e ainda sem derrotas (11-0), recebe a ACR Vigorosa às 20:30; o CD Aves recebe o BC Valença, 2.º, às 21:00; '
+            'o Monção BC recebe o CAAS Padaria Ribeiro às 21:15; e o GDB Leça recebe o NCR Valongo, 3.º, às 21:30.',
+            'No domingo às 15:00 joga-se o Mirandela BC × Bolacesto. O SC Muya × BC Limiense foi adiado.']),
+        ('O Régio em casa em janeiro', [
+            'Depois da pausa de Natal, o CDJ Régio tem dois jogos seguidos no Pavilhão de Desportos de Vila do Conde, ambos às 21:00: '
+            'recebe o Monção BC a 9 de janeiro e o CAAS Padaria Ribeiro a 16 de janeiro.',
+            'O CB Viana (2.ª Divisão Feminina) também está em pausa e volta a 9 de janeiro, às 21:00, em Braga, com o GDAS Basket, no Pavilhão da Escola André Soares. '
+            'A 16 de janeiro, às 21:00, recebe o Club 5Basket no Pavilhão Municipal de Santa Maria Maior, em Viana do Castelo.']),
+    ],
+    proximo=('O seu clube joga em casa e quer o jogo filmado, com fotografia e resumo no próprio fim de semana? Fale com o Norte Basket pelo WhatsApp +351 912 988 971 ou para freireneto@me.com. '
+             'Horários e classificação da FPB, a 19 de dezembro, sujeitos a alteração.'),
+    fotos=GAL_RA[:4], ficha=FICHA_ANT1920,
 ), dict(
     slug='agenda-fim-de-semana-18-20-dezembro',
     data='2026-12-17', data_txt='17 dez. 2026',
