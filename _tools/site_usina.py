@@ -507,7 +507,7 @@ def page(lang):
 <section id="siga" style="padding-bottom:0"><div class="wrap">{social_banner('usina', lang)}</div></section>
 <footer><div class="wrap" style="display:block;margin-bottom:28px">{mea_banner(lang, 'usinavideos')}</div><div class="wrap">
   <a href="/{t['path']}" aria-label="Usina Vídeos · página inicial"><img src="/img/logo/usina-horizontal-claro.svg" alt="Usina Vídeos" width="1367" height="298"></a>
-  <span>© Usina Vídeos · {e(t['foot'])} · <a href="https://www.facebook.com/profile.php?id=61596609981238" target="_blank" rel="noopener">Facebook</a></span>
+  <span>© Usina Vídeos · {e(t['foot'])} · <a href="https://www.facebook.com/usinavideos.pt" target="_blank" rel="noopener">Facebook</a></span>
 </div></footer>
 <a class="fab" href="{wa}" target="_blank" rel="noopener" aria-label="{e(t['fab'])}">{WA_SVG}</a>
 </body>

@@ -20,7 +20,7 @@ e, SITE, TEL, CAL, wa, ROOT = sv.e, sv.SITE, sv.TEL, sv.CAL, sv.wa, sv.ROOT
 MAIL = 'freireneto@me.com'
 WA_GERAL = wa('Olá Freire, gostaria de pedir um orçamento à Usina Vídeos.')
 CIDADES = ('Porto', 'Matosinhos', 'Maia', 'Vila do Conde', 'Póvoa de Varzim', 'Vila Nova de Gaia')
-SAME_AS = ['https://www.instagram.com/usina.videos', 'https://www.facebook.com/profile.php?id=61596609981238',
+SAME_AS = ['https://www.instagram.com/usina.videos', 'https://www.facebook.com/usinavideos.pt',
            'https://www.youtube.com/@DicasdoFreire/', 'https://motoreseacao.com', 'https://www.youtube.com/@motoreseacao']
 
 EXTRA2 = """
@@ -206,7 +206,7 @@ def contacto_page():
   <li>Onde vai usar os conteúdos (portais, redes, site, anúncios).</li>
 </ul></div></section>
 <section class="sv"><div class="wrap"><h2>Redes</h2><ul class="rel">
-  <li><a href="https://www.instagram.com/usina.videos/">Instagram @usina.videos</a></li><li><a href="https://www.facebook.com/profile.php?id=61596609981238">Facebook</a></li>
+  <li><a href="https://www.instagram.com/usina.videos/">Instagram @usina.videos</a></li><li><a href="https://www.facebook.com/usinavideos.pt">Facebook</a></li>
   <li><a href="https://www.youtube.com/@DicasdoFreire/">YouTube Dicas do Freire</a></li><li><a href="/perguntas-frequentes/">Perguntas frequentes</a></li>
 </ul></div></section>'''
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -265,7 +265,7 @@ def contacto_i18n(lang):
 <p style="font-size:15px;color:var(--cinza);margin:10px 0 0">{e(t['map_s'])}</p></div></section>
 <section class="sv alt"><div class="wrap"><h2>{e(t['h_orc'])}</h2><ul class="chk">{''.join(f'<li>{e(x)}</li>' for x in t['orc'])}</ul></div></section>
 <section class="sv"><div class="wrap"><h2>{e(t['h_red'])}</h2><ul class="rel">
-  <li><a href="https://www.instagram.com/usina.videos/">Instagram @usina.videos</a></li><li><a href="https://www.facebook.com/profile.php?id=61596609981238">Facebook</a></li>
+  <li><a href="https://www.instagram.com/usina.videos/">Instagram @usina.videos</a></li><li><a href="https://www.facebook.com/usinavideos.pt">Facebook</a></li>
   <li><a href="https://www.youtube.com/@DicasdoFreire/">YouTube</a></li><li><a href="{U['svc_path']}">{e(t['svc'])}</a></li></ul></div></section>'''
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'ContactPage', 'url': url, 'name': t['title'], 'inLanguage': U['lang'], 'about': {'@id': SITE + '/#usina'}}, org_ld(),
