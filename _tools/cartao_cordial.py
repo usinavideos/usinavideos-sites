@@ -16,7 +16,7 @@ CONSULTORES = [
          ig='franciscodemedeirosconsultor', c21=None),
     dict(slug='casemiro', nome='Casemiro Ramos', primeiro='Casemiro', apelido='Ramos',
          foto='cordiallevel/img/casemiro.jpg', tel='+351935101667', tel_txt='935 101 667',
-         email='cramos@century21.pt', ligar=False,
+         email='cramos@century21.pt', ligar=True,
          ig=None, c21='https://www.century21.pt/consultores/cramos'),
 ]
 
