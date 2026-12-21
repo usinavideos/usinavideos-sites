@@ -1,142 +1,142 @@
-# data captured from FPB classificações, 17 dez 2026
+# data captured from FPB classificações, 21 dez 2026
 RAW = r'''
 @M|Liga Betclic Masculina|11440|Fase regular
-FC Porto|10|9|1|19
-SL Benfica|10|9|1|19
-Ovarense GAVEX|10|8|2|18
-UD Oliveirense|10|7|3|17
-Queluz | O Nosso Prego|10|6|4|16
-SC Braga|10|5|5|15
-Sporting CP|10|5|5|15
-CD Póvoa ESC Online|10|4|6|14
-Vitória SC|10|3|7|13
-CAB Madeira|10|3|7|13
-Portimonense SC|10|1|9|11
-Esgueira Aveiro OLI|10|0|10|10
+FC Porto|11|10|1|21
+SL Benfica|11|10|1|21
+Ovarense GAVEX|11|9|2|20
+UD Oliveirense|11|7|4|18
+Sporting CP|11|6|5|17
+SC Braga|11|6|5|17
+Queluz | O Nosso Prego|11|6|5|17
+CD Póvoa ESC Online|11|4|7|15
+Vitória SC|11|4|7|15
+CAB Madeira|11|3|8|14
+Portimonense SC|11|1|10|12
+Esgueira Aveiro OLI|11|0|11|11
 @M|Proliga|11441|Fase regular
-Sangalhos DC / CRB|11|9|2|20
-Galitos Barreiro ACEDE|11|8|3|19
-Galitos HELIFLEX|11|8|3|19
-AD Galomar|11|8|3|19
-BSA-GALP|11|8|3|19
-SC Lusitânia|10|7|3|17
-Clube Basket Queluz|11|6|5|17
-Maia Basket|11|6|5|17
-Sampaense INSPECENTRO|11|5|6|16
-Basquete Barcelos SANCAR|11|5|6|16
-ILLIABUM CLUBE/MARGRES|11|5|6|16
-SC Vasco da Gama|10|4|6|14
-FC Barreirense|11|3|8|14
-Ginásio ANTRIX|11|3|8|14
-Académica Efapel|11|1|10|12
-SL Benfica B|11|1|10|12
+Sangalhos DC / CRB|12|10|2|22
+Galitos Barreiro ACEDE|12|9|3|21
+AD Galomar|12|9|3|21
+BSA-GALP|12|9|3|21
+Galitos HELIFLEX|12|8|4|20
+SC Lusitânia|11|8|3|19
+Clube Basket Queluz|12|6|6|18
+Maia Basket|12|6|6|18
+ILLIABUM CLUBE/MARGRES|12|6|6|18
+Basquete Barcelos SANCAR|12|5|7|17
+Sampaense INSPECENTRO|12|5|7|17
+FC Barreirense|12|4|8|16
+Ginásio ANTRIX|12|4|8|16
+SC Vasco da Gama|11|4|7|15
+Académica Efapel|12|1|11|13
+SL Benfica B|12|1|11|13
 @M|CN1 Masculina|11442|Série A
-CBP - TEB|9|8|1|17
-Club 5Basket Gondomar|9|6|3|15
-SC Vasco da Gama B|9|5|4|14
-GDAS Basket / Forte Store|9|5|4|14
-Guifões SC|8|5|3|13
-CB Viana NORTALUGA|9|3|6|12
-FAC - Crédito Agrícola|9|3|6|12
-AJCOD|8|0|8|8
+CBP - TEB|10|9|1|19
+Club 5Basket Gondomar|10|7|3|17
+GDAS Basket / Forte Store|10|6|4|16
+SC Vasco da Gama B|10|5|5|15
+Guifões SC|9|5|4|14
+FAC - Crédito Agrícola|10|4|6|14
+CB Viana NORTALUGA|10|3|7|13
+AJCOD|9|0|9|9
 @M|CN1 Masculina|11442|Série B
-SC Beira-Mar|9|7|2|16
-FC Gaia|9|7|2|16
-Juvemaia Mecprec|9|6|3|15
-Olivais FC|8|6|2|14
-Académico FC|9|5|4|14
-AD Sanjoanense|8|3|5|11
-FIDES|9|1|8|10
-Gafanha Rascunhos Urbano|9|0|9|9
+FC Gaia|10|8|2|18
+SC Beira-Mar|10|7|3|17
+Olivais FC|9|7|2|16
+Juvemaia Mecprec|10|6|4|16
+Académico FC|10|5|5|15
+AD Sanjoanense|9|3|6|12
+FIDES|10|2|8|12
+Gafanha Rascunhos Urbano|10|1|9|11
 @M|2.ª Divisão Masculina|11443|Zona Norte · Série 1
-UAA Aroso / Empizinhos|11|11|0|22
-BC Valença|11|9|2|20
-NCR Valongo/Comida c Amor|11|9|2|20
-CDJ Régio|11|8|3|19
-Maia Basket B|11|7|4|18
-CAAS Padaria Ribeiro|11|7|4|18
-Monção BC|10|7|3|17
-GDB Leça|11|6|5|17
-Mirandela BC / O CERDOURA|11|4|7|15
-CD Aves|10|4|6|14
-Bolacesto / Fullscreen|11|2|9|13
-ACR Vigorosa|11|2|9|13
+UAA Aroso / Empizinhos|12|12|0|24
+BC Valença|12|10|2|22
+NCR Valongo/Comida c Amor|12|9|3|21
+Maia Basket B|12|8|4|20
+CDJ Régio|12|8|4|20
+CAAS Padaria Ribeiro|12|8|4|20
+GDB Leça|12|7|5|19
+Monção BC|11|7|4|18
+Mirandela BC / O CERDOURA|12|5|7|17
+CD Aves|11|4|7|15
+Bolacesto / Fullscreen|12|2|10|14
+ACR Vigorosa|12|2|10|14
 SC Muya|11|0|11|11
 BC Limiense|11|0|11|11
 @M|2.ª Divisão Masculina|11443|Zona Norte · Série 2
-Campinho|10|9|1|19
+Campinho|11|10|1|21
+GRIB|11|9|2|20
+Naval|10|9|1|19
 SC Conimbricense|11|8|3|19
-GRIB|10|8|2|18
-Naval|9|8|1|17
-FC Porto B|11|6|5|17
-NDA Pombal|10|6|4|16
-ASSSCC|10|5|5|15
-Esc. Mod. SLBenfica OAZ|9|5|4|14
-ACR Vale Cambra|10|4|6|14
-CD Gumirães|10|4|6|14
-Febres Sport Club|10|2|8|12
-AD Sanjoanense B|10|0|10|10
-Atómicos Farmácia Sanal|10|0|10|10
+FC Porto B|12|7|5|19
+NDA Pombal|11|7|4|18
+CD Gumirães|11|5|6|16
+ASSSCC|11|5|6|16
+Esc. Mod. SLBenfica OAZ|10|5|5|15
+ACR Vale Cambra|11|4|7|15
+Febres Sport Club|11|2|9|13
+AD Sanjoanense B|11|0|11|11
+Atómicos Farmácia Sanal|11|0|11|11
 @F|Liga Betclic Feminina|11445|Fase regular
-CAB Madeira|11|10|1|21
-SL Benfica|11|10|1|21
-Sporting CP|11|9|2|20
-CRC Quinta dos Lombos|11|8|3|19
-Clube União Sportiva|11|6|5|17
-Basquete Barcelos GIL VICENTE|11|5|6|16
-GDESSA Barreiro|11|4|7|15
-CDE Francisco Franco CUF|11|4|7|15
+CAB Madeira|12|11|1|23
+SL Benfica|12|11|1|23
+Sporting CP|12|9|3|21
+CRC Quinta dos Lombos|12|9|3|21
+Clube União Sportiva|12|6|6|18
+Basquete Barcelos GIL VICENTE|12|5|7|17
+CDE Francisco Franco CUF|12|5|7|17
+GDESSA Barreiro|12|4|8|16
+GDRAR REMAX Évora|12|4|8|16
 Esgueira Aveiro ECOVALOR|11|4|7|15
-Sanjoanense HELIOTEXTIL|11|3|8|14
-GDRAR REMAX Évora|11|3|8|14
+Sanjoanense HELIOTEXTIL|12|3|9|15
 SC Coimbrões|11|0|11|11
 @F|1.ª Divisão Feminina|11446|Zona Norte
-CLIP Teams|10|10|0|20
-SC Braga|10|9|1|19
-CPN ANTARTE|10|7|3|17
-Maia Basket|10|6|4|16
-Galitos FFONSECA|10|6|4|16
-CD Póvoa|10|4|6|14
-Gafanha Reis & Ana|9|3|6|12
-Boa Viagem Angra Açores|9|2|7|11
-SC Coimbrões B|10|1|9|11
-Académico FC|10|1|9|11
+CLIP Teams|11|10|1|21
+SC Braga|11|10|1|21
+CPN ANTARTE|11|8|3|19
+Maia Basket|11|7|4|18
+Galitos FFONSECA|11|7|4|18
+CD Póvoa|11|4|7|15
+Gafanha Reis & Ana|10|3|7|13
+Académico FC|11|2|9|13
+Boa Viagem Angra Açores|10|2|8|12
+SC Coimbrões B|11|1|10|12
 @F|2.ª Divisão Feminina|11447|Série 1
 Club 5Basket JBL M&PUB|9|9|0|18
 CB Viana TINTAS BRICOR|9|8|1|17
 BC Limiense|9|7|2|16
+Vitória SC|9|6|3|15
 GD Bolacesto|9|5|4|14
 CPN B ANTARTE|9|5|4|14
 Club Sport Marítimo/CAB|9|5|4|14
-Vitória SC|8|5|3|13
-CDE Francisco Franco B|8|3|5|11
-SC Maria da Fonte|8|3|5|11
+CDE Francisco Franco B|9|4|5|13
+SC Maria da Fonte|9|3|6|12
+SC Braga B|9|1|8|10
 ATC|9|1|8|10
-SC Braga B|8|1|7|9
 GDAS Basket|9|0|9|9
 @F|2.ª Divisão Feminina|11447|Série 2
 Juvemaia ACDC|8|8|0|16
 Guifões SC|8|7|1|15
 AAUTAD|9|6|3|15
-CLIP Teams B|7|5|2|12
+CLIP Teams B|8|6|2|14
 Maia Basket B|7|5|2|12
 NCR Valongo / VALETEL|8|4|4|12
 UAA Aroso / Sporvap Audi|8|3|5|11
+Macedo Academy|10|0|10|10
 GDBL/Pousadinha Paradela|7|2|5|9
 CTM Vila Pouca Aguiar|7|2|5|9
 AC Astromil|8|1|7|9
-Macedo Academy|9|0|9|9
 @F|2.ª Divisão Feminina|11447|Série 3
+AFM|8|8|0|16
 Galitos QVIAGEM B|8|7|1|15
 SC Vasco da Gama|8|7|1|15
-AFM|7|7|0|14
 AD Sanjoanense B|8|5|3|13
 GRIB|9|4|5|13
 Sangalhos DC - ABTF BETÃO|8|4|4|12
 GiCA|9|3|6|12
 UD Oliveirense|8|3|5|11
+Ovarense INTERNUTRI|8|2|6|10
 Beira-Mar / Trevo Imobili|8|2|6|10
-Ovarense INTERNUTRI|7|2|5|9
 CBP|8|0|8|8
 '''
 # equipas do Norte e de Aveiro (identificação por localidade conhecida do clube)
