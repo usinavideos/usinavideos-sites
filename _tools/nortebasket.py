@@ -379,6 +379,21 @@ RA_1212 = dict(titulo='2.ª Divisão Masculina · 1.ª fase, Série A · 11.ª j
                jogos=[('CDJ Régio', 70, 'CD Aves', 56)])
 
 D_RA = '/nortebasket/img/fotos/regio-aves-20261212/'
+D_TP = '/nortebasket/img/fotos/torneio-pequenino-2026/'
+GAL_TP = [(D_TP + '11', 'Os atletas do CDJ Régio reunidos no fim do Torneio de Pequenino 2026'),
+    (D_TP + '02', 'Vencedores do Skills Challenge do torneio, com os treinadores do CDJ Régio'),
+    (D_TP + '00', 'Equipa do CDJ Régio reunida com o treinador durante um desconto de tempo'),
+    (D_TP + '12', 'Lance de um dos jogos do torneio, no Pavilhão de Mindelo'),
+    (D_TP + '13', 'Atleta do Esgueira em contra-ataque'),
+    (D_TP + '03', 'A equipa do Guifões SC'),
+    (D_TP + '04', 'A equipa do Esgueira'),
+    (D_TP + '05', 'A equipa do BC Limiense'),
+    (D_TP + '06', 'A equipa da ADS'),
+    (D_TP + '07', 'A equipa do CPN'),
+    (D_TP + '08', 'A equipa do Académico FC'),
+    (D_TP + '09', 'A equipa do SC Braga'),
+    (D_TP + '10', 'A equipa do Desportivo de Leça')]
+
 GAL_RA = [(D_RA + '10', 'Diogo Mendes (21) conduz o ataque do CDJ Régio, com Afonso Gonçalves (6) em primeiro plano'),
     (D_RA + '29', 'Rodrigo Almeida (5) sobe para contestar o lançamento de Afonso Pinto (5), do CD Aves'),
     (D_RA + '24', 'Bandeja do CDJ Régio em contra-ataque'),
@@ -523,6 +538,24 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
+), dict(
+    slug='torneio-de-pequenino-2026-cdj-regio',
+    data='2026-12-21', data_txt='21 dez. 2026',
+    etiqueta='Formação · Torneio',
+    titulo='Torneio de Pequenino 2026 junta mais de 140 atletas no Pavilhão de Mindelo',
+    resumo='O CDJ Régio organizou o Torneio de Pequenino 2026: dois dias de minibasquete no Pavilhão de Mindelo, com 10 equipas e mais de 140 atletas.',
+    lead=('O Pavilhão de Mindelo encheu-se de minibasquete com o Torneio de Pequenino 2026, organizado pelo Clube Desportivo José Régio. '
+          'Foram dois dias de jogos, com 10 equipas inscritas e mais de 140 atletas.'),
+    corpo=[
+        ('Uma festa da formação', [
+            'Mais do que os resultados, o torneio foi pensado para os mais novos jogarem, aprenderem e conviverem. '
+            'Ao longo dos dois dias houve jogos disputados, bons momentos em campo e novas amizades.',
+            'Para o CDJ Régio, iniciativas como esta servem para fazer crescer a modalidade e passar aos atletas os valores do desporto: espírito de equipa, respeito e entreajuda.',
+            'O clube agradeceu às equipas participantes, atletas, treinadores, famílias, voluntários e parceiros que tornaram o torneio possível.']),
+    ],
+    proximo=('O seu clube organiza um torneio de formação e quer fotografia ou vídeo do evento? Fale com o Norte Basket pelo WhatsApp +351 912 988 971 ou para freireneto@me.com. '
+             'Informação e foto: assessoria do CDJ Régio.'),
+    fotos=GAL_TP, credito='Laura Maia / CDJ Régio',
 ), dict(
     slug='antevisao-maia-basket-b-cdj-regio',
     data='2026-12-19', data_txt='19 dez. 2026',
@@ -1482,7 +1515,7 @@ def noticia(n):
         u = k if str(k).startswith('/') else f'/cdjregio/img/taca-naval-{k}'; a = caps.get(u, '') or dict(n.get('fotos') or []).get(u, '')
         return (f'<p>{e(txt)}</p><figure class="inl" data-lb-group><a href="{u}.jpg" data-lb data-cap="{e(a)}">'
                 f'<img src="{u}.jpg" alt="{e(a)}" loading="lazy" width="1800" height="1200"></a>'
-                f'<figcaption>{e(a)} · Foto: Freire Neto / Usina Vídeos</figcaption></figure>')
+                f'<figcaption>{e(a)} · Foto: {n.get("credito", "Freire Neto / Usina Vídeos")}</figcaption></figure>')
     corpo = ''.join(f'<h2>{e(t)}</h2>' + ''.join(par(p) for p in ps) for t, ps in n['corpo'])
     body = f"""{nav('../../', 'Notícias')}
 <main>
@@ -1491,7 +1524,7 @@ def noticia(n):
 <span class="tag">{e(n['etiqueta'])}</span>
 <h1>{e(n['titulo'])}</h1>
 <p class="by"><span>Por <b>Freire Neto</b></span><time datetime="{n['data']}">{e(n['data_txt'])}</time></p>
-{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: Freire Neto / Usina Vídeos</figcaption></figure>') if n.get('fotos') else ''}
+{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: {n.get("credito", "Freire Neto / Usina Vídeos")}</figcaption></figure>') if n.get('fotos') else ''}
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 {('<div class="res">' + board(n['resultados']) + '</div>') if n.get('resultados') else ''}
@@ -1500,7 +1533,7 @@ def noticia(n):
 {(f'<h2>O jogo em vídeo</h2><video class="reel" controls playsinline preload="none" poster="{n["reel"]}.jpg" width="720" height="1280"><source src="{n["reel"]}.mp4" type="video/mp4"></video>') if n.get('reel') else ''}
 {('<h2>Os lances</h2><div class="lances">' + ''.join(f'<figure><video controls playsinline preload="none" poster="{u}.jpg" width="720" height="1280"><source src="{u}.mp4" type="video/mp4"></video><figcaption>{e(t)} · Vídeo: Usina Vídeos</figcaption></figure>' for u, t in n['lances']) + '</div>') if n.get('lances') else ''}
 {('<h2>Estatísticas do jogo</h2>' + boxscore(n['box'])) if n.get('box') else ''}
-{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + (f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>' if n.get('galeria') else '<p class="src">Fotos: © Freire Neto / Usina Vídeos</p>')) if n.get('fotos') else ''}
+{('<h2>Galeria do jogo</h2>' + galeria_html(n['fotos']) + (f'<p class="src">Fotos: Freire Neto / Usina Vídeos · <a class="lk" href="../../galerias/{n["galeria"]}/">Ver as {len(galeria_completa())} fotos do jogo</a></p>' if n.get('galeria') else '<p class="src">Fotos: © Freire Neto / Usina Vídeos</p>')) if len(n.get('fotos') or []) > 1 else ''}
 {('<h2>Nas redes</h2>' + ''.join(f'<blockquote class="instagram-media" data-instgrm-permalink="{u}" data-instgrm-version="14" style="max-width:540px;width:100%;margin:16px auto"><a href="{u}">Ver no Instagram: {e(t)}</a></blockquote>' for u, t in n['insta']) + '<script async src="https://www.instagram.com/embed.js"></script>') if n.get('insta') else ''}
 <h2>O que vem a seguir</h2><p>{e(n['proximo'])}</p>
 {partilha(n['titulo'], url)}
@@ -1528,7 +1561,10 @@ def galeria_completa():
 
 GALERIAS = [dict(slug='cdjregio-naval-taca-2026', titulo='CD José Régio 64–69 Naval · Taça de Portugal',
                  data='2026-11-29', data_txt='29 nov. 2026', local='Pavilhão de Desportos de Vila do Conde',
-                 noticia='taca-cdjregio-naval', fotos=None)]
+                 noticia='taca-cdjregio-naval', fotos=None),
+             dict(slug='torneio-de-pequenino-2026', titulo='Torneio de Pequenino 2026 · CDJ Régio',
+                 data='2026-12-21', data_txt='dez. 2026', local='Pavilhão de Mindelo',
+                 noticia='torneio-de-pequenino-2026-cdj-regio', fotos=GAL_TP, credito='Laura Maia / CDJ Régio', voltar='Ler a notícia do torneio')]
 
 SITES = [('https://usinavideos.pt/?utm_source=nortebasket&utm_medium=sites&utm_campaign=rede', '/img/logo/usina-simbolo-512.png', 'Usina Vídeos',
           'A produtora por trás do Norte Basket: vídeo, fotografia, drone, diretos e redes sociais.', 'Ver usinavideos.pt'),
@@ -1584,14 +1620,14 @@ def galeria_pag(g):
     ld = {"@context": "https://schema.org", "@type": "ImageGallery", "name": g['titulo'], "url": url, "datePublished": g['data'],
           "inLanguage": "pt-PT", "author": {"@type": "Person", "name": "Freire Neto"}, "publisher": ORG,
           "image": [{"@type": "ImageObject", "contentUrl": "https://usinavideos.pt" + u + ".jpg", "caption": a,
-                     "creditText": "Freire Neto / Usina Vídeos", "creator": {"@type": "Person", "name": "Freire Neto"}, "copyrightHolder": {"@type": "Organization", "name": "Usina Vídeos"}} for u, a in fotos]}
+                     "creditText": g.get('credito', "Freire Neto / Usina Vídeos")} for u, a in fotos]}
     extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
     body = f"""{nav('../../', 'Coberturas')}
 <main><article class="art"><div class="wrap">
-<a class="back" href="../../noticias/{g['noticia']}/">Ler a crónica do jogo</a><br>
+<a class="back" href="../../noticias/{g['noticia']}/">{e(g.get('voltar', 'Ler a crónica do jogo'))}</a><br>
 <span class="tag">Galeria · {len(fotos)} fotos</span>
 <h1>{e(g['titulo'])}</h1>
-<p class="by"><span>Fotos: <b>Freire Neto / Usina Vídeos</b></span><time datetime="{g['data']}">{e(g['data_txt'])} · {e(g['local'])}</time></p>
+<p class="by"><span>Fotos: <b>{e(g.get('credito', 'Freire Neto / Usina Vídeos'))}</b></span><time datetime="{g['data']}">{e(g['data_txt'])} · {e(g['local'])}</time></p>
 <p class="lead">Toque numa foto para a ver em grande e passe para a seguinte com as setas ou com o dedo.</p>
 {galeria_html(fotos, 'galx all')}
 {partilha(g['titulo'], url)}
@@ -1600,7 +1636,7 @@ def galeria_pag(g):
 <div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
 </div></article></main>
 {rede()}"""
-    return head(g['titulo'] + ' · Galeria · Norte Basket', f'{len(fotos)} fotos de {g["titulo"]}, no {g["local"]}. Fotos: Freire Neto / Usina Vídeos.', url, extra,
+    return head(g['titulo'] + ' · Galeria · Norte Basket', f'{len(fotos)} fotos de {g["titulo"]}, no {g["local"]}. Fotos: {g.get("credito", "Freire Neto / Usina Vídeos")}.', url, extra,
                 img="https://usinavideos.pt" + fotos[0][0] + ".jpg") + body + footer()
 
 
@@ -1609,7 +1645,7 @@ LBJS = """<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-la
 <button class="lb-n" type="button" aria-label="Foto seguinte">›</button><span class="lb-c"></span></div>
 <div class="prog" aria-hidden="true"></div>
 <script>(function(){var lb=document.getElementById('lb');if(!lb)return;var im=lb.querySelector('img'),fc=lb.querySelector('figcaption'),ct=lb.querySelector('.lb-c'),items=[],i=0,last;
-function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: Freire Neto / Usina Vídeos';ct.textContent=(i+1)+' / '+items.length;
+function show(k){i=(k+items.length)%items.length;var a=items[i];im.src=a.getAttribute('href');im.alt=a.dataset.cap||'';fc.textContent=(a.dataset.cap||'')+' · Foto: '+(a.dataset.cred||'Freire Neto / Usina Vídeos');ct.textContent=(i+1)+' / '+items.length;
 var n=items[(i+1)%items.length];if(n){var p=new Image();p.src=n.getAttribute('href');}if(window.gtag)gtag('event','galeria_foto',{foto:a.getAttribute('href')});}
 function open(g,k){items=[].slice.call(g.querySelectorAll('a[data-lb]'));last=document.activeElement;lb.hidden=false;document.body.style.overflow='hidden';show(k);lb.querySelector('.lb-x').focus();}
 function close(){lb.hidden=true;document.body.style.overflow='';im.removeAttribute('src');if(last)last.focus();}
@@ -1621,6 +1657,58 @@ var x0=null;lb.addEventListener('touchstart',function(ev){x0=ev.touches[0].clien
 document.querySelectorAll('.cp').forEach(function(b){b.addEventListener('click',function(){try{navigator.clipboard.writeText(b.dataset.url);b.textContent='Link copiado';}catch(e){}});});
 var pr=document.querySelector('.prog'),art=document.querySelector('.art');if(pr&&art){window.addEventListener('scroll',function(){var r=art.getBoundingClientRect(),h=r.height-innerHeight;pr.style.transform='scaleX('+Math.max(0,Math.min(1,-r.top/(h>0?h:1)))+')';},{passive:true});}
 })();</script>"""
+
+
+CLS_2M_A = [('UAA Aroso / Empizinhos', 12, 12, 0, 24), ('BC Valença', 12, 10, 2, 22), ('NCR Valongo', 12, 9, 3, 21),
+            ('Maia Basket B', 12, 8, 4, 20), ('CDJ Régio', 12, 8, 4, 20), ('CAAS Padaria Ribeiro', 12, 8, 4, 20),
+            ('GDB Leça', 12, 7, 5, 19), ('Monção BC', 11, 7, 4, 18), ('Mirandela BC / O Cerdoura', 12, 5, 7, 17),
+            ('CD Aves', 11, 4, 7, 15), ('Bolacesto / Fullscreen', 12, 2, 10, 14), ('ACR Vigorosa', 12, 2, 10, 14),
+            ('SC Muya', 11, 0, 11, 11), ('BC Limiense', 11, 0, 11, 11)]
+REGIO_JOGOS = [('Sex., 9 jan. 2027 · 21:00', 'CDJ Régio × Monção BC', 'Pavilhão de Desportos de Vila do Conde'),
+               ('Sex., 16 jan. 2027 · 21:00', 'CDJ Régio × CAAS Padaria Ribeiro', 'Pavilhão de Desportos de Vila do Conde')]
+
+
+def clube_regio():
+    url = f'{BASE}clubes/cdj-regio/'
+    nts = [n for n in sorted(NOTICIAS, key=lambda x: x['data'], reverse=True) if 'Régio' in n['titulo'] + n['resumo'] or 'regio' in n['slug']]
+    cards = ''.join(f'<a class="rel" href="../../noticias/{n["slug"]}/"><span class="tag">{e(n["etiqueta"])}</span><b>{e(n["titulo"])}</b>'
+                    f'<span class="mut">{e(n["data_txt"])}</span></a>' for n in nts)
+    gals = ''.join(f'<a class="rel" href="../../galerias/{g["slug"]}/"><span class="tag">Galeria</span><b>{e(g["titulo"])}</b>'
+                   f'<span class="mut">{e(g["data_txt"])} · {e(g["local"])}</span></a>' for g in GALERIAS)
+    jogos = ''.join(f'<tr><td>{e(d)}</td><td><b>{e(j)}</b></td><td>{e(l)}</td></tr>' for d, j, l in REGIO_JOGOS)
+    cls = ''.join(f'<tr{" style=\"font-weight:700\"" if t == "CDJ Régio" else ""}><td>{i}</td><td>{e(t)}</td><td>{j}</td><td>{v}</td><td>{d}</td><td><b>{p}</b></td></tr>'
+                  for i, (t, j, v, d, p) in enumerate(CLS_2M_A, 1))
+    ld = {"@context": "https://schema.org", "@type": "SportsTeam", "name": "CDJ Régio", "alternateName": "Clube Desportivo José Régio",
+          "sport": "Basketball", "url": url, "location": {"@type": "Place", "name": "Pavilhão de Desportos de Vila do Conde"},
+          "memberOf": {"@type": "SportsOrganization", "name": "Federação Portuguesa de Basquetebol"}}
+    extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+    body = f"""{nav('../../', 'Clubes')}
+<main><article class="art"><div class="wrap">
+<a class="back" href="../../">Norte Basket</a><br>
+<span class="tag">Clube · Vila do Conde</span>
+<h1>CDJ Régio: notícias, jogos, classificação e galerias</h1>
+<p class="lead">Tudo o que o Norte Basket publica sobre o Clube Desportivo José Régio, de Vila do Conde: a equipa sénior na 2.ª Divisão Masculina, a formação e os torneios do clube.</p>
+<figure class="capa"><img src="{GAL_TP[0][0]}.jpg" alt="{e(GAL_TP[0][1])}" width="1600" height="1066"><figcaption>{e(GAL_TP[0][1])} · Foto: Laura Maia / CDJ Régio</figcaption></figure>
+<h2>Próximos jogos</h2>
+<div style="overflow-x:auto"><table class="box"><thead><tr><th>Data</th><th>Jogo</th><th>Local</th></tr></thead><tbody>{jogos}</tbody></table></div>
+<p class="src">2.ª Divisão Masculina · Série A. Fonte: calendário da FPB, a 21 dez. 2026.</p>
+<h2>Classificação · 2.ª Divisão Masculina, Série A</h2>
+<div style="overflow-x:auto"><table class="box"><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>{cls}</tbody></table></div>
+<p class="src">Classificação FPB a 21 dez. 2026. Vitória vale 2 pontos e derrota 1.</p>
+<h2>Notícias do CDJ Régio</h2>
+<div class="rels">{cards}</div>
+<h2>Galerias</h2>
+<div class="rels">{gals}</div>
+<h2>Cobertura jogo a jogo</h2>
+<p>A Usina Vídeos acompanha o CDJ Régio em casa, com fotografia, vídeo e resumos. <a class="lk" href="/cdjregio/">Ver a cobertura do CDJ Régio em usinavideos.pt/cdjregio</a>.</p>
+{partilha('CDJ Régio no Norte Basket', url)}
+<div class="cta"><h2>O seu clube quer uma página assim?</h2>
+<p class="mut">Notícias, galerias, resultados e vídeo de cada jogo, feitos pela Usina Vídeos.</p>
+<div><a class="btn p" href="{wa('uma página do meu clube no Norte Basket')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+</div></article></main>
+{rede()}"""
+    return head('CDJ Régio · Notícias, jogos e galerias · Norte Basket', 'Notícias, próximos jogos, classificação e galerias do CDJ Régio, de Vila do Conde, no Norte Basket.', url, extra,
+                img="https://usinavideos.pt" + GAL_TP[0][0] + ".jpg") + body + footer()
 
 
 def equipas_pag():
@@ -1766,18 +1854,23 @@ def main():
     w('index.html', home())
     for n in NOTICIAS:
         os.makedirs(os.path.join(OUT, 'noticias', n['slug']), exist_ok=True)
-        w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n))
+        w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n) if not n.get('credito') else noticia(n).replace('data-lb data-cap', 'data-lb data-cred="' + n['credito'] + '" data-cap').replace('<p class="src">Fotos: © Freire Neto / Usina Vídeos</p>', '<p class="src">Fotos: ' + n['credito'] + '</p>').replace('<h2>Galeria do jogo</h2>', '<h2>Galeria</h2>'))
     os.makedirs(os.path.join(OUT, 'atletas'), exist_ok=True)
     w(os.path.join('atletas', 'index.html'), atletas_index())
     for a in ATLETAS:
         os.makedirs(os.path.join(OUT, 'atletas', a['slug']), exist_ok=True)
         w(os.path.join('atletas', a['slug'], 'index.html'), atleta_pag(a))
+    os.makedirs(os.path.join(OUT, 'clubes', 'cdj-regio'), exist_ok=True)
+    w(os.path.join('clubes', 'cdj-regio', 'index.html'), clube_regio())
     os.makedirs(os.path.join(OUT, 'equipas'), exist_ok=True)
     w(os.path.join('equipas', 'index.html'), equipas_pag())
     for g in GALERIAS:
         g['fotos'] = g['fotos'] or galeria_completa()
         os.makedirs(os.path.join(OUT, 'galerias', g['slug']), exist_ok=True)
-        w(os.path.join('galerias', g['slug'], 'index.html'), galeria_pag(g))
+        h = galeria_pag(g)
+        if g.get('credito'):
+            h = h.replace('data-lb data-cap', 'data-lb data-cred="' + g['credito'] + '" data-cap')
+        w(os.path.join('galerias', g['slug'], 'index.html'), h)
     og = svg('<rect width="1200" height="630" fill="#081629"></rect><g transform="translate(330,20) scale(0.92)">' + escudo('og') + '</g>', '0 0 1200 630', 1200, 630)
     w(os.path.join('img', 'og.svg'), og)
     os.system(f"rsvg-convert '{os.path.join(OUT, 'img', 'og.svg')}' -o '{os.path.join(OUT, 'img', 'og.png')}' && rm '{os.path.join(OUT, 'img', 'og.svg')}'")
