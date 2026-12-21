@@ -69,7 +69,8 @@ def page(c):
     B.append(f'<a class="bt" href="/cordiallevel/cartao/{c["slug"]}/{c["slug"]}.vcf" download><i>👤</i><span>Guardar contacto<small>Adicionar aos contactos do telemóvel</small></span></a>')
     B.append(f'<a class="bt" href="mailto:{c["email"]}"><i>✉️</i><span>E-mail<small>{c["email"]}</small></span></a>')
     im = ''.join(f'<a class="im" href="{h}{u}"><img src="{s}" alt="{t}" loading="lazy"><div><b>{t}</b><span>{l}</span><em>{p}</em></div></a>' for h, s, t, l, p in IMOVEIS)
-    S = [f'<a class="bt" href="/cordiallevel/avaliacao/{u}"><i>🏠</i><span>Quanto vale a sua casa?<small>Avaliação gratuita e sem compromisso</small></span></a>',
+    S = [f'<a class="bt" href="/blog/uzu-vender-a-casa-e-continuar-a-viver-nela/{u}"><i>🏡</i><span>Venda a sua casa e continue a viver nela<small>Usufruto, em parceria com a UZU</small></span></a>',
+         f'<a class="bt" href="/cordiallevel/avaliacao/{u}"><i>🏠</i><span>Quanto vale a sua casa?<small>Avaliação gratuita e sem compromisso</small></span></a>',
          f'<a class="bt" href="https://www.century21.pt/credito-habitacao"><i>🔑</i><span>Crédito habitação<small>A CENTURY 21 apoia na intermediação de crédito</small></span></a>',
          f'<a class="bt" href="/cordiallevel/{u}"><i>📁</i><span>Site Cordial Level<small>usinavideos.pt/cordiallevel · todos os imóveis</small></span></a>']
     R = []
