@@ -71,14 +71,15 @@ def page(c):
     im = ''.join(f'<a class="im" href="{h}{u}"><img src="{s}" alt="{t}" loading="lazy"><div><b>{t}</b><span>{l}</span><em>{p}</em></div></a>' for h, s, t, l, p in IMOVEIS)
     S = [f'<a class="bt" href="/cordiallevel/avaliacao/{u}"><i>🏠</i><span>Quanto vale a sua casa?<small>Avaliação gratuita e sem compromisso</small></span></a>',
          f'<a class="bt" href="https://www.century21.pt/credito-habitacao"><i>🔑</i><span>Crédito habitação<small>A CENTURY 21 apoia na intermediação de crédito</small></span></a>',
-         f'<a class="bt" href="/cordiallevel/{u}"><i>📁</i><span>Todos os imóveis<small>Carteira Cordial Level</small></span></a>']
+         f'<a class="bt" href="/cordiallevel/{u}"><i>📁</i><span>Site Cordial Level<small>usinavideos.pt/cordiallevel · todos os imóveis</small></span></a>']
     R = []
     if c['ig']:
         R.append(f'<a class="bt" href="https://instagram.com/{c["ig"]}"><i>📸</i><span>Instagram<small>@{c["ig"]}</small></span></a>')
     if c['c21']:
         R.append(f'<a class="bt" href="{c["c21"]}"><i>🔎</i><span>Perfil CENTURY 21<small>century21.pt/consultores/cramos</small></span></a>')
     R.append('<a class="bt" href="https://instagram.com/cordiallevel"><i>📸</i><span>Cordial Level no Instagram<small>@cordiallevel</small></span></a>')
-    R.append('<a class="bt" href="https://www.youtube.com/@CordialLevelPT"><i>▶️</i><span>Panorama Imobiliário<small>YouTube @CordialLevelPT</small></span></a>')
+    R.append('<a class="bt" href="https://www.facebook.com/cordiallevel"><i>👍</i><span>Cordial Level no Facebook<small>facebook.com/cordiallevel</small></span></a>')
+    R.append('<a class="bt" href="https://www.youtube.com/@CordialLevelPT"><i>▶️</i><span>Cordial Level no YouTube<small>Panorama Imobiliário · @CordialLevelPT</small></span></a>')
     desc = f"{c['nome']}, Consultor da Cordial Level | CENTURY 21 Arquitectos. Comprar, vender ou arrendar casa no Grande Porto. WhatsApp, contacto e imóveis em destaque."
     return f'''<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{c["nome"]} · Consultor · Cordial Level</title><meta name="description" content="{desc}"><meta name="robots" content="noindex">
