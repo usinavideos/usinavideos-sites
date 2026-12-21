@@ -500,6 +500,47 @@ FICHA_14DEZ = ('<h2>Os outros resultados</h2><div class="grid2">'
 FICHA_ANT1920 = '<h2>Classificação (8 primeiros)</h2><div style="overflow-x:auto"><table class="box"><thead><tr><th>#</th><th>Equipa</th><th>J</th><th style="white-space:nowrap">V-D</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>UAA Aroso / Empizinhos</td><td>11</td><td>11-0</td><td><b>22</b></td></tr><tr><td>2</td><td>BC Valença</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr><td>3</td><td>NCR Valongo</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr style=\\"font-weight:700\\"><td>4</td><td>CDJ Régio</td><td>11</td><td>8-3</td><td><b>19</b></td></tr><tr style=\\"font-weight:700\\"><td>5</td><td>Maia Basket B</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>6</td><td>CAAS Padaria Ribeiro</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>7</td><td>Monção BC</td><td>10</td><td>7-3</td><td><b>17</b></td></tr><tr><td>8</td><td>GDB Leça</td><td>11</td><td>6-5</td><td><b>17</b></td></tr></tbody></table></div><p class="src">Classificação FPB consultada a 19 dez. 2026, antes dos jogos do fim de semana. Vitória vale 2 pontos e derrota 1. Fonte: fpb.pt.</p>\n'
 
 NOTICIAS = [dict(
+    slug='first-step-morning-sessions-academico',
+    data='2026-12-21', data_txt='21 dez. 2026',
+    etiqueta='Formação · Treino de férias',
+    titulo='First Step arranca as Morning Sessions no Académico FC, com nova edição de 28 a 30 de dezembro',
+    resumo='A First Step Basketball Training começou esta segunda-feira as Morning Sessions no Académico FC, no Porto: três manhãs de trabalho técnico para atletas dos 12 aos 18 anos.',
+    lead=('A First Step Basketball Training começou esta segunda-feira, 21 de dezembro, as Morning Sessions no Académico FC, no Porto. '
+          'São três manhãs, até quarta-feira, das 10h00 às 12h00, de trabalho técnico para atletas dos 12 aos 18 anos, coordenadas pelo skill trainer André Silva.'),
+    corpo=[
+        ('Três manhãs de técnica individual', [
+            'O programa desta primeira edição passa pela coordenação olho-mão, o toque e o finger roll, o footwork, os ritmos e amplitudes, as finalizações com contacto '
+            'e o 1c1 com leitura e tomada de decisão.',
+            'Com André Silva, coordenador da First Step, trabalham os treinadores Inês Quintal e Guilherme Nixon, do Académico FC, e João Baldaque, do Guifões SC. '
+            'Os treinos decorrem nos pavilhões A e B do clube, e as famílias podem assistir na bancada.']),
+        ('Nova edição de 28 a 30 de dezembro', [
+            'A First Step volta ao Académico FC a 28, 29 e 30 de dezembro, também das 10h00 às 12h00. '
+            'O foco passa para o lançamento a partir do drible, a construção do side step e do step back, as receções e lançamento, os arranques, o passo zero e o 1c1.',
+            'As vagas são limitadas a 20 atletas, dos 12 aos 18 anos, e o pack de três dias custa 75€. '
+            'As inscrições fazem-se pelo formulário na bio do Instagram da First Step (@firststep_bball) ou pelo WhatsApp do André Silva, +351 915 490 357.']),
+    ],
+    proximo=('Fotos: Usina Vídeos, no primeiro dia das Morning Sessions. A sua escola de basquetebol ou o seu clube organiza treinos ou campos de férias? '
+             'O Norte Basket faz a fotografia e o vídeo: fale com o Freire pelo WhatsApp +351 912 988 971 ou para freireneto@me.com.'),
+    fotos=GAL_FS, credito='Usina Vídeos',
+), dict(
+    slug='torneio-de-pequenino-2026-cdj-regio',
+    data='2026-12-21', data_txt='21 dez. 2026',
+    etiqueta='Formação · Torneio',
+    titulo='Torneio de Pequenino 2026 junta mais de 140 atletas no Pavilhão de Mindelo',
+    resumo='O CDJ Régio organizou o Torneio de Pequenino 2026: dois dias de minibasquete no Pavilhão de Mindelo, com 10 equipas e mais de 140 atletas.',
+    lead=('O Pavilhão de Mindelo recebeu o Torneio de Pequenino 2026, organizado pelo Clube Desportivo José Régio. '
+          'Segundo o clube, foram dois dias de jogos, com 10 equipas inscritas e mais de 140 atletas.'),
+    corpo=[
+        ('Uma festa da formação', [
+            'Mais do que os resultados, o torneio foi pensado para os mais novos jogarem, aprenderem e conviverem. '
+            'Ao longo dos dois dias houve jogos disputados, bons momentos em campo e novas amizades.',
+            'Para o CDJ Régio, iniciativas como esta servem para fazer crescer a modalidade e passar aos atletas os valores do desporto: espírito de equipa, respeito e entreajuda.',
+            'O clube agradeceu às equipas participantes, atletas, treinadores, famílias, voluntários e parceiros que tornaram o torneio possível.']),
+    ],
+    proximo=('Texto com base na informação enviada pelo CDJ Régio. Fotos: Laura Maia / CDJ Régio, cedidas pelo clube ao Norte Basket. '
+             'O Norte Basket não fez a cobertura deste torneio.'),
+    fotos=GAL_TP, credito='Laura Maia / CDJ Régio',
+), dict(
     slug='resultados-fim-de-semana-19-21-dezembro',
     data='2026-12-21', data_txt='21 dez. 2026',
     etiqueta='Resultados · fim de semana 19 a 21 dez.',
@@ -565,47 +606,6 @@ NOTICIAS = [dict(
              'O Naval recebe a ASSSCC também na terça, 1, às 17:00, na Figueira da Foz, visita o Campinho na sexta, 4 (21:45, Albergaria-a-Velha), '
              'e recebe os Atómicos Farmácia Sanal no domingo, 13 (15:00). Estatísticas: ficha oficial do jogo, FPB.'),
     resultados=TACA_29, box=BOX_TACA, fotos=GAL_TACA, galeria='cdjregio-naval-taca-2026', reel='/nortebasket/video/taca-cdjr-naval', lances=[('/nortebasket/video/taca-cdjr-naval-lance1', 'Mendes e Pikachu on fire: o ataque do CD José Régio'), ('/nortebasket/video/taca-cdjr-naval-lance2', 'Luta no garrafão entre o CD José Régio e o Naval')],
-), dict(
-    slug='first-step-morning-sessions-academico',
-    data='2026-12-21', data_txt='21 dez. 2026',
-    etiqueta='Formação · Treino de férias',
-    titulo='First Step arranca as Morning Sessions no Académico FC, com nova edição de 28 a 30 de dezembro',
-    resumo='A First Step Basketball Training começou esta segunda-feira as Morning Sessions no Académico FC, no Porto: três manhãs de trabalho técnico para atletas dos 12 aos 18 anos.',
-    lead=('A First Step Basketball Training começou esta segunda-feira, 21 de dezembro, as Morning Sessions no Académico FC, no Porto. '
-          'São três manhãs, até quarta-feira, das 10h00 às 12h00, de trabalho técnico para atletas dos 12 aos 18 anos, coordenadas pelo skill trainer André Silva.'),
-    corpo=[
-        ('Três manhãs de técnica individual', [
-            'O programa desta primeira edição passa pela coordenação olho-mão, o toque e o finger roll, o footwork, os ritmos e amplitudes, as finalizações com contacto '
-            'e o 1c1 com leitura e tomada de decisão.',
-            'Com André Silva, coordenador da First Step, trabalham os treinadores Inês Quintal e Guilherme Nixon, do Académico FC, e João Baldaque, do Guifões SC. '
-            'Os treinos decorrem nos pavilhões A e B do clube, e as famílias podem assistir na bancada.']),
-        ('Nova edição de 28 a 30 de dezembro', [
-            'A First Step volta ao Académico FC a 28, 29 e 30 de dezembro, também das 10h00 às 12h00. '
-            'O foco passa para o lançamento a partir do drible, a construção do side step e do step back, as receções e lançamento, os arranques, o passo zero e o 1c1.',
-            'As vagas são limitadas a 20 atletas, dos 12 aos 18 anos, e o pack de três dias custa 75€. '
-            'As inscrições fazem-se pelo formulário na bio do Instagram da First Step (@firststep_bball) ou pelo WhatsApp do André Silva, +351 915 490 357.']),
-    ],
-    proximo=('Fotos: Usina Vídeos, no primeiro dia das Morning Sessions. A sua escola de basquetebol ou o seu clube organiza treinos ou campos de férias? '
-             'O Norte Basket faz a fotografia e o vídeo: fale com o Freire pelo WhatsApp +351 912 988 971 ou para freireneto@me.com.'),
-    fotos=GAL_FS, credito='Usina Vídeos',
-), dict(
-    slug='torneio-de-pequenino-2026-cdj-regio',
-    data='2026-12-21', data_txt='21 dez. 2026',
-    etiqueta='Formação · Torneio',
-    titulo='Torneio de Pequenino 2026 junta mais de 140 atletas no Pavilhão de Mindelo',
-    resumo='O CDJ Régio organizou o Torneio de Pequenino 2026: dois dias de minibasquete no Pavilhão de Mindelo, com 10 equipas e mais de 140 atletas.',
-    lead=('O Pavilhão de Mindelo recebeu o Torneio de Pequenino 2026, organizado pelo Clube Desportivo José Régio. '
-          'Segundo o clube, foram dois dias de jogos, com 10 equipas inscritas e mais de 140 atletas.'),
-    corpo=[
-        ('Uma festa da formação', [
-            'Mais do que os resultados, o torneio foi pensado para os mais novos jogarem, aprenderem e conviverem. '
-            'Ao longo dos dois dias houve jogos disputados, bons momentos em campo e novas amizades.',
-            'Para o CDJ Régio, iniciativas como esta servem para fazer crescer a modalidade e passar aos atletas os valores do desporto: espírito de equipa, respeito e entreajuda.',
-            'O clube agradeceu às equipas participantes, atletas, treinadores, famílias, voluntários e parceiros que tornaram o torneio possível.']),
-    ],
-    proximo=('Texto com base na informação enviada pelo CDJ Régio. Fotos: Laura Maia / CDJ Régio, cedidas pelo clube ao Norte Basket. '
-             'O Norte Basket não fez a cobertura deste torneio.'),
-    fotos=GAL_TP, credito='Laura Maia / CDJ Régio',
 ), dict(
     slug='antevisao-maia-basket-b-cdj-regio',
     data='2026-12-19', data_txt='19 dez. 2026',
