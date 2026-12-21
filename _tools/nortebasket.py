@@ -506,6 +506,39 @@ FICHA_14DEZ = ('<h2>Os outros resultados</h2><div class="grid2">'
 FICHA_ANT1920 = '<h2>Classificação (8 primeiros)</h2><div style="overflow-x:auto"><table class="box"><thead><tr><th>#</th><th>Equipa</th><th>J</th><th style="white-space:nowrap">V-D</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>UAA Aroso / Empizinhos</td><td>11</td><td>11-0</td><td><b>22</b></td></tr><tr><td>2</td><td>BC Valença</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr><td>3</td><td>NCR Valongo</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr style=\\"font-weight:700\\"><td>4</td><td>CDJ Régio</td><td>11</td><td>8-3</td><td><b>19</b></td></tr><tr style=\\"font-weight:700\\"><td>5</td><td>Maia Basket B</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>6</td><td>CAAS Padaria Ribeiro</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>7</td><td>Monção BC</td><td>10</td><td>7-3</td><td><b>17</b></td></tr><tr><td>8</td><td>GDB Leça</td><td>11</td><td>6-5</td><td><b>17</b></td></tr></tbody></table></div><p class="src">Classificação FPB consultada a 19 dez. 2026, antes dos jogos do fim de semana. Vitória vale 2 pontos e derrota 1. Fonte: fpb.pt.</p>\n'
 
 NOTICIAS = [dict(
+    slug='resultados-fim-de-semana-19-21-dezembro',
+    data='2026-12-21', data_txt='21 dez. 2026',
+    etiqueta='Resultados · fim de semana 19 a 21 dez.',
+    titulo='SC Braga trava o CLIP, FC Porto goleia a Oliveirense e o Régio perde na Maia',
+    resumo='O SC Braga deu ao CLIP a primeira derrota na 1.ª Divisão Feminina, o FC Porto bateu a Oliveirense por 94-60 e o Maia Basket B ganhou ao CDJ Régio por 67-61.',
+    lead=('O SC Braga ganhou ao CLIP Teams por 73-68 na AMCO Arena e tirou-lhe a invencibilidade na 1.ª Divisão Feminina. '
+          'Na Liga Betclic Masculina, o FC Porto bateu a UD Oliveirense por 94-60 no Dragão Arena e, na 2.ª Divisão, o CDJ Régio perdeu na Maia com o Maia Basket B por 67-61.'),
+    corpo=[
+        ('Liga Betclic Masculina', [
+            'O FC Porto venceu a UD Oliveirense por 94-60. A Ovarense bateu o Portimonense por 113-85, o SC Braga ganhou ao CAB Madeira por 94-71 e o Vitória SC venceu o Esgueira por 91-78.',
+            'Em Lisboa, o CD Póvoa ESC Online perdeu com o SL Benfica por 89-71, e o Sporting ganhou ao Queluz por 96-77.']),
+        ('Proliga', [
+            'O Maia Basket perdeu em casa com o Galitos Barreiro por 70-82, o SC Vasco da Gama perdeu no Parque das Camélias com o ILLIABUM por 81-108 '
+            'e o Basquete Barcelos SANCAR perdeu com o BSA por 67-77. O líder Sangalhos ganhou ao SL Benfica B por 80-57.']),
+        ('CN1', [
+            'O FC Gaia ganhou em Aveiro ao SC Beira-Mar por 70-69, num dos jogos mais apertados do fim de semana, e o Guifões perdeu em casa com o CBP–TEB por 84-86.',
+            'O GDAS bateu o CB Viana por 67-55 em Braga, o Club 5Basket Gondomar venceu o SC Vasco da Gama B por 82-71, o FIDES ganhou ao Académico por 102-94, '
+            'a Gafanha bateu a AD Sanjoanense por 83-81 e o Juvemaia perdeu com o Olivais por 52-81.']),
+        ('2.ª Divisão Masculina: o Aroso chega aos 12-0', [
+            'Na Maia, o Maia Basket B ganhou ao CDJ Régio por 67-61. O UAA Aroso / Empizinhos bateu a ACR Vigorosa por 91-59 e continua só com vitórias (12-0). '
+            'O BC Valença ganhou na Vila das Aves ao CD Aves por 75-67, o CAAS Padaria Ribeiro venceu em Monção por 68-65 e o GDB Leça bateu o NCR Valongo por 73-66. '
+            'O Mirandela ganhou ao Bolacesto por 91-69 e, na outra série, o FC Porto B bateu o Febres por 89-54.',
+            'Na classificação da Série A, o Aroso lidera com 24 pontos, à frente do Valença (22) e do NCR Valongo (21). Maia Basket B, CDJ Régio e CAAS somam 20 pontos cada, com 8 vitórias e 4 derrotas.']),
+        ('Nas senhoras', [
+            'Na 1.ª Divisão Feminina, além da vitória do SC Braga sobre o CLIP, o CPN ganhou ao Boa Viagem por 70-56 em Ermesinde e o Maia Basket venceu na Gafanha por 82-54. '
+            'O CD Póvoa perdeu em casa com o Galitos por 67-86 e o Académico bateu o SC Coimbrões B por 54-47.',
+            'Na Liga Betclic Feminina, o Basquete Barcelos Gil Vicente perdeu no Funchal com o CAB Madeira por 87-80 e a Sanjoanense perdeu em casa com o GDRAR Évora por 68-77. '
+            'Na 2.ª Divisão Feminina, o Vitória SC ganhou ao SC Braga B por 71-61 e o CLIP Teams B venceu em Macedo de Cavaleiros por 76-19.']),
+    ],
+    proximo=('Hoje, às 16:30, o Basquete Barcelos joga no Funchal com o CDE Francisco Franco (Liga Betclic Feminina). A 23 de dezembro, às 21:15, há SC Coimbrões × Esgueira. '
+             'Na Liga Betclic Masculina, a 29 de dezembro, jogam FC Porto × Queluz (20:00), SC Braga × Ovarense e CD Póvoa × Esgueira (21:00). '
+             'A 9 de janeiro, às 21:00, o CDJ Régio recebe o Monção BC em Vila do Conde. Fonte: resultados e calendário da FPB.'),
+), dict(
     slug='taca-cdjregio-naval',
     data='2026-11-29', data_txt='29 nov. 2026',
     etiqueta='Taça de Portugal · 3.ª eliminatória',
@@ -544,8 +577,8 @@ NOTICIAS = [dict(
     etiqueta='Formação · Torneio',
     titulo='Torneio de Pequenino 2026 junta mais de 140 atletas no Pavilhão de Mindelo',
     resumo='O CDJ Régio organizou o Torneio de Pequenino 2026: dois dias de minibasquete no Pavilhão de Mindelo, com 10 equipas e mais de 140 atletas.',
-    lead=('O Pavilhão de Mindelo encheu-se de minibasquete com o Torneio de Pequenino 2026, organizado pelo Clube Desportivo José Régio. '
-          'Foram dois dias de jogos, com 10 equipas inscritas e mais de 140 atletas.'),
+    lead=('O Pavilhão de Mindelo recebeu o Torneio de Pequenino 2026, organizado pelo Clube Desportivo José Régio. '
+          'Segundo o clube, foram dois dias de jogos, com 10 equipas inscritas e mais de 140 atletas.'),
     corpo=[
         ('Uma festa da formação', [
             'Mais do que os resultados, o torneio foi pensado para os mais novos jogarem, aprenderem e conviverem. '
@@ -553,8 +586,8 @@ NOTICIAS = [dict(
             'Para o CDJ Régio, iniciativas como esta servem para fazer crescer a modalidade e passar aos atletas os valores do desporto: espírito de equipa, respeito e entreajuda.',
             'O clube agradeceu às equipas participantes, atletas, treinadores, famílias, voluntários e parceiros que tornaram o torneio possível.']),
     ],
-    proximo=('O seu clube organiza um torneio de formação e quer fotografia ou vídeo do evento? Fale com o Norte Basket pelo WhatsApp +351 912 988 971 ou para freireneto@me.com. '
-             'Informação e foto: assessoria do CDJ Régio.'),
+    proximo=('Texto com base na informação enviada pelo CDJ Régio. Fotos: Laura Maia / CDJ Régio, cedidas pelo clube ao Norte Basket. '
+             'O Norte Basket não fez a cobertura deste torneio.'),
     fotos=GAL_TP, credito='Laura Maia / CDJ Régio',
 ), dict(
     slug='antevisao-maia-basket-b-cdj-regio',
@@ -675,7 +708,7 @@ NOTICIAS = [dict(
             'O UAA Aroso venceu em Valença por 89-83 e soma 11 vitórias em 11 jogos na Série 1 da Zona Norte.',
             'O NCR Valongo ganhou em Monção (78-74), o Maia Basket B nos Salesianos ao CAAS (75-67), o GDB Leça em Gaia ao Bolacesto (91-79) e o Mirandela em Ponte de Lima (80-66). '
             'A ACR Vigorosa bateu o SC Muya por 80-60. Na Série 2, o FC Porto B venceu o CD Gumirães por 89-67 e o GRIB ganhou à Escola do Benfica de Oliveira de Azeméis por 76-65.',
-            'A classificação da FPB a 14 de dezembro ainda não inclui o CDJ Régio 70-56 CD Aves: com esse resultado, o Régio soma 9 vitórias em 12 jogos.']),
+            'O CDJ Régio é 4.º na classificação da FPB, com 8 vitórias e 3 derrotas.']),
         ('Nas senhoras: a Póvoa ganha nos Açores e o CLIP chega aos 10-0', [
             'Na 1.ª Divisão Feminina, o CLIP Teams bateu o CPN por 94-62, com 29 pontos e 14 ressaltos de Jaelyn Glenn e 29 pontos e 10 ressaltos de Brylee Glenn; no CPN, Tatum Thompson fez 26 pontos e 10 ressaltos. '
             'O CLIP tem 10 vitórias em 10 jogos e joga no domingo em Braga com o 2.º, o SC Braga (9-1), que ganhou na Maia por 77-72.',
@@ -1614,6 +1647,10 @@ def leia_tambem(atual):
     return f'<section class="lt"><h2>Leia também</h2><div class="rels">{cards}</div></section>'
 
 
+def cta_gal():
+    return ('<div class="cta"><h2>Quer fotos assim do seu jogo?</h2>\n<p class="mut">A Usina Vídeos faz a cobertura completa: fotografia, reel, stories e crónica.</p>\n'
+            f'<div><a class="btn p" href="{wa("a cobertura do meu clube")}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>')
+
 def galeria_pag(g):
     fotos = g['fotos']
     url = f'{BASE}galerias/{g["slug"]}/'
@@ -1631,9 +1668,7 @@ def galeria_pag(g):
 <p class="lead">Toque numa foto para a ver em grande e passe para a seguinte com as setas ou com o dedo.</p>
 {galeria_html(fotos, 'galx all')}
 {partilha(g['titulo'], url)}
-<div class="cta"><h2>Quer fotos assim do seu jogo?</h2>
-<p class="mut">A Usina Vídeos faz a cobertura completa: fotografia, reel, stories e crónica.</p>
-<div><a class="btn p" href="{wa('a cobertura do meu clube')}">{WA_SVG}Falar por WhatsApp</a><p class="apoio">Fala diretamente com o Freire · sem compromisso</p></div></div>
+{'' if g.get('credito') else cta_gal()}
 </div></article></main>
 {rede()}"""
     return head(g['titulo'] + ' · Galeria · Norte Basket', f'{len(fotos)} fotos de {g["titulo"]}, no {g["local"]}. Fotos: {g.get("credito", "Freire Neto / Usina Vídeos")}.', url, extra,
