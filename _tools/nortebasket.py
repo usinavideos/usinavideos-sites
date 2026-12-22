@@ -364,15 +364,6 @@ RA_1212 = dict(titulo='2.ª Divisão Masculina · 1.ª fase, Série A · 11.ª j
                jogos=[('CDJ Régio', 70, 'CD Aves', 56)])
 
 D_RA = '/nortebasket/img/fotos/regio-aves-20261212/'
-D_FS = '/nortebasket/img/fotos/first-step-20261221/'
-GAL_FS = [(D_FS + '01', 'Atletas e equipa técnica no arranque das Morning Sessions da First Step, no Académico FC'),
-    (D_FS + '02', 'André Silva fala com os atletas no círculo central'),
-    (D_FS + '03', 'André Silva corrige a técnica durante um exercício'),
-    (D_FS + '04', 'Finalização junto ao cesto, com o treinador a acompanhar'),
-    (D_FS + '05', 'Demonstração de lançamento pelo coordenador da First Step'),
-    (D_FS + '06', 'Aquecimento com bola no centro do campo'),
-    (D_FS + '07', 'Explicação do exercício antes da repetição'),
-    (D_FS + '08', 'Os atletas ouvem o treinador antes de um novo bloco de trabalho')]
 D_TP = '/nortebasket/img/fotos/torneio-pequenino-2026/'
 GAL_TP = [(D_TP + '11', 'Os atletas do CDJ Régio reunidos no fim do Torneio de Pequenino 2026'),
     (D_TP + '02', 'Vencedores do Skills Challenge do torneio, com os treinadores do CDJ Régio'),
@@ -499,30 +490,9 @@ FICHA_14DEZ = ('<h2>Os outros resultados</h2><div class="grid2">'
 
 FICHA_ANT1920 = '<h2>Classificação (8 primeiros)</h2><div style="overflow-x:auto"><table class="box"><thead><tr><th>#</th><th>Equipa</th><th>J</th><th style="white-space:nowrap">V-D</th><th>Pts</th></tr></thead><tbody><tr><td>1</td><td>UAA Aroso / Empizinhos</td><td>11</td><td>11-0</td><td><b>22</b></td></tr><tr><td>2</td><td>BC Valença</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr><td>3</td><td>NCR Valongo</td><td>11</td><td>9-2</td><td><b>20</b></td></tr><tr style=\\"font-weight:700\\"><td>4</td><td>CDJ Régio</td><td>11</td><td>8-3</td><td><b>19</b></td></tr><tr style=\\"font-weight:700\\"><td>5</td><td>Maia Basket B</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>6</td><td>CAAS Padaria Ribeiro</td><td>11</td><td>7-4</td><td><b>18</b></td></tr><tr><td>7</td><td>Monção BC</td><td>10</td><td>7-3</td><td><b>17</b></td></tr><tr><td>8</td><td>GDB Leça</td><td>11</td><td>6-5</td><td><b>17</b></td></tr></tbody></table></div><p class="src">Classificação FPB consultada a 19 dez. 2026, antes dos jogos do fim de semana. Vitória vale 2 pontos e derrota 1. Fonte: fpb.pt.</p>\n'
 
+# First Step (21/12): retirado a 22/12 a pedido do Freire (alguns pais não autorizam a divulgação). Não voltar a publicar fotos de atletas.
+
 NOTICIAS = [dict(
-    slug='first-step-morning-sessions-academico',
-    data='2026-12-21', data_txt='21 dez. 2026',
-    etiqueta='Formação · Treino de férias',
-    titulo='First Step arranca as Morning Sessions no Académico FC, com nova edição de 28 a 30 de dezembro',
-    resumo='A First Step Basketball Training começou esta segunda-feira as Morning Sessions no Académico FC, no Porto: três manhãs de trabalho técnico para atletas dos 12 aos 18 anos.',
-    lead=('A First Step Basketball Training começou esta segunda-feira, 21 de dezembro, as Morning Sessions no Académico FC, no Porto. '
-          'São três manhãs, até quarta-feira, das 10h00 às 12h00, de trabalho técnico para atletas dos 12 aos 18 anos, coordenadas pelo skill trainer André Silva.'),
-    corpo=[
-        ('Três manhãs de técnica individual', [
-            'O programa desta primeira edição passa pela coordenação olho-mão, o toque e o finger roll, o footwork, os ritmos e amplitudes, as finalizações com contacto '
-            'e o 1c1 com leitura e tomada de decisão.',
-            'Com André Silva, coordenador da First Step, trabalham os treinadores Inês Quintal e Guilherme Nixon, do Académico FC, e João Baldaque, do Guifões SC. '
-            'Os treinos decorrem nos pavilhões A e B do clube, e as famílias podem assistir na bancada.']),
-        ('Nova edição de 28 a 30 de dezembro', [
-            'A First Step volta ao Académico FC a 28, 29 e 30 de dezembro, também das 10h00 às 12h00. '
-            'O foco passa para o lançamento a partir do drible, a construção do side step e do step back, as receções e lançamento, os arranques, o passo zero e o 1c1.',
-            'As vagas são limitadas a 20 atletas, dos 12 aos 18 anos, e o pack de três dias custa 75€. '
-            'As inscrições fazem-se pelo formulário na bio do Instagram da First Step (@firststep_bball) ou pelo WhatsApp do André Silva, +351 915 490 357.']),
-    ],
-    proximo=('Fotos: Usina Vídeos, no primeiro dia das Morning Sessions. A sua escola de basquetebol ou o seu clube organiza treinos ou campos de férias? '
-             'O Norte Basket faz a fotografia e o vídeo: fale com o Freire pelo WhatsApp +351 912 988 971 ou para freireneto@me.com.'),
-    fotos=GAL_FS, credito='Usina Vídeos',
-), dict(
     slug='torneio-de-pequenino-2026-cdj-regio',
     data='2026-12-21', data_txt='21 dez. 2026',
     etiqueta='Formação · Torneio',
@@ -1612,9 +1582,6 @@ def galeria_completa():
 GALERIAS = [dict(slug='cdjregio-naval-taca-2026', titulo='CD José Régio 64–69 Naval · Taça de Portugal',
                  data='2026-11-29', data_txt='29 nov. 2026', local='Pavilhão de Desportos de Vila do Conde',
                  noticia='taca-cdjregio-naval', fotos=None),
-             dict(slug='first-step-morning-sessions-2026', titulo='First Step · Morning Sessions no Académico FC',
-                 data='2026-12-21', data_txt='21 dez. 2026', local='Académico FC, Porto',
-                 noticia='first-step-morning-sessions-academico', fotos=GAL_FS, credito='Usina Vídeos', voltar='Ler a notícia'),
              dict(slug='torneio-de-pequenino-2026', titulo='Torneio de Pequenino 2026 · CDJ Régio',
                  data='2026-12-21', data_txt='dez. 2026', local='Pavilhão de Mindelo',
                  noticia='torneio-de-pequenino-2026-cdj-regio', fotos=GAL_TP, credito='Laura Maia / CDJ Régio', voltar='Ler a notícia do torneio')]
