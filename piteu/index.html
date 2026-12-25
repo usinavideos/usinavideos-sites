@@ -11,12 +11,13 @@
 <link rel="icon" href="flor.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/chango-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="piteu.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Bakery", "@id": "https://usinavideos.pt/piteu/#piteu", "name": "Pitéu Doceria", "url": "https://usinavideos.pt/piteu/", "telephone": "+351911897906", "image": "https://usinavideos.pt/piteu/img/calda-poster.jpg", "address": {"@type": "PostalAddress", "addressLocality": "Montijo", "addressCountry": "PT"}, "sameAs": ["https://www.instagram.com/piteu_doceria"]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Como faço uma encomenda?", "acceptedAnswer": {"@type": "Answer", "text": "Pelo formulário desta página ou por mensagem no WhatsApp, para o 911 897 906. Diga-nos os sabores, a quantidade e o dia, e confirmamos na resposta."}}, {"@type": "Question", "name": "Quanto custa?", "acceptedAnswer": {"@type": "Answer", "text": "Um potinho custa 3 € e dois ficam por 5 €. A flor sozinha custa 2 € e a calda quente 1 €."}}, {"@type": "Question", "name": "Que sabores há?", "acceptedAnswer": {"@type": "Answer", "text": "Flores de chocolate, coco, cenoura, baunilha e laranja. Caldas quentes de brigadeiro, doce de leite e leite em pó. Toppings de gotas de chocolate, bolacha, marshmallow e speculoos."}}, {"@type": "Question", "name": "Como posso pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Por MB Way, para o 911 897 906."}}, {"@type": "Question", "name": "Onde fica a Pitéu?", "acceptedAnswer": {"@type": "Answer", "text": "No Montijo. Trabalhamos por encomenda."}}]}]}</script>
 <style>
 .c{max-width:1040px;margin:0 auto;padding:0 24px}
 section{padding:64px 0}
 h2{font-size:clamp(28px,4vw,40px);color:var(--verm)}
 .topo{padding:32px 0 64px}
-.topo .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;margin-top:40px}
+.topo .g{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;margin-top:16px}
 .topo .marca{align-items:flex-start;flex-direction:row;gap:12px;align-items:center;text-align:left}
 .topo .marca img{width:52px;height:52px}
 .topo .marca b{font-size:34px}
@@ -70,6 +71,18 @@ button.bt{border:0;cursor:pointer;font-family:inherit}
 .fa img{display:block;width:100%;height:auto}
 .fa div{padding:24px 28px 28px}
 .fa h2{color:var(--verm-esc);margin-bottom:16px}
+.barra{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:2px solid var(--rosa)}
+.barra .c{display:flex;align-items:center;gap:20px;padding-top:8px;padding-bottom:8px}
+.barra .marca{flex-direction:row;gap:10px;align-items:center;text-decoration:none}
+.barra .marca img{width:40px;height:40px}
+.barra .marca b{font-size:26px}
+.barra .marca i{font-size:16px;margin:6px 0 0 -4px;color:var(--choc)}
+.barra .nav{margin:0 0 0 auto;flex-wrap:nowrap;gap:18px}
+.barra .bt{min-height:44px;padding:6px 20px;font-size:15px;flex:none}
+section,header{scroll-margin-top:72px}
+.faq{max-width:760px}
+.faq h3{font-family:Nunito,system-ui,sans-serif;font-weight:800;font-size:19px;line-height:1.35;color:var(--choc);margin-top:28px}
+.faq h3+p{margin-top:6px}
 .nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-weight:800;font-size:15px}
 .nav a{color:var(--choc);padding:10px 0}
 .enc{background:var(--rosa)}
@@ -109,7 +122,10 @@ section{padding:48px 0}
 .duas{grid-template-columns:minmax(0,1fr);gap:48px}
 .fim .bt{width:100%}
 .ped{grid-template-columns:minmax(0,1fr);padding:20px}
-.gal{gap:8px}
+.barra .nav{display:none}
+.barra .bt{margin-left:auto}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
+.gal img{flex:0 0 74%;width:74%;scroll-snap-align:start}
 .ig{grid-template-columns:minmax(0,1fr);gap:24px}
 .igc iframe{height:480px}
 .posts,.cont{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -131,10 +147,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <body>
 <div class="xz"></div>
 
-<header class="topo">
+<div class="barra"><div class="c">
+<a class="marca" href="#topo"><img src="flor.svg" alt=""><b>Pitéu</b><i>doceria</i></a>
+<nav class="nav" aria-label="Secções"><a href="#menu">Menu</a><a href="#encomendar">Encomendar</a><a href="#galeria">Galeria</a><a href="#blog">Blog</a><a href="#perguntas">Perguntas</a><a href="#contactos">Contactos</a></nav>
+<a class="bt" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda">Encomendar</a>
+</div></div>
+
+<header class="topo" id="topo">
 <div class="c">
-<div class="marca"><img src="flor.svg" alt=""><b>Pitéu</b><i>doceria</i></div>
-<nav class="nav" aria-label="Secções"><a href="#menu">Menu</a><a href="#encomendar">Encomendar</a><a href="#galeria">Galeria</a><a href="#blog">Blog</a><a href="#instagram">Instagram</a><a href="#opinioes">Opiniões</a><a href="#contactos">Contactos</a></nav>
 <div class="g">
 <div>
 <h1>Sobremesa quentinha, feita na hora</h1>
@@ -143,7 +163,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="apoio">Encomendas e dúvidas pelo 911&nbsp;897&nbsp;906 · pagamento por MB&nbsp;Way</p>
 </div>
 <div class="prato">
-<video id="vt" muted loop playsinline preload="none" poster="img/calda-poster.jpg" aria-label="Calda de chocolate a cair sobre a flor de bolo"><source src="img/calda.mp4" type="video/mp4"></video>
+<video id="vt" muted loop playsinline preload="none" poster="img/calda-poster.jpg" aria-label="Calda a cair sobre duas flores de bolo de chocolate"><source src="img/calda.mp4" type="video/mp4"></video>
 <div class="selo"><span>2 potinhos</span><b>5&nbsp;€</b></div>
 </div>
 </div>
@@ -266,6 +286,20 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="vazio">As primeiras opiniões aparecem aqui.</div>
 <a class="bt b2" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20deixar%20a%20minha%20opini%C3%A3o%20sobre%20a%20Pit%C3%A9u%3A%20">Deixar a minha opinião</a>
 <p class="apoio">Abre o WhatsApp. Também pode comentar no Instagram.</p>
+</div>
+</section>
+
+<section id="perguntas">
+<div class="c">
+<h2>Perguntas frequentes</h2>
+<div class="faq">
+<h3>Como faço uma encomenda?</h3><p>Pelo formulário desta página ou por mensagem no WhatsApp, para o 911 897 906. Diga-nos os sabores, a quantidade e o dia, e confirmamos na resposta.</p>
+<h3>Quanto custa?</h3><p>Um potinho custa 3 € e dois ficam por 5 €. A flor sozinha custa 2 € e a calda quente 1 €.</p>
+<h3>Que sabores há?</h3><p>Flores de chocolate, coco, cenoura, baunilha e laranja. Caldas quentes de brigadeiro, doce de leite e leite em pó. Toppings de gotas de chocolate, bolacha, marshmallow e speculoos.</p>
+<h3>Como posso pagar?</h3><p>Por MB Way, para o 911 897 906.</p>
+<h3>Onde fica a Pitéu?</h3><p>No Montijo. Trabalhamos por encomenda.</p>
+<!-- TODO(conteúdo): confirmar com a Pitéu a antecedência mínima, se há entrega e em que zonas -->
+</div>
 </div>
 </section>
 
