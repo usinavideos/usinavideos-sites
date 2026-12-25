@@ -47,6 +47,17 @@ h1{font-size:clamp(34px,4.6vw,50px);color:var(--verm)}
 .fim .bt:hover{background:#fff}
 .fim .apoio a{color:var(--creme)}
 .fim :focus-visible{outline-color:var(--creme)}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-6px;margin-right:8px}
+.prato video,.prato>img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.passos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;margin:8px 0 4px}
+.fam{display:block;width:100%;height:auto;border-radius:16px;margin-top:20px}
+.posts img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:16px;margin-bottom:12px}
+.posts a{color:inherit;text-decoration:none}
+.posts a:hover h3{text-decoration:underline}
+.ig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.igc{border:2px dashed var(--choc);border-radius:16px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
+.igc iframe{width:100%;max-width:540px;height:560px;border:0;border-radius:12px;background:#fff}
+button.bt{border:0;cursor:pointer;font-family:inherit}
 .nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-weight:800;font-size:15px}
 .nav a{color:var(--choc);padding:10px 0}
 .enc{background:var(--rosa)}
@@ -62,7 +73,7 @@ h1{font-size:clamp(34px,4.6vw,50px);color:var(--verm)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .gal div,.vazio{border:2px dashed var(--choc);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;font-weight:800}
 .gal div{aspect-ratio:1}
-.gal img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:12px}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
 .posts h3{font-size:20px;color:var(--choc);margin-bottom:8px}
 .posts small{font-weight:800;color:var(--verm-esc)}
@@ -86,7 +97,9 @@ section{padding:48px 0}
 .duas{grid-template-columns:minmax(0,1fr);gap:48px}
 .fim .bt{width:100%}
 .ped{grid-template-columns:minmax(0,1fr);padding:20px}
-.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal{gap:8px}
+.ig{grid-template-columns:minmax(0,1fr);gap:24px}
+.igc iframe{height:480px}
 .posts,.cont{grid-template-columns:minmax(0,1fr);gap:24px}
 .azul .bt{width:100%}
 }
@@ -109,7 +122,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="topo">
 <div class="c">
 <div class="marca"><img src="flor.svg" alt=""><b>Pitéu</b><i>doceria</i></div>
-<nav class="nav" aria-label="Secções"><a href="#menu">Menu</a><a href="#encomendar">Encomendar</a><a href="#galeria">Galeria</a><a href="#blog">Blog</a><a href="#opinioes">Opiniões</a><a href="#contactos">Contactos</a></nav>
+<nav class="nav" aria-label="Secções"><a href="#menu">Menu</a><a href="#encomendar">Encomendar</a><a href="#galeria">Galeria</a><a href="#blog">Blog</a><a href="#instagram">Instagram</a><a href="#opinioes">Opiniões</a><a href="#contactos">Contactos</a></nav>
 <div class="g">
 <div>
 <h1>Sobremesa quentinha, feita na hora</h1>
@@ -118,12 +131,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="apoio">Encomendas e dúvidas pelo 911&nbsp;897&nbsp;906 · pagamento por MB&nbsp;Way</p>
 </div>
 <div class="prato">
-<svg viewBox="0 0 220 200" role="img" aria-label="Três flores de bolo: chocolate, cenoura e chocolate">
-<defs><g id="f"><circle cx="24" cy="0" r="17"/><circle cx="12" cy="20.8" r="17"/><circle cx="-12" cy="20.8" r="17"/><circle cx="-24" cy="0" r="17"/><circle cx="-12" cy="-20.8" r="17"/><circle cx="12" cy="-20.8" r="17"/><circle cx="0" cy="0" r="16"/></g></defs>
-<use href="#f" x="60" y="130" fill="#5A2E1B"/>
-<use href="#f" x="160" y="130" fill="#5A2E1B"/>
-<use href="#f" fill="#E9A93A" transform="translate(110 66) scale(1.25)"/>
-</svg>
+<video id="vt" muted loop playsinline preload="none" poster="img/calda-poster.jpg" aria-label="Calda de chocolate a cair sobre a flor de bolo"><source src="img/calda.mp4" type="video/mp4"></video>
 <div class="selo"><span>2 potinhos</span><b>5&nbsp;€</b></div>
 </div>
 </div>
@@ -134,9 +142,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="c">
 <h2>Monte a sua em três passos</h2>
 <ol class="passos">
-<li><h3>A flor</h3><p>Bolo caseiro em forma de flor: chocolate, coco, cenoura, baunilha ou laranja.</p></li>
-<li><h3>A calda quente</h3><p>Vai quentinha por cima do bolo: brigadeiro, doce de leite ou leite em pó.</p></li>
-<li><h3>Os toppings</h3><p>Gotas de chocolate, bolacha, marshmallow ou speculoos, para acabar.</p></li>
+<li><img src="img/flor-dourada.jpg" alt="Flor de bolo caseiro dourada" width="900" height="900" loading="lazy"><h3>A flor</h3><p>Bolo caseiro em forma de flor: chocolate, coco, cenoura, baunilha ou laranja.</p></li>
+<li><img src="img/calda-branca.jpg" alt="Calda branca quente a cobrir o bolo" width="900" height="900" loading="lazy"><h3>A calda quente</h3><p>Vai quentinha por cima do bolo: brigadeiro, doce de leite ou leite em pó.</p></li>
+<li><img src="img/toppings.jpg" alt="Frascos de toppings no balcão" width="900" height="900" loading="lazy"><h3>Os toppings</h3><p>Gotas de chocolate, bolacha, marshmallow ou speculoos, para acabar.</p></li>
 </ol>
 <div class="precos"><div>1 potinho<b>3&nbsp;€</b></div><div class="d">2 potinhos<b>5&nbsp;€</b></div></div>
 </div>
@@ -159,6 +167,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <h2>Feito em família</h2>
 <p>A Pitéu é da Juliana, da Letícia e da Júlia. Começámos numa banca do mercado de Natal do Montijo, com as flores de bolo caseiro e a calda quente servida na hora.</p>
 <p>Agora fazemos também por encomenda, sempre à mão.</p>
+<img class="fam" src="img/familia.jpg" alt="A banca da Pitéu Doceria no mercado de Natal do Montijo" width="1200" height="780" loading="lazy">
 <!-- TODO(conteúdo): confirmar este texto com a Juliana, a Letícia e a Júlia -->
 </div>
 </div>
@@ -181,9 +190,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div>
 <h2>Outras formas</h2>
 <ul class="vias">
-<li><strong>Mensagem no Instagram.</strong> Escreva para <a href="https://www.instagram.com/piteu_doceria">@piteu_doceria</a> com os sabores e o dia.</li>
-<li><strong>Telefone.</strong> Ligue ou envie mensagem para o 911&nbsp;897&nbsp;906.</li>
-<li><strong>Pagamento.</strong> Por MB&nbsp;Way, para o mesmo número.</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><strong>Mensagem no Instagram.</strong> Escreva para <a href="https://www.instagram.com/piteu_doceria">@piteu_doceria</a> com os sabores e o dia.</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L16 12.5l5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><strong>Telefone.</strong> Ligue ou envie mensagem para o 911&nbsp;897&nbsp;906.</li>
+<li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19"/></svg><strong>Pagamento.</strong> Por MB&nbsp;Way, para o mesmo número.</li>
 </ul>
 <!-- TODO(conteúdo): confirmar antecedência mínima, entrega ou recolha e zona servida -->
 </div>
@@ -197,9 +206,12 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <img src="img/sobremesa.jpg" alt="Sobremesa quentinha montada, com calda, bolacha e marshmallow" width="900" height="900" loading="lazy">
 <img src="img/flor-dourada.jpg" alt="Flor de bolo caseiro dourada" width="900" height="900" loading="lazy">
 <img src="img/flor-chocolate.jpg" alt="Flor de chocolate com açúcar em pó" width="900" height="900" loading="lazy">
+<img src="img/calda-chocolate.jpg" alt="Calda de chocolate sobre a flor de bolo" width="900" height="900" loading="lazy">
+<img src="img/bolo-nuvem.jpg" alt="Bolo nuvem aberto à colher" width="900" height="900" loading="lazy">
 <img src="img/cupcake-natal.jpg" alt="Flor de chocolate e cupcake de Natal" width="900" height="900" loading="lazy">
 <img src="img/flores.jpg" alt="Flores de chocolate, coco e cenoura na banca" width="900" height="900" loading="lazy">
 <img src="img/banca.jpg" alt="Balcão da banca da Pitéu no mercado de Natal" width="900" height="900" loading="lazy">
+<img src="img/banca-noite.jpg" alt="A banca da Pitéu iluminada à noite" width="900" height="900" loading="lazy">
 </div>
 </div>
 </section>
@@ -207,12 +219,25 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section id="blog">
 <div class="c">
 <h2>Blog</h2>
-<p class="apoio">Três ideias para os primeiros artigos. Ainda não estão escritos.</p>
-<!-- TODO(conteúdo): escrever os artigos com a Pitéu antes de publicar -->
+<p class="apoio">Dicas, sabores e novidades da Pitéu. <a href="blog/">Ver todos os artigos</a></p>
 <div class="posts">
+<article><a href="blog/como-montar-a-sobremesa-quentinha/"><img src="img/calda-chocolate.jpg" alt="" width="900" height="900" loading="lazy"><h3>Como montar a sua sobremesa quentinha</h3><p>Os três passos, os sabores e os preços.</p></a></article>
 <article><small>Em breve</small><h3>Como nasceu a Pitéu no mercado de Natal</h3><p>A história da banca, das flores de bolo e da calda quente.</p></article>
-<article><small>Em breve</small><h3>Que calda combina com cada flor</h3><p>As combinações preferidas de quem faz e de quem prova.</p></article>
 <article><small>Em breve</small><h3>Como encomendar para uma festa</h3><p>Quantidades, sabores e com que antecedência pedir.</p></article>
+</div>
+</div>
+</section>
+
+<section class="enc" id="instagram">
+<div class="c ig">
+<div>
+<h2>No Instagram</h2>
+<p style="margin-top:16px">As últimas publicações da Pitéu aparecem aqui sozinhas, sempre que o Instagram for atualizado.</p>
+<a class="bt b2" style="margin-top:24px" href="https://www.instagram.com/piteu_doceria">Seguir @piteu_doceria</a>
+</div>
+<div class="igc" id="igc">
+<p>Para ver as publicações aqui, o Instagram carrega conteúdo e cookies próprios.</p>
+<button class="bt" type="button" id="igb">Mostrar as publicações</button>
 </div>
 </div>
 </section>
@@ -232,9 +257,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="c">
 <h2>Contactos</h2>
 <div class="cont">
-<p><b>WhatsApp e telefone</b><a href="https://wa.me/351911897906">911&nbsp;897&nbsp;906</a></p>
-<p><b>Instagram</b><a href="https://www.instagram.com/piteu_doceria">@piteu_doceria</a></p>
-<p><b>Onde estamos</b>Montijo</p>
+<p><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>WhatsApp e telefone</b><a href="https://wa.me/351911897906">911&nbsp;897&nbsp;906</a></p>
+<p><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>Instagram</b><a href="https://www.instagram.com/piteu_doceria">@piteu_doceria</a></p>
+<p><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500c0 5.300 7 11.500 7 11.500z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Onde estamos</b>Montijo</p>
 </div>
 </div>
 </section>
@@ -259,6 +284,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 (function(){var a=document.getElementById('enviar');if(!a)return;var g=function(i){return document.getElementById(i).value.trim()};
 function f(){var t='Olá! Quero encomendar '+g('q')+' potinho(s): flor de '+g('fl').toLowerCase()+', calda de '+g('ca').toLowerCase()+', topping de '+g('tp').toLowerCase()+'.';var d=g('dia');if(d)t+=' Para '+d+'.';a.href='https://wa.me/351911897906?text='+encodeURIComponent(t)}
 document.getElementById('ped').addEventListener('input',f);document.getElementById('ped').addEventListener('submit',function(e){e.preventDefault()});f()})();
+(function(){var b=document.getElementById('igb');if(b)b.addEventListener('click',function(){var c=document.getElementById('igc');c.innerHTML='<iframe src="https://www.instagram.com/piteu_doceria/embed" title="Publicações da Pitéu Doceria no Instagram" loading="lazy" scrolling="no"></iframe>';c.style.border='0';c.style.padding='0'});
+var v=document.getElementById('vt');if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}})();
 </script>
 <div class="xz"></div>
 </body>
