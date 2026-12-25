@@ -71,6 +71,11 @@ button.bt{border:0;cursor:pointer;font-family:inherit}
 .fa img{display:block;width:100%;height:auto}
 .fa div{padding:24px 28px 28px}
 .fa h2{color:var(--verm-esc);margin-bottom:16px}
+.ex{margin:0;padding:8px 16px;background:var(--choc);color:var(--creme);font-size:14px;font-weight:800;text-align:center}
+.fundo{display:none}
+.nomes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.nomes .bt{background:var(--creme);color:var(--verm-esc);padding:8px 12px;margin-top:0;font-size:16px;line-height:1.25}
+.nomes .bt:hover{background:#fff}
 .barra{position:sticky;top:0;z-index:20;background:var(--creme);border-bottom:2px solid var(--rosa)}
 .barra .c{display:flex;align-items:center;gap:20px;padding-top:8px;padding-bottom:8px}
 .barra .marca{flex-direction:row;gap:10px;align-items:center;text-decoration:none}
@@ -107,6 +112,7 @@ section,header{scroll-margin-top:72px}
 .azul h2+p{margin-top:16px;max-width:60ch}
 .vazio{margin-top:24px;min-height:120px;background:var(--creme)}
 .azul .bt{margin-top:24px}
+.azul .nomes .bt{margin-top:0}
 .cont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
 .cont b{display:block;font-weight:800}
 footer{padding:32px 0 40px;font-size:14px;text-align:center}
@@ -122,8 +128,12 @@ section{padding:48px 0}
 .duas{grid-template-columns:minmax(0,1fr);gap:48px}
 .fim .bt{width:100%}
 .ped{grid-template-columns:minmax(0,1fr);padding:20px}
-.barra .nav{display:none}
-.barra .bt{margin-left:auto}
+.barra .nav,.barra .bt{display:none}
+body{padding-bottom:76px}
+.fundo{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 12px;background:var(--creme);border-top:2px solid var(--rosa)}
+.fundo .bt{flex:1;min-height:52px;padding:6px 10px;font-size:16px}
+.fundo .b3{background:var(--creme)}
+.nomes{grid-template-columns:minmax(0,1fr)}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-24px;padding-inline:24px;scroll-padding-inline:24px}
 .gal img{flex:0 0 74%;width:74%;scroll-snap-align:start}
 .ig{grid-template-columns:minmax(0,1fr);gap:24px}
@@ -145,6 +155,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}uvMc(function(){beTracker.t({hash:"fb85af0c82082f3bec502cc6a95971e1"})});</script>
 <style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style></head>
 <body>
+<p class="ex">Página de exemplo · proposta da Usina Vídeos para a Pitéu Doceria</p>
 <div class="xz"></div>
 
 <div class="barra"><div class="c">
@@ -200,7 +211,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <img src="img/familia.jpg" alt="A banca da Pitéu Doceria no mercado de Natal do Montijo" width="1200" height="780" loading="lazy">
 <div>
 <h2>Feito em família</h2>
-<p>A Pitéu é da Juliana, da Letícia e da Júlia. Começámos numa banca do mercado de Natal do Montijo, com as flores de bolo caseiro e a calda quente servida na hora.</p>
+<p>A Pitéu é da Juliana e das filhas, a Letícia e a Júlia. Começámos numa banca do mercado de Natal do Montijo, com as flores de bolo caseiro e a calda quente servida na hora.</p>
 <p>Agora fazemos também por encomenda, sempre à mão.</p>
 <!-- TODO(conteúdo): confirmar este texto com a Juliana, a Letícia e a Júlia -->
 </div>
@@ -217,7 +228,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <label>Flor<select id="fl"><option>Chocolate</option><option>Coco</option><option>Cenoura</option><option>Baunilha</option><option>Laranja</option><option>Sortidas</option></select></label>
 <label>Calda quente<select id="ca"><option>Brigadeiro</option><option>Doce de leite</option><option>Leite em pó</option></select></label>
 <label>Topping<select id="tp"><option>Gotas de chocolate</option><option>Bolacha</option><option>Marshmallow</option><option>Speculoos</option></select></label>
-<label class="tudo">Para que dia<input id="dia" type="text" placeholder="Ex.: sábado à tarde" autocomplete="off"></label>
+<label>Para que dia<input id="dia" type="text" placeholder="Ex.: sábado à tarde" autocomplete="off"></label>
+<label>Como quer receber<select id="rc"><option>A combinar</option><option>Levantamento</option><option>Entrega</option></select></label>
 <div class="tudo"><a class="bt" id="enviar" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda">Enviar o pedido pelo WhatsApp</a>
 <p class="apoio">Abre o WhatsApp com o pedido escrito. Confirmamos o dia e o valor na resposta.</p></div>
 </form>
@@ -252,14 +264,28 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 </section>
 
+<section class="azul" id="nome">
+<div class="c">
+<h2>Ajude a escolher o nome</h2>
+<p>A nossa sobremesa quentinha ainda não tem nome. Vote no seu preferido: o voto segue pelo WhatsApp.</p>
+<div class="nomes">
+<a class="bt" href="https://wa.me/351911897906?text=Voto%20no%20nome%3A%20Potinho%20Pit%C3%A9u">Potinho Pitéu</a>
+<a class="bt" href="https://wa.me/351911897906?text=Voto%20no%20nome%3A%20Bolinho%20Pit%C3%A9u">Bolinho Pitéu</a>
+<a class="bt" href="https://wa.me/351911897906?text=Voto%20no%20nome%3A%20Trio%20do%20Pote">Trio do Pote</a>
+<a class="bt" href="https://wa.me/351911897906?text=Voto%20no%20nome%3A%20Bolinho%20dos%20Deuses">Bolinho dos Deuses</a>
+<a class="bt" href="https://wa.me/351911897906?text=Voto%20no%20nome%3A%20Pit%C3%A9uzinho%20dos%20Deuses">Pitéuzinho dos Deuses</a>
+</div>
+</div>
+</section>
+
 <section id="blog">
 <div class="c">
 <h2>Blog</h2>
 <p class="apoio">Dicas, sabores e novidades da Pitéu. <a href="blog/">Ver todos os artigos</a></p>
 <div class="posts">
 <article><a href="blog/como-montar-a-sobremesa-quentinha/"><img src="img/calda-chocolate.jpg" alt="" width="900" height="900" loading="lazy"><h3>Como montar a sua sobremesa quentinha</h3><p>Os três passos, os sabores e os preços.</p></a></article>
-<article><small>Em breve</small><h3>Como nasceu a Pitéu no mercado de Natal</h3><p>A história da banca, das flores de bolo e da calda quente.</p></article>
-<article><small>Em breve</small><h3>Como encomendar para uma festa</h3><p>Quantidades, sabores e com que antecedência pedir.</p></article>
+<article><small>Em breve</small><h3>Como nasceu o bolinho no pote da Pitéu</h3><p>A história da banca, das flores de bolo e da calda quente.</p></article>
+<article><small>Em breve</small><h3>Qual o melhor top para o seu potinho?</h3><p>As combinações preferidas de quem faz e de quem prova.</p></article>
 </div>
 </div>
 </section>
@@ -327,16 +353,18 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <div class="c">
 <p>Pitéu Doceria · Montijo · 911&nbsp;897&nbsp;906</p>
 <p>Pergunte-nos pelos alergénios antes de encomendar.</p>
+<p>Site por <a href="https://usinavideos.pt/">Usina Vídeos</a></p>
 </div>
 <p class="uvck-l" style="margin:18px 0 0;font-size:13px;text-align:center;opacity:.8"><a href="/cookies/" style="color:inherit">Política de cookies</a> · <a href="/cookies/" data-cookies style="color:inherit">Preferências de cookies</a></p>
 </footer>
 <script>
 (function(){var a=document.getElementById('enviar');if(!a)return;var g=function(i){return document.getElementById(i).value.trim()};
-function f(){var t='Olá! Quero encomendar '+g('q')+' potinho(s): flor de '+g('fl').toLowerCase()+', calda de '+g('ca').toLowerCase()+', topping de '+g('tp').toLowerCase()+'.';var d=g('dia');if(d)t+=' Para '+d+'.';a.href='https://wa.me/351911897906?text='+encodeURIComponent(t)}
+function f(){var t='Olá! Quero encomendar '+g('q')+' potinho(s): flor de '+g('fl').toLowerCase()+', calda de '+g('ca').toLowerCase()+', topping de '+g('tp').toLowerCase()+'.';var d=g('dia');if(d)t+=' Para '+d+'.';t+=' Receber: '+g('rc').toLowerCase()+'.';a.href='https://wa.me/351911897906?text='+encodeURIComponent(t)}
 document.getElementById('ped').addEventListener('input',f);document.getElementById('ped').addEventListener('submit',function(e){e.preventDefault()});f()})();
 (function(){var b=document.getElementById('igb');if(b)b.addEventListener('click',function(){var c=document.getElementById('igc');c.innerHTML='<iframe src="https://www.instagram.com/piteu_doceria/embed" title="Publicações da Pitéu Doceria no Instagram" loading="lazy" scrolling="no"></iframe>';c.style.border='0';c.style.padding='0'});
 var v=document.getElementById('vt');if(v&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})}})();
 </script>
 <div class="xz"></div>
+<div class="fundo"><a class="bt" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda">Encomendar</a><a class="bt b3" href="#menu">Ver o menu</a></div>
 </body>
 </html>

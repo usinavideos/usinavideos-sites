@@ -17,7 +17,15 @@
 .lema{text-align:center;font-weight:800;margin-top:16px}
 .onde{text-align:center;font-size:15px}
 .acoes{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.acoes .bt{width:100%}
+.ac{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 20px;border-radius:20px;background:var(--verm);color:var(--creme);text-decoration:none;transition:background-color .2s}
+.ac:hover{background:var(--verm-esc)}
+.ac svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ac b{display:block;font-weight:800;font-size:17px;line-height:1.25}
+.ac small{display:block;font-size:14px;line-height:1.3}
+.ac.a2{background:var(--choc)}
+.ac.a2:hover{background:#3f1f11}
+.ac.a3{background:transparent;color:var(--choc);border:2px solid var(--choc)}
+.ac.a3:hover{background:var(--rosa)}
 .cx{margin-top:28px;padding:20px;border-radius:20px;background:var(--rosa)}
 .cx h2{font-size:21px;line-height:1.25;color:var(--verm-esc)}
 .cx ol{margin:12px 0 16px;padding-left:20px;font-size:15px;line-height:1.4}
@@ -46,9 +54,10 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p class="onde">Doces feitos à mão no Montijo</p>
 
 <div class="acoes">
-<a class="bt" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda">Encomendar pelo WhatsApp</a>
-<a class="bt b2" href="https://www.instagram.com/piteu_doceria">Ver o Instagram</a>
-<a class="bt b3" href="piteu-doceria.vcf" download>Guardar o contacto</a>
+<a class="ac " href="https://wa.me/351911897906?text=Ol%C3%A1%21%20Quero%20encomendar%3A%20___%20potinhos%2C%20flor%20de%20___%2C%20calda%20de%20___%2C%20topping%20___%2C%20para%20o%20dia%20___."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span><b>Encomendar pelo WhatsApp</b><small>A mensagem já vai escrita, é só preencher</small></span></a>
+<a class="ac a2" href="tel:+351911897906"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L16 12.5l5 1.5v4a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z"/></svg><span><b>Ligar</b><small>911 897 906</small></span></a>
+<a class="ac a2" href="https://www.instagram.com/piteu_doceria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><span><b>Instagram</b><small>@piteu_doceria</small></span></a>
+<a class="ac a3" href="piteu-doceria.vcf" download><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span><b>Guardar o contacto</b><small>Fica na sua lista de contactos</small></span></a>
 </div>
 
 <section class="cx">
@@ -70,7 +79,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </table>
 </section>
 
-<p class="fim">MB&nbsp;Way e encomendas: <strong>911&nbsp;897&nbsp;906</strong><br>Pergunte-nos pelos alergénios antes de encomendar.</p>
+<p class="fim">MB&nbsp;Way e encomendas: <strong>911&nbsp;897&nbsp;906</strong><br>Pergunte-nos pelos alergénios antes de encomendar.<br>Site por <a href="https://usinavideos.pt/">Usina Vídeos</a></p>
 </main>
 <div class="xz"></div>
 </body>
