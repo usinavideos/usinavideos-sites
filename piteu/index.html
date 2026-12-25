@@ -62,6 +62,7 @@ h1{font-size:clamp(34px,4.6vw,50px);color:var(--verm)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .gal div,.vazio{border:2px dashed var(--choc);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;font-weight:800}
 .gal div{aspect-ratio:1}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:16px}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
 .posts h3{font-size:20px;color:var(--choc);margin-bottom:8px}
 .posts small{font-weight:800;color:var(--verm-esc)}
@@ -192,9 +193,14 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <section id="galeria">
 <div class="c">
 <h2>Galeria</h2>
-<p class="apoio">As fotos entram aqui quando forem escolhidas.</p>
-<!-- TODO(conteúdo): fotos reais autorizadas pela Pitéu -->
-<div class="gal"><div>Potinho montado</div><div>Flor aberta</div><div>Calda a cair</div><div>Cupcakes decorados</div><div>Cookies</div><div>A banca no mercado</div></div>
+<div class="gal">
+<img src="img/sobremesa.jpg" alt="Sobremesa quentinha montada, com calda, bolacha e marshmallow" width="900" height="900" loading="lazy">
+<img src="img/flor-dourada.jpg" alt="Flor de bolo caseiro dourada" width="900" height="900" loading="lazy">
+<img src="img/flor-chocolate.jpg" alt="Flor de chocolate com açúcar em pó" width="900" height="900" loading="lazy">
+<img src="img/cupcake-natal.jpg" alt="Flor de chocolate e cupcake de Natal" width="900" height="900" loading="lazy">
+<img src="img/flores.jpg" alt="Flores de chocolate, coco e cenoura na banca" width="900" height="900" loading="lazy">
+<img src="img/banca.jpg" alt="Balcão da banca da Pitéu no mercado de Natal" width="900" height="900" loading="lazy">
+</div>
 </div>
 </section>
 
