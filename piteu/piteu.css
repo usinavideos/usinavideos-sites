@@ -1,0 +1,37 @@
+/* Pitéu Doceria: estilos partilhados pelo site e pelo cartão */
+@font-face{font-family:Chango;src:url(fonts/chango-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Pacifico;src:url(fonts/pacifico-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Nunito;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--verm:#C4202B;--verm-esc:#9E1620;--rosa:#F7C6CB;--azul:#A9D3E8;--creme:#FBF3E4;--choc:#5A2E1B;--ouro:#E9A93A}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--choc);font-family:Nunito,system-ui,sans-serif;font-weight:600;font-size:17px;line-height:1.6}
+h1,h2,h3{font-family:Chango,Georgia,serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+strong{font-weight:800}
+a{color:var(--verm-esc)}
+:focus-visible{outline:3px solid var(--choc);outline-offset:3px}
+.xz{height:28px;background:conic-gradient(var(--verm) 25%,var(--creme) 0 50%,var(--verm) 0 75%,var(--creme) 0) 0 0/28px 28px}
+.marca{display:flex;flex-direction:column;align-items:center;text-align:center}
+.marca img{width:84px;height:84px}
+.marca b{font-family:Chango,Georgia,serif;font-weight:400;font-size:60px;line-height:1.1;color:var(--verm)}
+.marca i{font-family:Pacifico,cursive;font-style:normal;font-size:30px;line-height:1;margin-top:-8px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 30px;border-radius:28px;background:var(--verm);color:var(--creme);font-weight:800;font-size:18px;text-decoration:none;text-align:center;transition:background-color .2s}
+.bt:hover{background:var(--verm-esc)}
+.bt.b2{background:var(--choc)}
+.bt.b2:hover{background:#3f1f11}
+.bt.b3{background:transparent;color:var(--choc);border:2px solid var(--choc)}
+.bt.b3:hover{background:var(--rosa)}
+.apoio{font-size:14px;margin-top:10px}
+.precos{display:flex;gap:12px}
+.precos div{flex:1;padding:12px;border-radius:14px;background:var(--creme);text-align:center;font-size:14px;font-weight:800}
+.precos div b{display:block;font-family:Chango,Georgia,serif;font-weight:400;font-size:28px;line-height:1.2;color:var(--verm)}
+.precos div.d{background:var(--verm);color:var(--creme)}
+.precos div.d b{color:var(--creme)}
+.menu{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.menu td{padding:12px 0;border-bottom:1px dashed var(--choc);vertical-align:top}
+.menu tr:last-child td{border-bottom:0}
+.menu td:last-child{text-align:right;font-weight:800;white-space:nowrap;padding-left:16px}
+.menu small{display:block;font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
