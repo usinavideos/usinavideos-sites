@@ -47,6 +47,31 @@ h1{font-size:clamp(34px,4.6vw,50px);color:var(--verm)}
 .fim .bt:hover{background:#fff}
 .fim .apoio a{color:var(--creme)}
 .fim :focus-visible{outline-color:var(--creme)}
+.nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-weight:800;font-size:15px}
+.nav a{color:var(--choc);padding:10px 0}
+.enc{background:var(--rosa)}
+.enc h2{color:var(--verm-esc)}
+.ped{background:var(--creme);border-radius:20px;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ped label{display:block;font-weight:800;font-size:15px}
+.ped select,.ped input{display:block;width:100%;min-height:48px;margin-top:6px;padding:8px 12px;border:2px solid var(--choc);border-radius:12px;background:#fff;color:var(--choc);font:inherit}
+.ped .tudo{grid-column:1/-1}
+.ped .bt{width:100%}
+.vias{list-style:none;margin:0;padding:0}
+.vias li{padding:14px 0;border-bottom:1px dashed var(--choc)}
+.vias li:last-child{border-bottom:0}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.gal div,.vazio{border:2px dashed var(--choc);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:16px;font-size:14px;font-weight:800}
+.gal div{aspect-ratio:1}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:32px}
+.posts h3{font-size:20px;color:var(--choc);margin-bottom:8px}
+.posts small{font-weight:800;color:var(--verm-esc)}
+.azul{background:var(--azul)}
+.azul h2{color:var(--verm-esc)}
+.azul h2+p{margin-top:16px;max-width:60ch}
+.vazio{margin-top:24px;min-height:120px;background:var(--creme)}
+.azul .bt{margin-top:24px}
+.cont{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:24px}
+.cont b{display:block;font-weight:800}
 footer{padding:32px 0 40px;font-size:14px;text-align:center}
 @media (max-width:760px){
 section{padding:48px 0}
@@ -59,6 +84,10 @@ section{padding:48px 0}
 .passos{grid-template-columns:minmax(0,1fr);gap:24px;margin:28px 0}
 .duas{grid-template-columns:minmax(0,1fr);gap:48px}
 .fim .bt{width:100%}
+.ped{grid-template-columns:minmax(0,1fr);padding:20px}
+.gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.posts,.cont{grid-template-columns:minmax(0,1fr);gap:24px}
+.azul .bt{width:100%}
 }
 </style>
 <script src="/consent.js"></script>
@@ -79,6 +108,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <header class="topo">
 <div class="c">
 <div class="marca"><img src="flor.svg" alt=""><b>Pitéu</b><i>doceria</i></div>
+<nav class="nav" aria-label="Secções"><a href="#menu">Menu</a><a href="#encomendar">Encomendar</a><a href="#galeria">Galeria</a><a href="#blog">Blog</a><a href="#opinioes">Opiniões</a><a href="#contactos">Contactos</a></nav>
 <div class="g">
 <div>
 <h1>Sobremesa quentinha, feita na hora</h1>
@@ -111,7 +141,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 </section>
 
-<section>
+<section id="menu">
 <div class="c duas">
 <div>
 <h2>Menu</h2>
@@ -131,9 +161,75 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <!-- TODO(conteúdo): confirmar este texto com a Juliana, a Letícia e a Júlia -->
 </div>
 </div>
+</section>
+
+<section class="enc" id="encomendar">
+<div class="c duas">
+<div>
+<h2>Faça a sua encomenda</h2>
+<form class="ped" id="ped">
+<label>Quantos potinhos<select id="q"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option><option>Mais de 6</option></select></label>
+<label>Flor<select id="fl"><option>Chocolate</option><option>Coco</option><option>Cenoura</option><option>Baunilha</option><option>Laranja</option><option>Sortidas</option></select></label>
+<label>Calda quente<select id="ca"><option>Brigadeiro</option><option>Doce de leite</option><option>Leite em pó</option></select></label>
+<label>Topping<select id="tp"><option>Gotas de chocolate</option><option>Bolacha</option><option>Marshmallow</option><option>Speculoos</option></select></label>
+<label class="tudo">Para que dia<input id="dia" type="text" placeholder="Ex.: sábado à tarde" autocomplete="off"></label>
+<div class="tudo"><a class="bt" id="enviar" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20fazer%20uma%20encomenda">Enviar o pedido pelo WhatsApp</a>
+<p class="apoio">Abre o WhatsApp com o pedido escrito. Confirmamos o dia e o valor na resposta.</p></div>
+</form>
+</div>
+<div>
+<h2>Outras formas</h2>
+<ul class="vias">
+<li><strong>Mensagem no Instagram.</strong> Escreva para <a href="https://www.instagram.com/piteu_doceria">@piteu_doceria</a> com os sabores e o dia.</li>
+<li><strong>Telefone.</strong> Ligue ou envie mensagem para o 911&nbsp;897&nbsp;906.</li>
+<li><strong>Pagamento.</strong> Por MB&nbsp;Way, para o mesmo número.</li>
+</ul>
+<!-- TODO(conteúdo): confirmar antecedência mínima, entrega ou recolha e zona servida -->
+</div>
+</div>
+</section>
+
+<section id="galeria">
 <div class="c">
-<!-- TODO(conteúdo): fotos reais do potinho montado, da flor aberta e da banca, quando autorizarem -->
-<div class="fotos"><div>Foto do potinho montado</div><div>Foto da flor aberta</div><div>Foto da banca</div></div>
+<h2>Galeria</h2>
+<p class="apoio">As fotos entram aqui quando forem escolhidas.</p>
+<!-- TODO(conteúdo): fotos reais autorizadas pela Pitéu -->
+<div class="gal"><div>Potinho montado</div><div>Flor aberta</div><div>Calda a cair</div><div>Cupcakes decorados</div><div>Cookies</div><div>A banca no mercado</div></div>
+</div>
+</section>
+
+<section id="blog">
+<div class="c">
+<h2>Blog</h2>
+<p class="apoio">Três ideias para os primeiros artigos. Ainda não estão escritos.</p>
+<!-- TODO(conteúdo): escrever os artigos com a Pitéu antes de publicar -->
+<div class="posts">
+<article><small>Em breve</small><h3>Como nasceu a Pitéu no mercado de Natal</h3><p>A história da banca, das flores de bolo e da calda quente.</p></article>
+<article><small>Em breve</small><h3>Que calda combina com cada flor</h3><p>As combinações preferidas de quem faz e de quem prova.</p></article>
+<article><small>Em breve</small><h3>Como encomendar para uma festa</h3><p>Quantidades, sabores e com que antecedência pedir.</p></article>
+</div>
+</div>
+</section>
+
+<section class="azul" id="opinioes">
+<div class="c">
+<h2>Opiniões de quem provou</h2>
+<p>Já provou? Conte-nos como foi. Com a sua autorização, publicamos aqui a sua opinião com o seu primeiro nome.</p>
+<!-- TODO(conteúdo): só opiniões reais, com autorização de quem as escreveu -->
+<div class="vazio">As primeiras opiniões aparecem aqui.</div>
+<a class="bt b2" href="https://wa.me/351911897906?text=Ol%C3%A1%2C%20quero%20deixar%20a%20minha%20opini%C3%A3o%20sobre%20a%20Pit%C3%A9u%3A%20">Deixar a minha opinião</a>
+<p class="apoio">Abre o WhatsApp. Também pode comentar no Instagram.</p>
+</div>
+</section>
+
+<section id="contactos">
+<div class="c">
+<h2>Contactos</h2>
+<div class="cont">
+<p><b>WhatsApp e telefone</b><a href="https://wa.me/351911897906">911&nbsp;897&nbsp;906</a></p>
+<p><b>Instagram</b><a href="https://www.instagram.com/piteu_doceria">@piteu_doceria</a></p>
+<p><b>Onde estamos</b>Montijo</p>
+</div>
 </div>
 </section>
 
@@ -153,6 +249,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </div>
 <p class="uvck-l" style="margin:18px 0 0;font-size:13px;text-align:center;opacity:.8"><a href="/cookies/" style="color:inherit">Política de cookies</a> · <a href="/cookies/" data-cookies style="color:inherit">Preferências de cookies</a></p>
 </footer>
+<script>
+(function(){var a=document.getElementById('enviar');if(!a)return;var g=function(i){return document.getElementById(i).value.trim()};
+function f(){var t='Olá! Quero encomendar '+g('q')+' potinho(s): flor de '+g('fl').toLowerCase()+', calda de '+g('ca').toLowerCase()+', topping de '+g('tp').toLowerCase()+'.';var d=g('dia');if(d)t+=' Para '+d+'.';a.href='https://wa.me/351911897906?text='+encodeURIComponent(t)}
+document.getElementById('ped').addEventListener('input',f);document.getElementById('ped').addEventListener('submit',function(e){e.preventDefault()});f()})();
+</script>
 <div class="xz"></div>
 </body>
 </html>
