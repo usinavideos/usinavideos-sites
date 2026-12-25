@@ -58,6 +58,18 @@ h1{font-size:clamp(34px,4.6vw,50px);color:var(--verm)}
 .igc{border:2px dashed var(--choc);border-radius:16px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;text-align:center}
 .igc iframe{width:100%;max-width:540px;height:560px;border:0;border-radius:12px;background:#fff}
 button.bt{border:0;cursor:pointer;font-family:inherit}
+.mf{align-items:stretch;gap:40px}
+.cardapio{background:#fff;border-radius:20px;padding:44px 28px 28px;position:relative;overflow:hidden}
+.cardapio::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:conic-gradient(var(--verm) 25%,#fff 0 50%,var(--verm) 0 75%,#fff 0) 0 0/16px 16px}
+.cardapio .it{display:flex;align-items:center;gap:14px}
+.cardapio .it img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:var(--rosa)}
+.cardapio .menu td{vertical-align:middle}
+.cardapio .menu td:last-child{font-family:Chango,Georgia,serif;font-weight:400;font-size:22px;color:var(--verm)}
+.cardapio .bt{margin-top:20px;width:100%}
+.fa{background:var(--rosa);border-radius:20px;overflow:hidden}
+.fa img{display:block;width:100%;height:auto}
+.fa div{padding:24px 28px 28px}
+.fa h2{color:var(--verm-esc);margin-bottom:16px}
 .nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:16px;font-weight:800;font-size:15px}
 .nav a{color:var(--choc);padding:10px 0}
 .enc{background:var(--rosa)}
@@ -151,24 +163,27 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </section>
 
 <section id="menu">
-<div class="c duas">
-<div>
+<div class="c duas mf">
+<div class="cardapio">
 <h2>Menu</h2>
 <table class="menu">
-<tr><td>Potinho<small>Flor, calda quente e toppings</small></td><td>3&nbsp;€</td></tr>
-<tr><td>Dois potinhos</td><td>5&nbsp;€</td></tr>
-<tr><td>Flor<small>Bolo caseiro, sem calda</small></td><td>2&nbsp;€</td></tr>
-<tr><td>Calda quente</td><td>1&nbsp;€</td></tr>
-<tr><td>Pão de queijo</td><td>2&nbsp;€</td></tr>
+<tr><td><span class="it"><img src="img/sobremesa.jpg" alt="" width="112" height="112" loading="lazy"><span>Potinho<small>Flor, calda quente e toppings</small></span></span></td><td>3&nbsp;€</td></tr>
+<tr><td><span class="it"><img src="img/bolo-nuvem.jpg" alt="" width="112" height="112" loading="lazy"><span>Dois potinhos<small>Para partilhar ou repetir</small></span></span></td><td>5&nbsp;€</td></tr>
+<tr><td><span class="it"><img src="img/flor-dourada.jpg" alt="" width="112" height="112" loading="lazy"><span>Flor<small>Bolo caseiro, sem calda</small></span></span></td><td>2&nbsp;€</td></tr>
+<tr><td><span class="it"><img src="img/calda-chocolate.jpg" alt="" width="112" height="112" loading="lazy"><span>Calda quente<small>Brigadeiro, doce de leite ou leite em pó</small></span></span></td><td>1&nbsp;€</td></tr>
+<tr><td><span class="it"><img src="flor.svg" alt="" width="112" height="112" loading="lazy"><span>Pão de queijo</span></span></td><td>2&nbsp;€</td></tr>
 </table>
 <p class="apoio">Também fazemos cupcakes decorados e cookies. Pergunte pelos sabores e preços da semana.</p>
+<a class="bt b3" href="#encomendar">Fazer a minha encomenda</a>
 </div>
+<div class="fa">
+<img src="img/familia.jpg" alt="A banca da Pitéu Doceria no mercado de Natal do Montijo" width="1200" height="780" loading="lazy">
 <div>
 <h2>Feito em família</h2>
 <p>A Pitéu é da Juliana, da Letícia e da Júlia. Começámos numa banca do mercado de Natal do Montijo, com as flores de bolo caseiro e a calda quente servida na hora.</p>
 <p>Agora fazemos também por encomenda, sempre à mão.</p>
-<img class="fam" src="img/familia.jpg" alt="A banca da Pitéu Doceria no mercado de Natal do Montijo" width="1200" height="780" loading="lazy">
 <!-- TODO(conteúdo): confirmar este texto com a Juliana, a Letícia e a Júlia -->
+</div>
 </div>
 </div>
 </section>
