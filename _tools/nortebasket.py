@@ -66,7 +66,9 @@ N2 = dict(titulo='2.ª Divisão Masculina · CDJ Régio', quando='20 dez. 2026',
           fonte=('FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=415747'),
           jogos=[('Maia Basket B', 67, 'CDJ Régio', 61)])
 
-FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 18 a 20 dez. (resultados FPB)
+FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 18 a 23 dez. (resultados FPB, 26 dez. 2026)
+    dict(titulo='Liga Betclic Feminina', quando='Quarta-feira, 23 dez. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11445/'),
+         jogos=[('SC Coimbrões', 63, 'Esgueira Aveiro ECOVALOR', 84)]),
     dict(titulo='Liga Betclic Masculina', quando='19 dez. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11440/'),
          jogos=[('FC Porto', 94, 'UD Oliveirense', 60), ('SL Benfica', 89, 'CD Póvoa ESC Online', 71), ('SC Braga', 94, 'CAB Madeira', 71),
                 ('Ovarense GAVEX', 113, 'Portimonense SC', 85), ('Vitória SC', 91, 'Esgueira Aveiro OLI', 78)]),
@@ -90,7 +92,7 @@ FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 18 a 20 dez
 ]
 
 FPB_CN1 = 'https://www.fpb.pt/competicao/11442'
-ATUALIZADO = '21 dez. 2026'
+ATUALIZADO = '26 dez. 2026'
 # Classificação CN1 Masculina 1.ª fase (FPB, 21 dez. 2026, após 10 jornadas): (equipa, J, V, D, PM, PS, PTS)
 CLASS = [
     ('Série A', [('CBP–TEB', 10, 9, 1, 886, 694, 19),
@@ -160,8 +162,7 @@ COBS = [dict(titulo='CD José Régio 64–69 Naval · Taça', quando='Domingo, 2
              link='https://usinavideos.pt/cdjregio/', story='/web-stories/nb-cdjr-naval-2026-11-29/', galeria='galerias/cdjregio-naval-taca-2026/')]
 
 # Agenda: (dia, hora, casa, fora, competição, local)
-AGENDA = [  # jogos em casa das equipas do Norte, 21 dez. a 4 jan. (calendário FPB, 21 dez. 2026); Aveiro só nas Ligas Betclic
-    ('Qua. 23 dez.', '21:15', 'SC Coimbrões', 'Esgueira Aveiro ECOVALOR', 'Liga Betclic Feminina', 'Pav. Mun. de Coimbrões, Vila Nova de Gaia'),
+AGENDA = [  # jogos em casa das equipas do Norte, 29 dez. a 4 jan. (calendário FPB, confirmado a 26 dez. 2026); Aveiro só nas Ligas Betclic
     ('Ter. 29 dez.', '20:00', 'FC Porto', 'Queluz | O Nosso Prego', 'Liga Betclic Masculina', 'Dragão Arena, Porto'),
     ('Ter. 29 dez.', '21:00', 'CD Póvoa ESC Online', 'Esgueira Aveiro OLI', 'Liga Betclic Masculina', 'Pav. do CD Póvoa, Póvoa de Varzim'),
     ('Ter. 29 dez.', '21:00', 'SC Braga', 'Ovarense GAVEX', 'Liga Betclic Masculina', 'AMCO Arena, Braga'),
@@ -1248,13 +1249,50 @@ footer a{color:var(--w)}
  .board td.t{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* notícias: cartões */
+.ncards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.nc{display:flex;flex-direction:column;background:var(--a2);border:1px solid var(--line);text-decoration:none;transition:border-color .2s}
+.nc:hover{border-color:var(--o)}.nc:hover h3{color:var(--o)}
+.nc .im{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--a)}
+.nc .im img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.nc:hover .im img{transform:scale(1.03)}
+.nc .ct{position:absolute;left:0;bottom:0;padding:5px 10px;background:var(--k);font-family:var(--bc);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--o)}
+.nc .bd{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.nc h3,.nc h2{font-size:24px;line-height:1.08;transition:color .2s;text-transform:none}
+.nc p{font-size:15px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nc .meta{margin-top:auto;padding-top:6px}
+.nc.big{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.nc.big .im{aspect-ratio:auto;min-height:100%}
+.nc.big .bd{padding:32px;justify-content:center;gap:14px}
+.nc.big h3,.nc.big h2{font-size:clamp(30px,3.6vw,46px)}
+.nc.big p{font-size:17px;-webkit-line-clamp:4}
+.nmais{display:flex;justify-content:center;margin-top:32px}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.filt button{font:inherit;font-family:var(--bc);font-weight:600;font-size:17px;letter-spacing:.04em;text-transform:uppercase;min-height:44px;padding:0 16px;background:var(--a2);color:var(--w);border:1px solid var(--line);border-radius:999px;cursor:pointer}
+.filt button[aria-pressed=true]{background:var(--o);color:var(--k);border-color:var(--o)}
+.filt button:hover{border-color:var(--o)}
+.nc[hidden]{display:none}
+.capa.gen img{aspect-ratio:16/9;width:100%;height:auto}
+/* quem faz */
+.quem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.quem .fts{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+.quem .fts img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.quem .fts figure{margin:0}
+.quem .fts figcaption{font-size:13px;color:var(--mut);margin-top:8px;grid-column:1/-1}
+.quem h2{margin:8px 0 16px}
+.quem ul{margin:20px 0 28px;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.quem li{padding-left:18px;position:relative}.quem li::before{content:'';position:absolute;left:0;top:.7em;width:8px;height:3px;background:var(--bola)}
+@media(max-width:900px){.ncards{grid-template-columns:repeat(2,minmax(0,1fr))}.nc.big{grid-template-columns:minmax(0,1fr)}.nc.big .im{aspect-ratio:16/9}.quem .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ncards{grid-template-columns:minmax(0,1fr)}.nc.big .bd{padding:22px}}
+@media(prefers-reduced-motion:reduce){.nc .im img{transition:none}.nc:hover .im img{transform:none}}
 """
 
 WA_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'
           '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>')
 PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#0E0E0E"/></svg>'
 
-NAV = [('', 'Início'), ('#noticias', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),
+NAV = [('', 'Início'), ('noticias/', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),
        ('#direto', 'Em direto'), ('#liga-betclic', 'Porto e Póvoa'), ('#agenda', 'Agenda e resultados'), ('#numeros', 'Números'), ('atletas/', 'Atletas'),
        ('equipas/', 'Equipas'), ('#clubes', 'Clubes'), ('#servicos', 'Serviços'), ('#contacto', 'Contacto')]
 
@@ -1395,6 +1433,113 @@ def ld_home():
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": g}, ensure_ascii=False)}</script>\n'
 
 
+import nb_capas
+
+
+def categoria(n):
+    et = n['etiqueta'].lower()
+    if 'formação' in et or 'minibasquete' in et:
+        return 'Formação'
+    if 'seleção' in et:
+        return 'Seleção'
+    if 'entrevista' in et:
+        return 'Entrevistas'
+    if 'solidári' in et:
+        return 'Comunidade'
+    if 'agenda' in et or 'antevisão' in et:
+        return 'Agenda'
+    if n.get('fotos') or n.get('box'):
+        return 'Jogos'
+    return 'Resultados'
+
+
+CATS = ['Jogos', 'Resultados', 'Agenda', 'Formação', 'Entrevistas', 'Seleção', 'Comunidade']
+
+
+def capa(n, evitar=None):
+    """(imagem grande, miniatura, alt, gerada?) da notícia. evitar: fotos já usadas na mesma página."""
+    if n.get('fotos'):
+        fs = n['fotos']
+        u, a = next(((u, a) for u, a in fs if evitar is None or u not in evitar), fs[0])
+        if evitar is not None:
+            evitar.add(u)
+        return u + '.jpg', u + '-t.jpg', a, False
+    if n.get('videos'):
+        u, a = n['videos'][0]
+        return u + '.jpg', u + '.jpg', a, False
+    g = nb_capas.capa_gerada(n, OUT, sys.modules[__name__], categoria(n))
+    return g + '.jpg', g + '.jpg', '', True
+
+
+def ordenadas():
+    return [NOTICIAS[0]] + sorted(NOTICIAS[1:], key=lambda m: m['data'], reverse=True)
+
+
+def cartao(n, pre, big=False, hn='h3', usadas=None):
+    big_im, th, alt, gen = capa(n, usadas)
+    src = big_im if big else th
+    return (f'<a class="nc{" big" if big else ""}" href="{pre}{n["slug"]}/" data-cat="{categoria(n)}">'
+            f'<span class="im"><img src="{src}" alt="{"" if gen else e(alt)}" loading="{"eager" if big else "lazy"}" width="1200" height="675">'
+            + (f'<span class="ct">{categoria(n)}</span>' if not gen else '') + '</span>'
+            + f'<span class="bd"><span class="tag">{e(n["etiqueta"])}</span><{hn}>{e(n["titulo"])}</{hn}><p>{e(n["resumo"])}</p>'
+            f'<span class="meta">Freire Neto · {e(n["data_txt"])}</span></span></a>')
+
+
+def noticias_index():
+    url = BASE + 'noticias/'
+    lst = ordenadas()
+    usadas = [c for c in CATS if any(categoria(n) == c for n in lst)]
+    filt = '<ul class="filt" aria-label="Filtrar notícias"><li><button type="button" aria-pressed="true" data-f="">Todas</button></li>' + ''.join(
+        f'<li><button type="button" aria-pressed="false" data-f="{c}">{c}</button></li>' for c in usadas) + '</ul>'
+    us = set()
+    cards = cartao(lst[0], '', big=True, hn='h2', usadas=us) + ''.join(cartao(n, '', usadas=us) for n in lst[1:])
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Notícias · Norte Basket", "url": url,
+          "isPartOf": {"@id": BASE + "#org"}, "mainEntity": {"@type": "ItemList", "itemListElement": [
+              {"@type": "ListItem", "position": i + 1, "url": f'{url}{n["slug"]}/', "name": n['titulo']} for i, n in enumerate(lst)]}}
+    js = ("<script>(function(){var bs=document.querySelectorAll('.filt button'),cs=document.querySelectorAll('.ncards .nc');"
+          "function go(f){bs.forEach(function(b){b.setAttribute('aria-pressed',b.dataset.f===f?'true':'false')});"
+          "cs.forEach(function(c){c.hidden=!!f&&c.dataset.cat!==f})}"
+          "bs.forEach(function(b){b.addEventListener('click',function(){go(b.dataset.f);history.replaceState(null,'',b.dataset.f?'#'+encodeURIComponent(b.dataset.f):location.pathname)})});"
+          "var h=decodeURIComponent(location.hash.slice(1));if(h)go(h)})()</script>")
+    body = f"""{nav('../', 'Notícias')}
+<main>
+<section class="hero" style="padding-bottom:40px"><div class="wrap" style="display:block">
+<span class="tag">Norte Basket</span>
+<h1 style="font-size:clamp(44px,6vw,80px);margin-top:8px">Notícias</h1>
+<p class="lead" style="margin-top:16px">Resultados, antevisões, crónicas com fotografia e entrevistas do basquetebol do Norte. Factos da FPB, dos clubes e da nossa cobertura no pavilhão.</p>
+</div></section>
+<section style="padding-top:0;border-top:0"><div class="wrap">
+{filt}
+<div class="ncards">{cards}</div>
+</div></section>
+{contacto_band()}
+</main>
+{js}
+"""
+    return head('Notícias · Norte Basket', 'Todas as notícias do Norte Basket: resultados, antevisões, crónicas com fotos e entrevistas do basquetebol do Norte de Portugal.', url,
+                f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>') + body + rede() + footer()
+
+
+def quem_faz():
+    return f"""<section class="quem" id="quem-faz"><div class="wrap">
+<div class="fts">
+<figure><img src="/img/equipa/freire-neto-lancamento-retrato.jpg" alt="Freire Neto a lançar ao cesto num pavilhão" width="900" height="900" loading="lazy"></figure>
+<figure><img src="/img/equipa/freire-neto-lancamento.jpg" alt="Freire Neto em lançamento, de corpo inteiro, no pavilhão" width="700" height="2174" loading="lazy"></figure>
+</div>
+<div>
+<span class="tag">Quem faz o Norte Basket</span>
+<h2>Freire Neto</h2>
+<p class="lead">Jornalista desportivo desde 1997. Fundou a Usina Vídeos em 2002 e, desde 2025, cobre o basquetebol português com highlights, fotografia e entrevistas.</p>
+<ul>
+<li>Fez programas de desporto na rádio e na televisão no Nordeste do Brasil e foi diretor de conteúdo e transmissões em direto do Canal 10 da TCM Mossoró.</li>
+<li>No Norte Basket escreve, fotografa e filma os jogos. A edição de vídeo é com a Sandra Freire, da Usina Vídeos.</li>
+<li>Jornalista com carteira internacional (FIJ/FNPJ) desde 1997.</li>
+</ul>
+<div><a class="btn p" href="{wa('falar sobre o Norte Basket')}">{WA_SVG}Falar com o Freire</a><p class="apoio">WhatsApp +351 912 988 971 · <a class="lk" href="mailto:{EMAIL}">{EMAIL}</a></p></div>
+</div>
+</div></section>"""
+
+
 def home():
     n = NOTICIAS[0]
     vids = ''.join(
@@ -1409,8 +1554,9 @@ def home():
         f'<li><span class="d">{e(d)}<span>{e(h)}</span></span><span><span class="j">{e(a)} × {e(b)}</span>'
         f'<span class="meta" style="display:block">{e(sr)} · {e(pv)}, {e(lc)}</span></span></li>' for d, h, a, b, sr, pv, lc in PROX_CN1)
     fimsemana = ''.join(board(r) for r in FIMSEMANA)
-    mais = ''.join(f'<li><a class="lk" href="noticias/{m["slug"]}/">{e(m["titulo"])}</a> <span class="meta">· {e(m["data_txt"])}</span></li>' for m in NOTICIAS[1:])
-    mais = f'<ul style="list-style:none;padding:0;margin:24px 0 0;display:flex;flex-direction:column;gap:12px">{mais}</ul>' if mais else ''
+    _ord = ordenadas()
+    _us = set()
+    cards_home = cartao(_ord[0], 'noticias/', big=True, usadas=_us) + ''.join(cartao(m, 'noticias/', usadas=_us) for m in _ord[1:7])
     cobs = ''.join(
         f'<article class="cob"><div><span class="live">Final</span><h3>{e(c["titulo"])}</h3><p class="meta">{e(c["quando"])}</p>'
         f'<p class="mut" style="margin-top:12px">{e(c["texto"])}</p><p style="margin-top:16px"><a class="lk" href="{c["link"]}">Cobertura do CDJRegio na Usina Vídeos</a> · <a class="lk" href="{c["story"]}">Web Story do jogo</a>{(' · <a class="lk" href="' + c['galeria'] + '">Galeria completa</a>') if c.get('galeria') else ''}</p></div>'
@@ -1434,13 +1580,9 @@ def home():
 </div></section>
 
 <section id="noticias"><div class="wrap">
-<div class="head"><h2>Notícias</h2></div>
-<article class="dest">
-<div class="txt"><span class="tag">{e(n['etiqueta'])}</span><h3><a href="noticias/{n['slug']}/" style="text-decoration:none">{e(n['titulo'])}</a></h3><p class="mut">{e(n['lead'])}</p>
-<span class="meta">Freire Neto · {e(n['data_txt'])}</span><a class="lk" href="noticias/{n['slug']}/">Ler a notícia completa</a></div>
-<div class="side">{board(n['resultados']) if n.get('resultados') else ''}</div>
-</article>
-{mais}
+<div class="head"><h2>Notícias</h2><a class="lk" href="noticias/">Todas as notícias</a></div>
+<div class="ncards">{cards_home}</div>
+<div class="nmais"><a class="btn s" href="noticias/">Ver todas as notícias</a></div>
 </div></section>
 
 <section id="videos"><div class="wrap">
@@ -1472,7 +1614,7 @@ def home():
 </div>
 <div class="grid2" style="margin-top:56px">{classif(*CLASS[0])}{classif(*CLASS[1])}</div>
 <h3 style="text-transform:uppercase;margin:56px 0 4px">Outros resultados do fim de semana</h3>
-<p class="mut" style="margin-bottom:24px">Equipas do Norte e de Aveiro nas outras competições nacionais. De 18 a 20 de dezembro.</p>
+<p class="mut" style="margin-bottom:24px">Equipas do Norte e de Aveiro nas outras competições nacionais. De 18 a 23 de dezembro.</p>
 <div class="grid2">{fimsemana}</div>
 <p class="src">Fonte: <a href="https://www.fpb.pt/classificacao/11442">classificação FPB</a> · 1.ª fase, após 10 jornadas</p>
 </div></section>
@@ -1498,6 +1640,7 @@ def home():
 </div>
 </div></section>
 
+{quem_faz()}
 <section id="servicos"><div class="wrap serv">
 <div class="side"><h2>Serviços para clubes e atletas</h2>
 <p class="mut">O mesmo trabalho que vê no Norte Basket, feito para o seu clube, a sua equipa ou a sua carreira. Orçamento por trabalho, com preços + IVA.</p>
@@ -1516,12 +1659,12 @@ def noticia(n):
     url = f'{BASE}noticias/{n["slug"]}/'
     ld = {"@context": "https://schema.org", "@type": "NewsArticle", "headline": n['titulo'],
           "datePublished": n['data'], "dateModified": n['data'], "inLanguage": "pt-PT",
-          "author": {"@type": "Person", "name": "Freire Neto"}, "image": ([("https://usinavideos.pt" + u + ".jpg") for u, _ in n['fotos'][:3]] if n.get('fotos') else BASE + "img/og.png"),
+          "author": {"@type": "Person", "name": "Freire Neto"}, "image": ([("https://usinavideos.pt" + u + ".jpg") for u, _ in n['fotos'][:3]] if n.get('fotos') else ["https://usinavideos.pt" + capa(n)[0]]),
           "publisher": {"@type": "NewsMediaOrganization", "name": "Norte Basket", "url": BASE, "logo": {"@type": "ImageObject", "url": BASE + "img/og.png"}}, "mainEntityOfPage": url,
           "description": n['resumo']}
     bc = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Norte Basket", "item": BASE},
-        {"@type": "ListItem", "position": 2, "name": "Notícias", "item": BASE + "#noticias"},
+        {"@type": "ListItem", "position": 2, "name": "Notícias", "item": BASE + "noticias/"},
         {"@type": "ListItem", "position": 3, "name": n['titulo'], "item": url}]}
     extra = (f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
              f'<script type="application/ld+json">{json.dumps(bc, ensure_ascii=False)}</script>\n'
@@ -1540,11 +1683,11 @@ def noticia(n):
     body = f"""{nav('../../', 'Notícias')}
 <main>
 <article class="art"><div class="wrap">
-<a class="back" href="../../#noticias">Notícias</a><br>
+<a class="back" href="../">Notícias</a><br>
 <span class="tag">{e(n['etiqueta'])}</span>
 <h1>{e(n['titulo'])}</h1>
 <p class="by"><span>Por <b>Freire Neto</b></span><time datetime="{n['data']}">{e(n['data_txt'])}</time></p>
-{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: {n.get("credito", "Freire Neto / Usina Vídeos")}</figcaption></figure>') if n.get('fotos') else ''}
+{(f'<figure class="capa"><img src="{n["fotos"][0][0]}.jpg" alt="{e(n["fotos"][0][1])}" width="1800" height="1013"><figcaption>{e(n["fotos"][0][1])} · Foto: {n.get("credito", "Freire Neto / Usina Vídeos")}</figcaption></figure>') if n.get('fotos') else ('' if n.get('videos') else f'<figure class="capa gen"><img src="{capa(n)[0]}" alt="" width="1200" height="675"></figure>')}
 <p class="lead">{e(n['lead'])}</p>
 {corpo}
 {('<div class="res">' + board(n['resultados']) + '</div>') if n.get('resultados') else ''}
@@ -1565,7 +1708,7 @@ def noticia(n):
 </div></article>
 </main>
 """
-    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra, img=(('https://usinavideos.pt' + n['fotos'][0][0] + '.jpg') if n.get('fotos') else (('https://usinavideos.pt' + n['videos'][0][0] + '.jpg') if n.get('videos') else None))) + body + rede() + footer()
+    return head(n['titulo'] + ' · Norte Basket', n['resumo'], url, extra, img='https://usinavideos.pt' + capa(n)[0]) + body + rede() + footer()
 
 
 def galeria_completa():
@@ -1626,12 +1769,10 @@ def galeria_html(fotos, cls='galx'):
 
 
 def leia_tambem(atual):
-    outras = [n for n in NOTICIAS if n['slug'] != atual][:3]
+    outras = [n for n in ordenadas() if n['slug'] != atual][:3]
     if not outras:
         return ''
-    cards = ''.join(f'<a class="rel" href="../{n["slug"]}/"><span class="tag">{e(n["etiqueta"])}</span><b>{e(n["titulo"])}</b>'
-                    f'<span class="mut">{e(n["data_txt"])}</span></a>' for n in outras)
-    return f'<section class="lt"><h2>Leia também</h2><div class="rels">{cards}</div></section>'
+    return f'<section class="lt"><h2>Leia também</h2><div class="ncards" style="margin-top:16px">{"".join(cartao(n, "../") for n in outras)}</div><p style="margin-top:20px"><a class="lk" href="../">Todas as notícias</a></p></section>'
 
 
 def cta_gal():
@@ -1877,6 +2018,7 @@ def main():
     for n in NOTICIAS:
         os.makedirs(os.path.join(OUT, 'noticias', n['slug']), exist_ok=True)
         w(os.path.join('noticias', n['slug'], 'index.html'), noticia(n) if not n.get('credito') else noticia(n).replace('data-lb data-cap', 'data-lb data-cred="' + n['credito'] + '" data-cap').replace('<p class="src">Fotos: © Freire Neto / Usina Vídeos</p>', '<p class="src">Fotos: ' + n['credito'] + '</p>').replace('<h2>Galeria do jogo</h2>', '<h2>Galeria</h2>'))
+    w(os.path.join('noticias', 'index.html'), noticias_index())
     os.makedirs(os.path.join(OUT, 'atletas'), exist_ok=True)
     w(os.path.join('atletas', 'index.html'), atletas_index())
     for a in ATLETAS:
