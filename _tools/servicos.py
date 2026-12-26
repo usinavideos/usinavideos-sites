@@ -18,7 +18,7 @@ SITE = 'https://usinavideos.pt'
 PREVIEW = '--preview' in sys.argv
 TEL = '+351 912 988 971'
 WA = 'https://wa.me/351912988971?text='
-CAL = 'https://calendly.com/usinavideos/videoreport'
+CAL = '/agendar/'
 e = html.escape
 
 

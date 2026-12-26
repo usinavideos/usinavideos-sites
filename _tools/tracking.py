@@ -18,11 +18,11 @@ SKIP = ('t4coral/', 'web-stories/', '_frames', 'node_modules')
 TAGS = f"""<!-- Google tag (gtag.js) - Usina Vídeos -->
 <script async src="https://www.googletagmanager.com/gtag/js?id={GA}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','{GA}');
-document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly/.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{{link_url:h,page_path:location.pathname}});}});</script>
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly|calendar\\.google\\.com\\/calendar\\/appointments|\\/agendar\\//.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{{link_url:h,page_path:location.pathname}});}});</script>
 <!-- Meta Pixel - Usina Vídeos -->
 <script>!function(f,b,e,v,n,t,s){{if(f.fbq)return;n=f.fbq=function(){{n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)}};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','{PX}');fbq('track','PageView');
-document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly/.test(h))fbq('track','Schedule');}});</script>
+document.addEventListener('click',function(e){{var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly|calendar\\.google\\.com\\/calendar\\/appointments|\\/agendar\\//.test(h))fbq('track','Schedule');}});</script>
 """
 CONSENT = '<script src="/consent.js"></script>\n'
 FB_INIT = f"fbq('init','{PX}');"

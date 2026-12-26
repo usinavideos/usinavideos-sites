@@ -234,11 +234,11 @@ footer .wrap>div{display:flex;flex-wrap:wrap;gap:8px 18px}footer .wrap>div a{mar
 <!-- Google tag (gtag.js) - Usina Vídeos -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2SJMFPJ10"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q2SJMFPJ10');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly/.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{link_url:h,page_path:location.pathname});});</script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly|calendar\.google\.com\/calendar\/appointments|\/agendar\//.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{link_url:h,page_path:location.pathname});});</script>
 <!-- Meta Pixel - Usina Vídeos -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');fbq('init','2965321207157558');fbq('track','PageView');
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly/.test(h))fbq('track','Schedule');});</script>
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly|calendar\.google\.com\/calendar\/appointments|\/agendar\//.test(h))fbq('track','Schedule');});</script>
 <!-- Metricool (sem cookies) -->
 <script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}uvMc(function(){beTracker.t({hash:"fb85af0c82082f3bec502cc6a95971e1"})});</script>
 <style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style></head>
@@ -253,7 +253,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   <p class="crumbs"><a href="/">Início</a> › Sobre</p>
   <h1 class="wide">Sobre a Usina Vídeos</h1>
   <p class="ans">A Usina Vídeos é uma produtora de vídeo, fotografia e comunicação digital com base em Vila do Conde, no Grande Porto. Nasceu em 2002 e é dirigida por Freire Neto, jornalista desde 1997, e por Sandra Freire, com 20 anos de televisão e produtoras.</p>
-  <div class="acts"><a class="btn btn-y" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20%C3%A0%20Usina%20V%C3%ADdeos.">Pedir orçamento no WhatsApp</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="https://calendly.com/usinavideos/videoreport">Marcar uma conversa</a></div>
+  <div class="acts"><a class="btn btn-y" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20%C3%A0%20Usina%20V%C3%ADdeos.">Pedir orçamento no WhatsApp</a><a class="btn btn-line" style="color:#F4F4F1;border-color:#F4F4F1" href="/agendar/">Agendar</a></div>
   <p class="tel">Telefone: <a href="tel:+351912988971">+351 912 988 971</a> (chamada para a rede móvel nacional)</p>
 </div></header>
 <main><section class="sv"><div class="wrap txt"><h2>Olhar de jornalista, ao serviço da sua marca</h2>
@@ -289,7 +289,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 <p>Estamos em Vila do Conde e trabalhamos em todo o Grande Porto e no Norte de Portugal: Porto, Matosinhos, Maia, Vila do Conde, Póvoa de Varzim e Vila Nova de Gaia. Também temos meios próprios: o <a href="https://motoreseacao.com">Motores e Ação</a>, o canal <a href="https://www.youtube.com/@DicasdoFreire/">Dicas do Freire</a> e o <a href="/nortebasket/">Norte Basket</a>.</p>
 </div></section>
 <section class="cta-end"><div class="wrap"><h2>Vamos contar a sua história?</h2><p>Diga-nos o que quer comunicar, onde e para quem. Respondemos com uma proposta clara, sem compromisso.</p>
-  <div class="acts"><a class="btn btn-dark" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20%C3%A0%20Usina%20V%C3%ADdeos.">Falar no WhatsApp</a><a class="btn btn-line" href="https://calendly.com/usinavideos/videoreport">Marcar uma conversa</a><a class="btn btn-line" href="tel:+351912988971">Ligar +351 912 988 971</a></div></div></section></main>
+  <div class="acts"><a class="btn btn-dark" href="https://wa.me/351912988971?text=Ol%C3%A1%20Freire%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20%C3%A0%20Usina%20V%C3%ADdeos.">Falar no WhatsApp</a><a class="btn btn-line" href="/agendar/">Agendar</a><a class="btn btn-line" href="tel:+351912988971">Ligar +351 912 988 971</a></div></div></section></main>
 <style>.ns{background:var(--estudio);padding:36px 0}.ns .wrap>b{display:block;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;color:var(--cinza)}
 .nsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 .nsg a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;text-decoration:none;color:#F4F4F1;transition:transform .2s}
