@@ -1,4 +1,4 @@
-# data captured from FPB classificações, 21 dez 2026
+# data captured from FPB classificações, 28 dez 2026
 RAW = r'''
 @M|Liga Betclic Masculina|11440|Fase regular
 FC Porto|11|10|1|21
@@ -78,18 +78,18 @@ Febres Sport Club|11|2|9|13
 AD Sanjoanense B|11|0|11|11
 Atómicos Farmácia Sanal|11|0|11|11
 @F|Liga Betclic Feminina|11445|Fase regular
-CAB Madeira|12|11|1|23
+CAB Madeira|13|12|1|25
 SL Benfica|12|11|1|23
 Sporting CP|12|9|3|21
 CRC Quinta dos Lombos|12|9|3|21
-Clube União Sportiva|12|6|6|18
-Basquete Barcelos GIL VICENTE|12|5|7|17
-CDE Francisco Franco CUF|12|5|7|17
+Basquete Barcelos GIL VICENTE|13|6|7|19
+Clube União Sportiva|13|6|7|19
+CDE Francisco Franco CUF|13|5|8|18
+Esgueira Aveiro ECOVALOR|12|5|7|17
 GDESSA Barreiro|12|4|8|16
 GDRAR REMAX Évora|12|4|8|16
-Esgueira Aveiro ECOVALOR|11|4|7|15
 Sanjoanense HELIOTEXTIL|12|3|9|15
-SC Coimbrões|11|0|11|11
+SC Coimbrões|12|0|12|12
 @F|1.ª Divisão Feminina|11446|Zona Norte
 CLIP Teams|11|10|1|21
 SC Braga|11|10|1|21
