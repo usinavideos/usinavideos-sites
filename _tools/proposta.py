@@ -13,7 +13,7 @@ from mea_banner import MEA_CSS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 e = html.escape
 WA = 'https://wa.me/351912988971?text=' + up.quote('Olá Freire, vi a proposta da Usina Vídeos e gostaria de avançar com um orçamento.')
-CAL = 'https://calendly.com/usinavideos/videoreport'
+CAL = 'https://usinavideos.pt/agendar/'
 VALIDADE = '31 de dezembro de 2026'
 
 ENTREG = [('Fotografia profissional', 'Alta resolução, luz e composição editorial, pronta para portais e redes sociais.', '/cordiallevel/t3leca/img/leca-1-t.jpg'),
