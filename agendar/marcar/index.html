@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcar gravação · Usina Vídeos</title>
+<meta name="description" content="Peça a sua marcação: vídeo e fotos de imóvel, cobertura de jogos e eventos, gravações Motores e Ação ou reunião de orçamento.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://usinavideos.pt/agendar/">
+<link rel="icon" href="/img/logo/usina-simbolo.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/logo/usina-simbolo-180.png">
+<meta name="theme-color" content="#211E1F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{--carvao:#211E1F;--estudio:#F4F4F1;--amarelo:#E5AE29;--vermelho:#D0252F;--verde:#3EB15C;--cinza:#77716E;--linha:#D9D6D2;--cta:var(--amarelo);--cta-txt:var(--carvao)}
+body.mea{--estudio:#0B0C0F;--carvao:#F4F4F1;--linha:#2A2D36;--cinza:#9AA0AD;--cta:#1E6BFF;--cta-txt:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--estudio);color:var(--carvao);font-family:Archivo,Arial,sans-serif;line-height:1.45;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--linha)}
+.marca{font-stretch:125%;font-weight:800;letter-spacing:-.02em;font-size:18px;color:inherit;text-decoration:none}
+.rec{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--cinza);font-variant-numeric:tabular-nums}
+.rec i{width:9px;height:9px;border-radius:50%;background:var(--vermelho);animation:pisca 1.4s infinite}
+@keyframes pisca{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.rec i{animation:none}}
+h1{font-stretch:125%;font-weight:800;letter-spacing:-.02em;line-height:.98;font-size:clamp(32px,8vw,52px);margin:28px 0 10px}
+.sub{color:var(--cinza);margin:0 0 26px;font-size:17px}
+h2{font-size:15px;font-weight:700;margin:30px 0 10px;display:flex;gap:10px;align-items:baseline}
+h2 span{color:var(--cinza);font-variant-numeric:tabular-nums;font-weight:400}
+.lista{border-top:1px solid var(--linha)}
+.srv{display:grid;grid-template-columns:1fr auto;gap:2px 14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linha);padding:15px 4px;color:inherit;font:inherit;cursor:pointer}
+.srv b{font-size:18px;font-weight:700}
+.srv small{grid-column:1;color:var(--cinza);font-size:14px}
+.srv em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:13px;color:var(--cinza);white-space:nowrap}
+.srv[aria-pressed=true]{background:var(--cta);color:var(--cta-txt);padding-left:12px;padding-right:12px}
+.srv[aria-pressed=true] small,.srv[aria-pressed=true] em{color:inherit;opacity:.8}
+.dias{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:thin}
+.dia{flex:0 0 auto;min-width:62px;padding:9px 8px;text-align:center;border:1px solid var(--linha);border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer}
+.dia small{display:block;font-size:12px;color:var(--cinza)}
+.dia b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.hora{padding:11px 0;border:1px solid var(--linha);border-radius:4px;background:none;color:inherit;font:inherit;font-variant-numeric:tabular-nums;cursor:pointer}
+.dia[aria-pressed=true],.hora[aria-pressed=true]{background:var(--cta);border-color:var(--cta);color:var(--cta-txt)}
+.dia[aria-pressed=true] small{color:inherit}
+label{display:block;font-size:14px;margin:14px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--linha);border-radius:4px;background:transparent;color:inherit;font:inherit;font-size:16px}
+body.mea select option{color:#111}
+textarea{min-height:84px;resize:vertical}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.duas{grid-template-columns:1fr}}
+.btn{display:inline-block;width:100%;margin-top:22px;padding:15px 20px;border:0;border-radius:4px;background:var(--cta);color:var(--cta-txt);font:inherit;font-weight:700;font-size:17px;cursor:pointer}
+.btn[disabled]{opacity:.5;cursor:default}
+.nota{color:var(--cinza);font-size:14px;margin-top:12px}
+.erro{color:var(--vermelho);font-size:15px;margin-top:12px}
+.resumo{border:1px solid var(--linha);border-radius:4px;padding:14px;margin-top:18px}
+.oculto{display:none!important}
+.armadilha{position:absolute;left:-9999px}
+:focus-visible{outline:2px solid var(--cta);outline-offset:2px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--linha);color:var(--cinza);font-size:14px}
+footer a{color:inherit}
+</style>
+<script src="/consent.js"></script>
+<!-- Google tag (gtag.js) - Usina Vídeos -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q2SJMFPJ10"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-Q2SJMFPJ10');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'',ev=/wa\.me|whatsapp/.test(h)?'whatsapp_click':/^mailto:/.test(h)?'email_click':/calendly|calendar\.google\.com\/calendar\/appointments|\/agendar\//.test(h)?'agendar_click':/^tel:/.test(h)?'telefone_click':null;if(ev)gtag('event',ev,{link_url:h,page_path:location.pathname});});</script>
+<!-- Meta Pixel - Usina Vídeos -->
+<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('consent',window.uvConsent&&uvConsent()?'grant':'revoke');fbq('init','2965321207157558');fbq('track','PageView');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var h=a.href||'';if(/wa\.me|whatsapp|^mailto:|^tel:/.test(h))fbq('track','Contact');else if(/calendly|calendar\.google\.com\/calendar\/appointments|\/agendar\//.test(h))fbq('track','Schedule');});</script>
+<!-- Metricool (sem cookies) -->
+<script>function uvMc(a){var b=document.getElementsByTagName("head")[0],c=document.createElement("script");c.type="text/javascript";c.src="https://tracker.metricool.com/resources/be.js";c.onreadystatechange=a;c.onload=a;b.appendChild(c)}uvMc(function(){beTracker.t({hash:"fb85af0c82082f3bec502cc6a95971e1"})});</script>
+<style id="uvtype">h1,h2,h3{text-wrap:balance}p,li,figcaption{text-wrap:pretty}</style></head>
+<body>
+<main>
+  <header>
+    <a class="marca" id="marca" href="/agendar/">Usina Vídeos</a>
+    <span class="rec"><i></i>Marcações</span>
+  </header>
+
+  <section id="passos">
+    <h1 id="titulo">Marque a sua gravação.</h1>
+    <p class="sub" id="sub">Escolha o serviço e o horário. Confirmamos por e-mail e WhatsApp.</p>
+
+    <h2><span>01</span>O que precisa</h2>
+    <div class="lista" id="servicos"></div>
+
+    <div id="blocoDia" class="oculto">
+      <h2><span>02</span>Dia</h2>
+      <div class="dias" id="dias"></div>
+      <p class="nota" id="estadoDias"></p>
+    </div>
+
+    <div id="blocoHora" class="oculto">
+      <h2><span>03</span>Hora de início</h2>
+      <div class="horas" id="horas"></div>
+    </div>
+
+    <form id="form" class="oculto" novalidate>
+      <h2><span>04</span>Os seus dados</h2>
+      <div class="duas">
+        <div><label for="nome">Nome</label><input id="nome" autocomplete="name" required maxlength="80"></div>
+        <div><label for="telefone">Telemóvel (WhatsApp)</label><input id="telefone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></div>
+      </div>
+      <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required maxlength="120">
+      <div id="campoLocal"><label for="local" id="rotLocal">Morada</label><input id="local" autocomplete="street-address" maxlength="200"></div>
+      <div class="duas" id="camposImovel">
+        <div><label for="tipologia">Tipologia</label>
+          <select id="tipologia"><option value="">Escolha</option><option>T0</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option><option>T5 ou mais</option><option>Moradia</option><option>Quinta</option><option>Loja ou escritório</option><option>Terreno</option></select></div>
+        <div><label for="area">Área (m²)</label><input id="area" inputmode="numeric" maxlength="6"></div>
+      </div>
+      <div id="campoFormato" class="oculto"><label for="formato">Como prefere reunir</label>
+        <select id="formato"><option>Videochamada</option><option>Presencial</option><option>Telefone</option></select></div>
+      <div id="campoAssunto" class="oculto"><label for="assunto" id="rotAssunto">Assunto</label><input id="assunto" maxlength="120"></div>
+      <label for="notas">Notas (opcional)</label><textarea id="notas" maxlength="800"></textarea>
+      <div class="armadilha" aria-hidden="true"><label>Site<input id="site" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="resumo" id="resumo"></div>
+      <button class="btn" id="enviar" type="submit">Pedir marcação</button>
+      <p class="erro oculto" id="erro" role="alert"></p>
+      <p class="nota">O horário fica reservado depois da nossa confirmação.</p>
+    </form>
+  </section>
+
+  <section id="feito" class="oculto">
+    <h1>Pedido recebido.</h1>
+    <p class="sub" id="feitoTxt"></p>
+    <p class="nota">Recebe a confirmação por e-mail e WhatsApp assim que for aprovado.</p>
+  </section>
+
+  <footer>
+    <span id="assinatura">A sua exigência, a nossa assinatura.</span><br>
+    Freire Neto · <a href="https://wa.me/351912988971">+351 912 988 971</a> · <a href="mailto:freireneto@me.com">freireneto@me.com</a>
+  <p class="uvck-l" style="margin:18px 0 0;font-size:13px;text-align:center;opacity:.8"><a href="/cookies/" style="color:inherit">Política de cookies</a> · <a href="/cookies/" data-cookies style="color:inherit">Preferências de cookies</a></p>
+</footer>
+</main>
+
+<script>
+// ---- Colar aqui o URL da app Google Apps Script (termina em /exec) ----
+var API_URL = 'https://script.google.com/macros/s/AKfycbxWmRR1uFKCj_BsEIR8YpOxvwt0bEkxbY2DpLq__AkhJuBStbqwZ2QbPG7qwg5q6PSRBg/exec';
+
+var SERVICOS = [
+  { id:'imovel',  nome:'Vídeo e fotos de imóvel',     txt:'Vídeo reportagem e fotografia para o seu imóvel.', dur:'1 h 30' },
+  { id:'evento',  nome:'Cobertura de jogo ou evento', txt:'Desporto, eventos e entrevistas no local.',        dur:'4 h' },
+  { id:'mea',     nome:'Gravação Motores e Ação',     txt:'Test drives, entrevistas e apresentações.',        dur:'3 h' },
+  { id:'reuniao', nome:'Reunião / orçamento',         txt:'30 minutos para falarmos do seu projeto.',         dur:'30 min' }
+];
+var SEM = ['dom','seg','ter','qua','qui','sex','sáb'];
+var MES = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+var est = { servico:null, dia:null, hora:null, dias:{} };
+var $ = function(id){ return document.getElementById(id); };
+
+// marca: ?marca=mea mostra a página com a cara do Motores e Ação
+var params = new URLSearchParams(location.search);
+var MEA = params.get('marca') === 'mea';
+if (MEA) {
+  document.body.classList.add('mea');
+  $('marca').textContent = 'Motores e Ação'; $('marca').href = 'https://motoreseacao.com';
+  $('titulo').textContent = 'Marque a sua gravação.';
+  $('assinatura').textContent = 'Atitude fala mais alto.';
+  document.title = 'Marcar gravação · Motores e Ação';
+  SERVICOS.sort(function(a,b){ return (b.id==='mea') - (a.id==='mea'); });
+}
+
+function desenharServicos(){
+  var c = $('servicos'); c.innerHTML = '';
+  SERVICOS.forEach(function(s){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'srv'; b.setAttribute('aria-pressed', est.servico === s.id);
+    b.innerHTML = '<b></b><em></em><small></small>';
+    b.children[0].textContent = s.nome; b.children[1].textContent = s.dur; b.children[2].textContent = s.txt;
+    b.onclick = function(){ escolherServico(s.id); };
+    c.appendChild(b);
+  });
+}
+
+function escolherServico(id){
+  est.servico = id; est.dia = null; est.hora = null; est.dias = {};
+  desenharServicos();
+  $('blocoDia').classList.remove('oculto'); $('blocoHora').classList.add('oculto'); $('form').classList.add('oculto');
+  $('dias').innerHTML = ''; $('estadoDias').textContent = 'A ver a agenda…';
+  ajustarCampos();
+  obterHorarios(id).then(function(dias){
+    if (est.servico !== id) return;
+    est.dias = dias;
+    var chaves = Object.keys(dias).sort();
+    $('estadoDias').textContent = chaves.length ? '' : 'Sem horários livres nas próximas semanas. Fale connosco pelo WhatsApp.';
+    chaves.forEach(function(k){
+      var d = new Date(k + 'T12:00:00');
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'dia'; b.dataset.k = k; b.setAttribute('aria-pressed','false');
+      b.innerHTML = '<small></small><b></b><small></small>';
+      b.children[0].textContent = SEM[d.getDay()]; b.children[1].textContent = d.getDate(); b.children[2].textContent = MES[d.getMonth()];
+      b.onclick = function(){ escolherDia(k); };
+      $('dias').appendChild(b);
+    });
+  }).catch(function(){ $('estadoDias').textContent = 'Não foi possível ver a agenda agora. Tente de novo ou fale connosco pelo WhatsApp.'; });
+}
+
+function escolherDia(k){
+  est.dia = k; est.hora = null;
+  Array.prototype.forEach.call($('dias').children, function(b){ b.setAttribute('aria-pressed', b.dataset.k === k); });
+  var h = $('horas'); h.innerHTML = '';
+  est.dias[k].forEach(function(hora){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'hora'; b.textContent = hora; b.setAttribute('aria-pressed','false');
+    b.onclick = function(){ escolherHora(hora); };
+    h.appendChild(b);
+  });
+  $('blocoHora').classList.remove('oculto'); $('form').classList.add('oculto');
+}
+
+function escolherHora(hora){
+  est.hora = hora;
+  Array.prototype.forEach.call($('horas').children, function(b){ b.setAttribute('aria-pressed', b.textContent === hora); });
+  $('form').classList.remove('oculto');
+  $('resumo').textContent = textoResumo();
+  $('nome').focus({preventScroll:true});
+  $('form').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function servicoAtual(){ return SERVICOS.filter(function(s){ return s.id === est.servico; })[0]; }
+function textoResumo(){
+  var d = new Date(est.dia + 'T12:00:00');
+  return servicoAtual().nome + ' · ' + SEM[d.getDay()] + ', ' + d.getDate() + ' ' + MES[d.getMonth()] + ' às ' + est.hora + ' · ' + servicoAtual().dur;
+}
+
+function ajustarCampos(){
+  var s = est.servico;
+  $('camposImovel').classList.toggle('oculto', s !== 'imovel');
+  $('campoFormato').classList.toggle('oculto', s !== 'reuniao');
+  $('campoAssunto').classList.toggle('oculto', s === 'imovel');
+  $('campoLocal').classList.toggle('oculto', s === 'reuniao' && $('formato').value !== 'Presencial');
+  $('rotLocal').textContent = s === 'imovel' ? 'Morada do imóvel' : (s === 'reuniao' ? 'Onde' : 'Local da gravação');
+  $('rotAssunto').textContent = s === 'evento' ? 'Jogo ou evento' : (s === 'mea' ? 'Viatura ou tema' : 'Assunto');
+}
+$('formato').onchange = ajustarCampos;
+
+function obterHorarios(id){
+  if (!API_URL) return Promise.resolve(horariosDemo(id));
+  return fetch(API_URL + '?acao=horarios&servico=' + encodeURIComponent(id))
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if (!j.ok) throw new Error(j.erro); return j.dias; });
+}
+
+// só para pré-visualização, enquanto o API_URL não está ligado
+function horariosDemo(id){
+  var dias = {}, hoje = new Date();
+  for (var i = 3; i < 20; i++){
+    var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() + i);
+    if (d.getDay() === 0 || i % 4 === 0) continue;
+    var k = d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2);
+    dias[k] = id === 'reuniao' ? ['09:00','09:30','10:00','11:30','14:00','15:30','17:00'] : ['09:00','10:00','14:00','15:00'];
+  }
+  return dias;
+}
+
+$('form').onsubmit = function(ev){
+  ev.preventDefault();
+  var erro = $('erro'); erro.classList.add('oculto');
+  var v = function(id){ return $(id).value.trim(); };
+  var tel = v('telefone').replace(/\D/g,'');
+  var falta = !v('nome') ? 'Indique o seu nome.' : tel.length < 9 ? 'Indique um telemóvel válido.' :
+    !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email')) ? 'Indique um e-mail válido.' :
+    (est.servico !== 'reuniao' && !v('local')) ? 'Indique o local.' : '';
+  if (falta){ erro.textContent = falta; erro.classList.remove('oculto'); return; }
+
+  var det = [];
+  if (est.servico === 'imovel'){ if (v('tipologia')) det.push(v('tipologia')); if (v('area')) det.push(v('area') + ' m²'); }
+  else { if (est.servico === 'reuniao') det.push($('formato').value); if (v('assunto')) det.push(v('assunto')); }
+
+  var dados = { servico:est.servico, inicio:est.dia + 'T' + est.hora, nome:v('nome'), telefone:v('telefone'), email:v('email'),
+    local:$('campoLocal').classList.contains('oculto') ? '' : v('local'), detalhes:det.join(' · '), notas:v('notas'), site:v('site') };
+
+  var b = $('enviar'); b.disabled = true; b.textContent = 'A enviar…';
+  var envio = API_URL
+    ? fetch(API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(dados) }).then(function(r){ return r.json(); })
+    : new Promise(function(ok){ setTimeout(function(){ ok({ ok:true }); }, 500); });
+  envio.then(function(j){
+    if (!j.ok) throw new Error(j.erro || 'erro');
+    $('feitoTxt').textContent = textoResumo() + '.';
+    $('passos').classList.add('oculto'); $('feito').classList.remove('oculto'); window.scrollTo(0,0);
+  }).catch(function(e){
+    b.disabled = false; b.textContent = 'Pedir marcação';
+    erro.textContent = (e && e.message && e.message !== 'erro' && e.message.indexOf('fetch') === -1) ? e.message : 'Não foi possível enviar. Tente de novo ou fale connosco pelo WhatsApp.';
+    erro.classList.remove('oculto');
+  });
+};
+
+desenharServicos();
+var pre = params.get('servico') || (MEA ? 'mea' : '');
+if (pre && SERVICOS.some(function(s){ return s.id === pre; })) escolherServico(pre);
+</script>
+</body>
+</html>
