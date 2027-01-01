@@ -1910,8 +1910,10 @@ CLS_2M_A = [('UAA Aroso / Empizinhos', 12, 12, 0, 24), ('BC Valença', 12, 10, 2
             ('GDB Leça', 12, 7, 5, 19), ('Monção BC', 11, 7, 4, 18), ('Mirandela BC / O Cerdoura', 12, 5, 7, 17),
             ('CD Aves', 11, 4, 7, 15), ('Bolacesto / Fullscreen', 12, 2, 10, 14), ('ACR Vigorosa', 12, 2, 10, 14),
             ('SC Muya', 11, 0, 11, 11), ('BC Limiense', 11, 0, 11, 11)]
-REGIO_JOGOS = [('Sex., 9 jan. 2027 · 21:00', 'CDJ Régio × Monção BC', 'Pavilhão de Desportos de Vila do Conde'),
-               ('Sex., 16 jan. 2027 · 21:00', 'CDJ Régio × CAAS Padaria Ribeiro', 'Pavilhão de Desportos de Vila do Conde')]
+REGIO_JOGOS = [('Sáb., 9 jan. 2027 · 21:00', 'CDJ Régio × Monção BC', 'Pavilhão de Desportos de Vila do Conde'),
+               ('Sáb., 16 jan. 2027 · 21:00', 'CDJ Régio × CAAS Padaria Ribeiro', 'Pavilhão de Desportos de Vila do Conde'),
+               ('Dom., 24 jan. 2027 · 18:30', 'NCR Valongo × CDJ Régio', 'Pavilhão Municipal de Campo, Valongo'),
+               ('Sáb., 30 jan. 2027 · 19:00', 'BC Valença × CDJ Régio', 'Pavilhão Municipal de Valença')]
 
 
 def clube_regio():
@@ -1937,7 +1939,7 @@ def clube_regio():
 <figure class="capa"><img src="{GAL_TP[0][0]}.jpg" alt="{e(GAL_TP[0][1])}" width="1600" height="1066"><figcaption>{e(GAL_TP[0][1])} · Foto: Laura Maia / CDJ Régio</figcaption></figure>
 <h2>Próximos jogos</h2>
 <div style="overflow-x:auto"><table class="box"><thead><tr><th>Data</th><th>Jogo</th><th>Local</th></tr></thead><tbody>{jogos}</tbody></table></div>
-<p class="src">2.ª Divisão Masculina · Série A. Fonte: calendário da FPB, a 28 dez. 2026.</p>
+<p class="src">2.ª Divisão Masculina · Série A. Fonte: calendário da FPB, a 1 jan. 2027.</p>
 <h2>Classificação · 2.ª Divisão Masculina, Série A</h2>
 <div style="overflow-x:auto"><table class="box"><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>{cls}</tbody></table></div>
 <p class="src">Classificação FPB a 28 dez. 2026. Vitória vale 2 pontos e derrota 1.</p>
