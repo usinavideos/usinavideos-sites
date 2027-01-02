@@ -1680,9 +1680,10 @@ def home():
 <div class="box"><span class="tag">Cobertura da época 2026/2027</span><h3>CD José Régio · Vila do Conde</h3>
 <p class="mut">Resultados, fotografias e lances em vídeo do basquetebol do José Régio, jogo a jogo.</p>
 <a class="lk" href="https://usinavideos.pt/cdjregio/">Ver a cobertura do CDJRegio</a></div>
-<div class="box" id="direto"><span class="tag">Em direto</span><h3>Próximo direto</h3>
-<p class="mut">Sem jogo em direto marcado. Os diretos ficam aqui e no YouTube, com placar e grafismo do Norte Basket.</p>
-<a class="lk" href="{wa('transmitir em direto um jogo do meu clube')}">Transmitir um jogo do meu clube</a></div>
+<div class="box" id="direto"><span class="tag">Ao minuto</span><h3>CDJ Régio × Monção BC</h3>
+<p class="mut">Sábado, 9 de janeiro, às 21:00, em Vila do Conde. Fotos, vídeos e comentários durante o jogo.</p>
+<a class="lk" href="coberturas/cdj-regio-moncao-9-janeiro-2027/">Seguir o jogo ao minuto</a>
+<a class="lk" href="{wa('a cobertura ao minuto de um jogo do meu clube')}">Quero isto no meu clube</a></div>
 </div>
 </div></section>
 
