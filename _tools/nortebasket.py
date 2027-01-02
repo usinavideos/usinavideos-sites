@@ -66,6 +66,21 @@ N2 = dict(titulo='2.ª Divisão Masculina · CDJ Régio', quando='20 dez. 2026',
           fonte=('FPB', 'https://www.fpb.pt/ficha-de-jogo/?internalID=415747'),
           jogos=[('Maia Basket B', 67, 'CDJ Régio', 61)])
 
+WA_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'
+          '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>')
+TEL_HREF = 'tel:+351912988971'
+
+
+def pedir_html(jogo):
+    """Chamada para jogadores e clubes: fotos e highlights do jogo."""
+    en = up.quote(f'Hi Freire, I play in {jogo} and I would like photos and highlights.')
+    return (f'<div class="cta pedir"><h2>Joga neste jogo? Peça as suas fotos e highlights</h2>'
+            '<p class="mut">Para jogadores e clubes das duas equipas. Diga-nos o nome e o número da camisola antes do jogo, para o seguirmos com a câmara.</p>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn p" href="{wa("fotos e highlights do jogo " + jogo)}">{WA_SVG}WhatsApp</a>'
+            f'<a class="btn s" style="background:var(--k)" href="{TEL_HREF}">Ligar 912 988 971</a></div>'
+            f'<p class="mut" lang="en">Player? Get photos and highlights of your game. <a class="lk" href="https://wa.me/{WA_NUM}?text={en}">Message us on WhatsApp</a>.</p></div>')
+
+
 FIMSEMANA = [  # outras competições, equipas do Norte e de Aveiro, 18 a 23 dez. (resultados FPB, 28 dez. 2026; sem jogos a 26 e 27 dez.)
     dict(titulo='Liga Betclic Feminina', quando='Quarta-feira, 23 dez. 2026', fonte=('FPB', 'https://www.fpb.pt/resultados/11445/'),
          jogos=[('SC Coimbrões', 63, 'Esgueira Aveiro ECOVALOR', 84)]),
@@ -529,6 +544,24 @@ FICHA_ANT1920 = '<h2>Classificação (8 primeiros)</h2><div style="overflow-x:au
 # First Step (21/12): retirado a 22/12 a pedido do Freire (alguns pais não autorizam a divulgação). Não voltar a publicar fotos de atletas.
 
 NOTICIAS = [dict(
+    slug='cdj-regio-moncao-bc-ao-minuto',
+    data='2027-01-04', data_txt='4 jan. 2027',
+    etiqueta='Jogos · 2.ª Divisão Masculina',
+    titulo='CDJ Régio × Monção BC: fotos, vídeos e comentários ao minuto no sábado',
+    resumo='O Norte Basket acompanha o CDJ Régio × Monção BC, sábado, 9 de janeiro, às 21:00, em Vila do Conde. Jogadores e clubes podem pedir fotos e highlights.',
+    lead=('No sábado, 9 de janeiro, às 21:00, o CDJ Régio recebe o Monção BC no Pavilhão de Desportos de Vila do Conde. '
+          'O Norte Basket vai lá estar e publica fotografias, vídeos curtos e comentários enquanto o jogo decorre.'),
+    corpo=[
+        ('Dois pontos separam as equipas', [
+            'O CDJ Régio chega em 5.º lugar, com 8 vitórias e 4 derrotas. O Monção BC é 8.º, com 7 vitórias e 4 derrotas e um jogo a menos.',
+            'As quatro derrotas do Monção foram todas por 11 pontos ou menos. Frente ao GDB Leça, adversário que as duas equipas já defrontaram, o Monção ganhou por 93-75 e o Régio perdeu por 70-76.']),
+        ('Como seguir o jogo', [
+            'A página do jogo abre com a hora e a classificação. A partir das 20:30 entram as primeiras imagens do aquecimento; durante o jogo, o resultado, os lances e as fotografias aparecem sem ser preciso atualizar a página.']),
+    ],
+    ficha=('<p><a class="btn p" href="../../coberturas/cdj-regio-moncao-9-janeiro-2027/">Abrir a página do jogo</a></p>' + pedir_html('CDJ Régio × Monção BC')),
+    proximo=('Depois deste jogo, o CDJ Régio recebe o CAAS Padaria Ribeiro a 16 de janeiro, às 21:00. No mesmo dia, às 19:00, o Monção BC joga em Valença. Fonte: classificação da FPB a 28 de dezembro e calendário da FPB.'),
+    fotos=[(D_RA + '24', 'Bandeja do CDJ Régio em contra-ataque, no jogo com o CD Aves, a 12 de dezembro')],
+), dict(
     slug='torneio-de-pequenino-2026-cdj-regio',
     data='2026-12-21', data_txt='21 dez. 2026',
     etiqueta='Formação · Torneio',
@@ -1371,8 +1404,6 @@ footer a{color:var(--w)}
 @media(prefers-reduced-motion:reduce){.nc .im img{transition:none}.nc:hover .im img{transform:none}}
 """
 
-WA_SVG = ('<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">'
-          '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>')
 PLAY = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z" fill="#0E0E0E"/></svg>'
 
 NAV = [('', 'Início'), ('noticias/', 'Notícias'), ('#videos', 'Vídeos'), ('#coberturas', 'Coberturas'),

@@ -18,7 +18,7 @@ CRED = 'Freire Neto / Usina Vídeos'
 
 COBERTURAS = [dict(
     slug='cdj-regio-moncao-9-janeiro-2027', casa='CDJ Régio', fora='Monção BC',
-    prova='2.ª Divisão Masculina · Zona Norte', inicio='2027-01-09T21:00:00+00:00', data='2027-01-09', publicado='2027-01-08',
+    prova='2.ª Divisão Masculina · Zona Norte', inicio='2027-01-09T21:00:00+00:00', data='2027-01-09', publicado='2027-01-04',
     dia='Sábado, 9 de janeiro de 2027', hora='21:00', local='Pavilhão de Desportos de Vila do Conde',
     titulo='CDJ Régio × Monção BC ao minuto',
     resumo='Siga o CDJ Régio × Monção BC, sábado, 9 de janeiro, às 21:00, em Vila do Conde: fotos, vídeos e comentários durante o jogo.',
@@ -172,7 +172,7 @@ def pagina(c, d):
 <div class="blc"><div class="scroll"><table class="cls"><caption>Classificação · 10 primeiros</caption><thead><tr><th>#</th><th>Equipa</th><th>J</th><th>V</th><th>D</th><th>Pts</th></tr></thead><tbody>{cls}</tbody></table></div><p class="src">Fonte: FPB, a {e(c['cls_data'])}</p></div>
 <div class="blc"><h2>O jogo seguinte</h2><ul class="agenda" style="margin-top:16px">{prox}</ul></div>
 {nb.partilha(c['titulo'], url)}
-<div class="cta"><h2>Quero uma cobertura assim</h2><p class="mut">Fotografias, vídeos e comentários do seu jogo, publicados enquanto a bola está em campo.</p><a class="btn p" href="{nb.wa('a cobertura ao minuto de um jogo do meu clube')}">{nb.WA_SVG}Falar por WhatsApp</a></div>
+{nb.pedir_html(c['casa'] + ' × ' + c['fora'])}
 </div></div>
 <button class="nvb" id="nvb" type="button" hidden></button>
 </main>
